@@ -7,7 +7,7 @@ if Settings.secure_cookies
     key: "_PasswordPusher_session",
     secure: true,                    # Only send the cookie over HTTPS
     httponly: true,                  # Prevent JavaScript access to the cookie
-    same_site: :strict               # Restrict the cookie to same-site requests
+    same_site: :lax                  # Allow top-level OIDC callbacks and cross-site staff click-through
 else
   PasswordPusher::Application.config.session_store :cookie_store, key: "_PasswordPusher_session"
 end

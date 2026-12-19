@@ -10,6 +10,7 @@ class Users::SessionsController < Devise::SessionsController
   layout "login"
 
   before_action :prevent_login_form_caching, only: [:new, :create]
+  before_action :prepare_entra_id_sign_in, only: [:new]
 
   # Prepend so this runs before Devise::SessionsController#create (warden.authenticate! would
   # otherwise sign in with password only and bypass the OTP step).
@@ -23,9 +24,13 @@ class Users::SessionsController < Devise::SessionsController
   # before_action :configure_sign_in_params, only: [:create]
 
   # GET /resource/sign_in
-  # def new
-  #   super
-  # end
+  def new
+    if @entra_auto_redirect
+      render :entra_redirect
+    else
+      super
+    end
+  end
 
   # POST /resource/sign_in
   # def create
@@ -107,6 +112,14 @@ class Users::SessionsController < Devise::SessionsController
     head :not_found
   end
 
+  def after_sign_out_path_for(resource_or_scope)
+    if Pwpush::EntraId.auto_redirect?
+      new_user_session_path(logged_out: 1)
+    else
+      super
+    end
+  end
+
   # Format suffixes are not routed. This rejects Accept: application/json (and
   # other non-HTML formats) on the unsuffixed path before password or OTP checks.
   def reject_non_html_format
@@ -120,6 +133,32 @@ class Users::SessionsController < Devise::SessionsController
   def prevent_login_form_caching
     response.headers["Cache-Control"] = "no-store, private"
     response.headers["Pragma"] = "no-cache"
+  end
+
+  def prepare_entra_id_sign_in
+    @entra_id_configured = Pwpush::EntraId.configured?
+    @entra_auto_redirect = Pwpush::EntraId.auto_redirect? && !Pwpush::EntraId.skip_auto_redirect?(params)
+    apply_entra_sso_error_flash
+  end
+
+  def apply_entra_sso_error_flash
+    return if params[:sso_error].blank?
+    return if flash[:alert].present?
+
+    flash.now[:alert] = entra_sso_error_message(params[:sso_error])
+  end
+
+  def entra_sso_error_message(code)
+    case code.to_s
+    when "unauthorised"
+      _("This Microsoft 365 account is not authorised for Comtek PassProtect. Ask an administrator to create a staff account with the same email address.")
+    when "tenant"
+      _("Microsoft 365 sign-in was rejected because the account is not in the Comtek tenant.")
+    when "inactive"
+      _("This staff account is locked or inactive and cannot sign in.")
+    else
+      _("Microsoft 365 sign-in failed. Try again or use local sign-in.")
+    end
   end
 
   def otp_attempt_limit_exceeded?(user)

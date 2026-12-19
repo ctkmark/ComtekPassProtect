@@ -20,6 +20,10 @@ module ApplicationHelper
     }
   end
 
+  def entra_id_configured?
+    Pwpush::EntraId.configured?
+  end
+
   # Set the HTML title for the page with a trailing site identifier.
   def title(content)
     content_for(:html_title) { "#{content} | #{Settings.brand.title}" }
