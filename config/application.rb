@@ -5,6 +5,7 @@ require_relative "boot"
 
 require "rails/all"
 require "version"
+require_relative "../lib/password_pusher/trusted_proxy_headers"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -31,6 +32,8 @@ module PasswordPusher
     config.load_defaults 8.0
     config.active_support.cache_format_version = 7.0
 
+    # Framework fallback. Request-time values come from Settings.files
+    # blob_urls_expire_in / direct_upload_urls_expire_in (Pwpush::FileLimits).
     config.active_storage.urls_expire_in = 5.minutes
     config.active_storage.routes_prefix = "/pfb"
 
@@ -38,6 +41,7 @@ module PasswordPusher
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks pwpush/generator/wordlists])
+    config.middleware.insert_before ActionDispatch::RemoteIp, PasswordPusher::TrustedProxyHeaders
 
     # Configuration for the application, engines, and railties goes here.
     #

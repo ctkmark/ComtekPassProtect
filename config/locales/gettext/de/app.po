@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pwpush-oss 1.0\n"
 "Report-Msgid-Bugs-To: contact@translation.io\n"
-"POT-Creation-Date: 2026-10-16 13:05+0200\n"
-"PO-Revision-Date: 2026-10-16 11:05+0000\n"
+"POT-Creation-Date: 2026-12-05 16:29+0100\n"
+"PO-Revision-Date: 2026-12-05 15:29+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -25,6 +25,12 @@ msgstr "Benutzerdefiniertes CSS erfolgreich aktualisiert."
 #: ../../../app/controllers/admin/custom_css_controller.rb:13
 msgid "Error updating CSS: %{error}"
 msgstr "Fehler beim Aktualisieren des CSS: %{error}"
+
+#: ../../../app/controllers/admin/release_checks_controller.rb:16
+msgid "Could not check for updates. Try again later."
+msgstr ""
+"Es konnte nicht nach Updates gesucht werden. Bitte versuchen Sie es später ern"
+"eut."
 
 #: ../../../app/controllers/admin/users_controller.rb:49
 msgid "You cannot delete your own account."
@@ -43,9 +49,9 @@ msgstr ""
 #: ../../../app/controllers/api/v2/pushes_controller.rb:84
 #: ../../../app/controllers/pushes_controller.rb:129
 #: ../../../app/controllers/pushes_controller.rb:176
-#: ../../../app/controllers/pushes_controller.rb:270
-#: ../../../app/controllers/pushes_controller.rb:326
-#: ../../../app/controllers/pushes_controller.rb:356
+#: ../../../app/controllers/pushes_controller.rb:284
+#: ../../../app/controllers/pushes_controller.rb:340
+#: ../../../app/controllers/pushes_controller.rb:370
 msgid "That push doesn't belong to you."
 msgstr "Dieser Push gehört nicht Ihnen."
 
@@ -65,7 +71,7 @@ msgstr ""
 "s in einer Minute erneut."
 
 #: ../../../app/controllers/api/v2/pushes_controller.rb:93
-#: ../../../app/controllers/pushes_controller.rb:279
+#: ../../../app/controllers/pushes_controller.rb:293
 #: ../../../app/views/pages/api.html.erb:313
 msgid "Recipient(s) are added to the queue to be sent."
 msgstr "Empfänger werden der Warteschlange zum Versenden hinzugefügt."
@@ -79,6 +85,22 @@ msgid "Two-factor authentication is required. Please set it up to continue."
 msgstr ""
 "Die Zwei-Faktor-Authentifizierung ist erforderlich. Bitte richten Sie diese ei"
 "n, um fortzufahren."
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:13
+#: ../../../app/controllers/multipart_uploads_controller.rb:18
+msgid "Too many requests. Please try again in a minute."
+msgstr "Zu viele Anfragen. Bitte versuchen Sie es in einer Minute erneut."
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:59
+#: ../../../app/controllers/pushes_controller.rb:558
+#: ../../../app/models/push.rb:341
+msgid "File pushes are disabled."
+msgstr "Datei-Pushes sind deaktiviert."
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:69
+#: ../../../lib/pwpush/multipart/session.rb:85
+msgid "Multipart uploads are not available."
+msgstr "Mehrteilige Uploads sind nicht möglich."
 
 #: ../../../app/controllers/pushes_controller.rb:109
 msgid ""
@@ -105,77 +127,72 @@ msgstr "muss mindestens %{count} (bereits vergangene Tage + 1) betragen."
 msgid "must be at least %{count} (views already consumed + 1)."
 msgstr "muss mindestens %{count} (bereits konsumierte Aufrufe + 1) betragen."
 
-#: ../../../app/controllers/pushes_controller.rb:241
-#: ../../../app/models/push.rb:121
+#: ../../../app/controllers/pushes_controller.rb:242
+#: ../../../app/models/push.rb:129
 msgid "You can only attach up to %{count} files per push."
 msgstr "Sie können pro Push nur bis zu %{count} Dateien anhängen."
 
-#: ../../../app/controllers/pushes_controller.rb:254
+#: ../../../app/controllers/pushes_controller.rb:268
 msgid "Push was successfully updated."
 msgstr "Push wurde erfolgreich aktualisiert."
 
-#: ../../../app/controllers/pushes_controller.rb:319
-#: ../../../app/controllers/pushes_controller.rb:503
+#: ../../../app/controllers/pushes_controller.rb:333
+#: ../../../app/controllers/pushes_controller.rb:525
 #: ../../../test/integration/disable_logins_test.rb:54
 msgid "The audit log is only available when signed in."
 msgstr "Das Audit-Protokoll ist nur im angemeldeten Zustand verfügbar."
 
-#: ../../../app/controllers/pushes_controller.rb:321
+#: ../../../app/controllers/pushes_controller.rb:335
 msgid "You must be signed in to view the audit log."
 msgstr "Sie müssen angemeldet sein, um das Prüfprotokoll einzusehen."
 
-#: ../../../app/controllers/pushes_controller.rb:336
+#: ../../../app/controllers/pushes_controller.rb:350
 msgid "That push is not deletable by viewers and does not belong to you."
 msgstr ""
 "Dieser Beitrag kann von den Zuschauern nicht gelöscht werden und gehört Ihnen "
 "nicht."
 
-#: ../../../app/controllers/pushes_controller.rb:341
-#: ../../../app/controllers/pushes_controller.rb:362
+#: ../../../app/controllers/pushes_controller.rb:355
+#: ../../../app/controllers/pushes_controller.rb:376
 msgid "That push has already expired."
 msgstr "Dieser Push ist bereits abgelaufen."
 
-#: ../../../app/controllers/pushes_controller.rb:349
+#: ../../../app/controllers/pushes_controller.rb:363
 #: ../../../app/views/pushes/audit.html.erb:96
 msgid "The push content has been deleted and the secret URL expired."
 msgstr "Der Push-Inhalt wurde gelöscht und die geheime URL ist abgelaufen."
 
-#: ../../../app/controllers/pushes_controller.rb:368
+#: ../../../app/controllers/pushes_controller.rb:382
 msgid "You cannot delete the last file from a file push."
 msgstr "Die letzte Datei eines Datei-Pushes kann nicht gelöscht werden."
 
-#: ../../../app/controllers/pushes_controller.rb:377
+#: ../../../app/controllers/pushes_controller.rb:391
 msgid "File was successfully deleted."
 msgstr "Die Datei wurde erfolgreich gelöscht."
 
-#: ../../../app/controllers/pushes_controller.rb:379
+#: ../../../app/controllers/pushes_controller.rb:393
 msgid "File not found."
 msgstr "Datei nicht gefunden."
 
-#: ../../../app/controllers/pushes_controller.rb:495
+#: ../../../app/controllers/pushes_controller.rb:517
 #: ../../../test/integration/disable_logins_test.rb:144
 msgid "The push dashboard is not available while logins are disabled."
 msgstr "Das Push-Dashboard ist nicht verfügbar, solange Anmeldungen deaktiviert sind."
 
-#: ../../../app/controllers/pushes_controller.rb:528
+#: ../../../app/controllers/pushes_controller.rb:550
 #: ../../../test/integration/disable_logins_test.rb:135
 msgid "File pushes are unavailable while logins are disabled."
 msgstr "Dateiübertragungen sind nicht verfügbar, solange Anmeldungen deaktiviert sind."
 
-#: ../../../app/controllers/pushes_controller.rb:536
-#: ../../../app/models/push.rb:300
-msgid "File pushes are disabled."
-msgstr "Datei-Pushes sind deaktiviert."
-
-#: ../../../app/controllers/pushes_controller.rb:541
-#: ../../../app/models/push.rb:304
+#: ../../../app/controllers/pushes_controller.rb:563
+#: ../../../app/models/push.rb:345
 #: ../../../test/controllers/urls_controller_test.rb:110
 #: ../../../test/controllers/urls_controller_test.rb:127
 msgid "URL pushes are disabled."
 msgstr "URL-Pushes sind deaktiviert."
 
-#: ../../../app/controllers/pushes_controller.rb:553
-#: ../../../app/models/push.rb:308
+#: ../../../app/controllers/pushes_controller.rb:575
+#: ../../../app/models/push.rb:349
 #: ../../../test/controllers/qr_push_controller_test.rb:128
 #: ../../../test/controllers/qr_push_controller_test.rb:144
 msgid "QR code pushes are disabled."
@@ -193,11 +210,11 @@ msgstr ""
 "Ungültiger oder fehlender Bootcode. Bitte überprüfen Sie die Anwendungsprotoko"
 "lle auf den Bootcode."
 
-#: ../../../app/controllers/users/sessions_controller.rb:58
+#: ../../../app/controllers/users/sessions_controller.rb:62
 msgid "Session expired. Please sign in again."
 msgstr "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an."
 
-#: ../../../app/controllers/users/sessions_controller.rb:70
+#: ../../../app/controllers/users/sessions_controller.rb:90
 #: ../../../app/controllers/users/two_factor_controller.rb:25
 msgid "Incorrect verification code."
 msgstr "Falscher Bestätigungscode."
@@ -220,7 +237,27 @@ msgstr ""
 msgid "Two-factor authentication has been disabled."
 msgstr "Die Zwei-Faktor-Authentifizierung wurde deaktiviert."
 
-#: ../../../app/helpers/pushes_helper.rb:15
+#: ../../../app/helpers/admin_helper.rb:14
+msgid ""
+"Password Pusher v%{version} is now available on the stable channel (you're run"
+"ning v%{current})."
+msgstr ""
+"Password Pusher v%{version} ist jetzt im stabilen Kanal verfügbar (Sie verwend"
+"en v%{current})."
+
+#: ../../../app/helpers/admin_helper.rb:19
+msgid "Password Pusher v%{latest} is available (you're running v%{current})"
+msgstr "Password Pusher v%{latest} ist verfügbar (Sie verwenden Version %{current})."
+
+#: ../../../app/helpers/admin_helper.rb:28
+msgid "You're running the current stable version."
+msgstr "Sie verwenden die aktuelle stabile Version."
+
+#: ../../../app/helpers/admin_helper.rb:30
+msgid "You're running the latest version."
+msgstr "Sie verwenden die neueste Version."
+
+#: ../../../app/helpers/pushes_helper.rb:65
 #: ../../../app/helpers/share_message_helper.rb:46
 #: ../../../app/views/pushes/preview.html.erb:76
 #: ../../../app/views/pushes/print_preview.html.erb:13
@@ -290,6 +327,13 @@ msgstr "Einige E-Mails konnten nicht versendet werden."
 msgid "An unexpected error occurred while sending the email."
 msgstr "Beim Senden der E-Mail ist ein unerwarteter Fehler aufgetreten."
 
+#: ../../../app/madmin/resources/push_resource.rb:24
+#: ../../../app/views/pushes/audit.html.erb:4
+#: ../../../app/views/pushes/index.html.erb:107
+#: ../../../app/views/pushes/preview.html.erb:120
+msgid "Audit Log"
+msgstr "Audit-Log"
+
 #: ../../../app/mailers/push_created_mailer.rb:14
 msgid "Someone"
 msgstr "Jemand"
@@ -346,33 +390,59 @@ msgstr ""
 "Sie können bis zu %{count} E-Mail-Adressen benachrichtigen und haben bereits E"
 "-Mails an %{total_count} Empfänger gesendet."
 
-#: ../../../app/models/push.rb:130 ../../../app/models/push.rb:148
-#: ../../../app/models/push.rb:162
+#: ../../../app/models/push.rb:153
+msgid "File upload is incomplete."
+msgstr "Der Datei-Upload ist unvollständig."
+
+#: ../../../app/models/push.rb:171 ../../../app/models/push.rb:189
+#: ../../../app/models/push.rb:203
 msgid "Payload is required."
 msgstr "Nutzlast ist erforderlich."
 
-#: ../../../app/models/push.rb:135
+#: ../../../app/models/push.rb:176
 msgid "The payload is too large.  You can only push up to %{count} bytes."
 msgstr "Die Nutzlast ist zu groß. Sie können nur bis zu %{count} Bytes pushen."
 
-#: ../../../app/models/push.rb:145 ../../../test/models/url_test.rb:68
+#: ../../../app/models/push.rb:186 ../../../test/models/url_test.rb:68
 #: ../../../test/models/url_test.rb:78 ../../../test/models/url_test.rb:88
 msgid "must be a valid HTTP or HTTPS URL."
 msgstr "muss eine gültige HTTP- oder HTTPS-URL sein."
 
-#: ../../../app/models/push.rb:159
+#: ../../../app/models/push.rb:200
 msgid "The QR code payload is too large.  You can only push up to %{count} bytes."
 msgstr ""
 "Die Nutzlast des QR-Codes ist zu groß. Sie können nur bis zu %{count} Bytes pu"
 "shen."
 
-#: ../../../app/models/push.rb:351
+#: ../../../app/models/push.rb:392
 msgid "are not available for expired pushes"
 msgstr "sind für abgelaufene Push-Benachrichtigungen nicht verfügbar"
 
-#: ../../../app/models/push.rb:352
+#: ../../../app/models/push.rb:393
 msgid "is not available for expired pushes"
 msgstr "ist für abgelaufene Push-Benachrichtigungen nicht verfügbar"
+
+#: ../../../app/services/release_check.rb:110
+msgid "Update check complete: version v%{version} is available on the stable channel."
+msgstr ""
+"Updateprüfung abgeschlossen: Version v%{version} ist im stabilen Kanal verfügb"
+"ar."
+
+#: ../../../app/services/release_check.rb:112
+msgid "Update check complete: version v%{latest} is available."
+msgstr "Updateprüfung abgeschlossen: Version v%{latest} ist verfügbar."
+
+#: ../../../app/services/release_check.rb:115
+msgid ""
+"Update check complete: you're running the current stable version (v%{version})"
+"."
+msgstr ""
+"Updateprüfung abgeschlossen: Sie verwenden die aktuelle stabile Version (v%{ve"
+"rsion})."
+
+#: ../../../app/services/release_check.rb:117
+msgid "Update check complete: you're running the latest version (v%{version})."
+msgstr "Updateprüfung abgeschlossen: Sie verwenden die neueste Version (v%{version})."
 
 #: ../../../app/validators/multiple_emails_validator.rb:20
 msgid "has commas used in the wrong way"
@@ -405,7 +475,7 @@ msgid "Administration Home"
 msgstr "Startseite der Verwaltung"
 
 #: ../../../app/views/admin/_navigation.html.erb:37
-#: ../../../app/views/admin/index.html.erb:121
+#: ../../../app/views/admin/index.html.erb:127
 msgid "System Administration"
 msgstr "Systemadministration"
 
@@ -414,13 +484,13 @@ msgid "Admin Users"
 msgstr "Administratorbenutzer"
 
 #: ../../../app/views/admin/_navigation.html.erb:50
-#: ../../../app/views/admin/index.html.erb:161
+#: ../../../app/views/admin/index.html.erb:167
 #: ../../../app/views/madmin/dashboard/show.html.erb:1
 msgid "Data Explorer"
 msgstr "Daten-Explorer"
 
 #: ../../../app/views/admin/_navigation.html.erb:57
-#: ../../../app/views/admin/index.html.erb:146
+#: ../../../app/views/admin/index.html.erb:152
 #: ../../../app/views/layouts/mission_control/jobs/_application_selection.html.erb:37
 msgid "Background Jobs"
 msgstr "Hintergrund-Jobs"
@@ -430,6 +500,75 @@ msgstr "Hintergrund-Jobs"
 #: ../../../app/views/admin/custom_css/edit.html.erb:6
 msgid "Custom CSS"
 msgstr "Benutzerdefiniertes CSS"
+
+#: ../../../app/views/admin/_release_banner.html.erb:10
+msgid "This update includes a security release. Please upgrade as soon as possible."
+msgstr ""
+"Dieses Update enthält ein Sicherheitsupdate. Bitte aktualisieren Sie so schnel"
+"l wie möglich."
+
+#: ../../../app/views/admin/_release_banner.html.erb:15
+#: ../../../app/views/admin/_release_status_card.html.erb:34
+msgid "Docker users: re-pull pglombardo/pwpush:stable to upgrade."
+msgstr ""
+"Docker-Benutzer: Bitte pglombardo/pwpush:stable erneut herunterladen, um ein U"
+"pgrade durchzuführen."
+
+#: ../../../app/views/admin/_release_banner.html.erb:20
+#: ../../../app/views/admin/_release_status_card.html.erb:39
+msgid "View release notes"
+msgstr "Versionshinweise anzeigen"
+
+#: ../../../app/views/admin/_release_banner.html.erb:25
+msgid "Dismiss"
+msgstr "Zurückweisen"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:5
+msgid "Version & Updates"
+msgstr "Version & Updates"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:7
+#: ../../../app/views/admin/index.html.erb:21
+msgid "OSS Version %{version}"
+msgstr "OSS-Version %{version}"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:11
+msgid "Update channel: %{channel}"
+msgstr "Update-Kanal: %{channel}"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:16
+msgid "Check now"
+msgstr "Jetzt prüfen"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:22
+msgid "Update checks are disabled for this instance."
+msgstr "Die Update-Prüfungen sind für diese Instanz deaktiviert."
+
+#: ../../../app/views/admin/_release_status_card.html.erb:26
+msgid "No update information yet. Run a check to see if a newer release is available."
+msgstr ""
+"Es liegen noch keine Aktualisierungsinformationen vor. Überprüfen Sie, ob eine"
+" neuere Version verfügbar ist."
+
+#: ../../../app/views/admin/_release_status_card.html.erb:44
+msgid ""
+"A newer release includes security fixes. This notice cannot be dismissed until"
+" you upgrade."
+msgstr ""
+"Eine neuere Version enthält Sicherheitskorrekturen. Diese Benachrichtigung kan"
+"n erst nach dem Upgrade geschlossen werden."
+
+#: ../../../app/views/admin/_release_status_card.html.erb:48
+msgid "Newer releases"
+msgstr "Neuere Veröffentlichungen"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:57
+msgid "Security"
+msgstr "Sicherheit"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:69
+msgid "Notes"
+msgstr "Hinweise zu benutzerdefinierten Domänen"
 
 #: ../../../app/views/admin/custom_css/edit.html.erb:7
 msgid ""
@@ -548,27 +687,23 @@ msgstr ""
 "Verwalten Sie Ihre Anwendungseinstellungen und die Systemadministration von di"
 "esem zentralen Ort aus."
 
-#: ../../../app/views/admin/index.html.erb:21
-msgid "OSS Version %{version}"
-msgstr "OSS-Version %{version}"
-
-#: ../../../app/views/admin/index.html.erb:40
+#: ../../../app/views/admin/index.html.erb:46
 msgid "Total Users"
 msgstr "Gesamtzahl der Nutzer"
 
-#: ../../../app/views/admin/index.html.erb:60
+#: ../../../app/views/admin/index.html.erb:66
 msgid "Total Pushes"
 msgstr "Gesamte Unentschieden"
 
-#: ../../../app/views/admin/index.html.erb:80
+#: ../../../app/views/admin/index.html.erb:86
 msgid "Active Pushes"
 msgstr "Aktive Pushes"
 
-#: ../../../app/views/admin/index.html.erb:100
+#: ../../../app/views/admin/index.html.erb:106
 msgid "Total Audit Logs"
 msgstr "Gesamtanzahl der Prüfprotokolle"
 
-#: ../../../app/views/admin/index.html.erb:123
+#: ../../../app/views/admin/index.html.erb:129
 msgid ""
 "Monitor system performance, manage background jobs, and analyze usage patterns"
 "."
@@ -576,95 +711,95 @@ msgstr ""
 "Überwachen Sie die Systemleistung, verwalten Sie Hintergrundprozesse und analy"
 "sieren Sie Nutzungsmuster."
 
-#: ../../../app/views/admin/index.html.erb:131
+#: ../../../app/views/admin/index.html.erb:137
 #: ../../../app/views/admin/users/index.html.erb:1
 #: ../../../app/views/admin/users/index.html.erb:9
 #: ../../../app/views/admin/users/index.html.erb:23
 msgid "Administrator Management"
 msgstr "Administratorenverwaltung"
 
-#: ../../../app/views/admin/index.html.erb:132
+#: ../../../app/views/admin/index.html.erb:138
 msgid "Manage admin accounts and privileges"
 msgstr "Administratorkonten und Berechtigungen verwalten"
 
-#: ../../../app/views/admin/index.html.erb:147
+#: ../../../app/views/admin/index.html.erb:153
 msgid "Monitor and manage queued tasks"
 msgstr "Überwachen und verwalten Sie die in der Warteschlange befindlichen Aufgaben"
 
-#: ../../../app/views/admin/index.html.erb:162
+#: ../../../app/views/admin/index.html.erb:168
 msgid "Query data and manage records"
 msgstr "Daten abfragen und Datensätze verwalten"
 
-#: ../../../app/views/admin/index.html.erb:184
+#: ../../../app/views/admin/index.html.erb:190
 msgid "Database Administration"
 msgstr "Datenbankverwaltung"
 
-#: ../../../app/views/admin/index.html.erb:186
+#: ../../../app/views/admin/index.html.erb:192
 msgid "Direct access to database records and user management tools."
 msgstr "Direkter Zugriff auf Datenbankeinträge und Benutzerverwaltungstools."
 
-#: ../../../app/views/admin/index.html.erb:192
+#: ../../../app/views/admin/index.html.erb:198
 msgid "Advanced Database Access"
 msgstr "Erweiterter Datenbankzugriff"
 
-#: ../../../app/views/admin/index.html.erb:193
+#: ../../../app/views/admin/index.html.erb:199
 msgid "Direct record manipulation and management"
 msgstr "Direkte Datensatzmanipulation und -verwaltung"
 
-#: ../../../app/views/admin/index.html.erb:196
+#: ../../../app/views/admin/index.html.erb:202
 msgid "Open Data Explorer"
 msgstr "Daten-Explorer öffnen"
 
-#: ../../../app/views/admin/index.html.erb:218
+#: ../../../app/views/admin/index.html.erb:224
 msgid "Resources & Support"
 msgstr "Ressourcen und Unterstützung"
 
-#: ../../../app/views/admin/index.html.erb:220
+#: ../../../app/views/admin/index.html.erb:226
 msgid "Access documentation, source code, releases, and get help when you need it."
 msgstr ""
 "Sie haben Zugriff auf Dokumentation, Quellcode und Releases und erhalten Hilfe"
 ", wann immer Sie sie benötigen."
 
-#: ../../../app/views/admin/index.html.erb:230
+#: ../../../app/views/admin/index.html.erb:236
 msgid "GitHub Repository"
 msgstr "GitHub-Repository"
 
-#: ../../../app/views/admin/index.html.erb:231
+#: ../../../app/views/admin/index.html.erb:237
 msgid "View source code and contribute"
 msgstr "Quellcode ansehen und mitwirken"
 
-#: ../../../app/views/admin/index.html.erb:246
+#: ../../../app/views/admin/index.html.erb:252
 msgid "Latest Releases"
 msgstr "Neueste Veröffentlichungen"
 
-#: ../../../app/views/admin/index.html.erb:247
+#: ../../../app/views/admin/index.html.erb:253
 msgid "View changelog and download updates"
 msgstr "Änderungsprotokoll ansehen und Updates herunterladen"
 
-#: ../../../app/views/admin/index.html.erb:262
+#: ../../../app/views/admin/index.html.erb:268
 #: ../../../app/views/pages/about.html.erb:102
 #: ../../../app/views/shared/_footer.html.erb:19
 #: ../../../app/views/users/first_runs/new.html.erb:190
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: ../../../app/views/admin/index.html.erb:263
+#: ../../../app/views/admin/index.html.erb:269
 msgid "Complete setup and usage guides"
 msgstr "Vollständige Installations- und Bedienungsanleitungen"
 
-#: ../../../app/views/admin/index.html.erb:278
+#: ../../../app/views/admin/index.html.erb:284
 msgid "Support"
 msgstr "Unterstützung"
 
-#: ../../../app/views/admin/index.html.erb:279
+#: ../../../app/views/admin/index.html.erb:285
 msgid "Get help and report issues"
 msgstr "Hilfe erhalten und Probleme melden"
 
-#: ../../../app/views/admin/index.html.erb:299
+#: ../../../app/views/admin/index.html.erb:305
 msgid "Getting Started"
 msgstr "Erste Schritte"
 
-#: ../../../app/views/admin/index.html.erb:302
+#: ../../../app/views/admin/index.html.erb:308
 msgid ""
 "Welcome to the Password Pusher Administration Center! Here's your complete too"
 "lkit:"
@@ -672,47 +807,47 @@ msgstr ""
 "Willkommen im Password Pusher Administrationszentrum! Hier finden Sie Ihr komp"
 "lettes Toolkit:"
 
-#: ../../../app/views/admin/index.html.erb:304
+#: ../../../app/views/admin/index.html.erb:310
 msgid "👥 Manage Administrators:"
 msgstr "👥 Administratoren verwalten:"
 
-#: ../../../app/views/admin/index.html.erb:304
+#: ../../../app/views/admin/index.html.erb:310
 msgid "Promote or revoke admin privileges for users in your system"
 msgstr "Administratorrechte für Benutzer in Ihrem System erteilen oder entziehen"
 
-#: ../../../app/views/admin/index.html.erb:305
+#: ../../../app/views/admin/index.html.erb:311
 msgid "📊 Monitor Background Jobs:"
 msgstr "📊 Hintergrundprozesse überwachen:"
 
-#: ../../../app/views/admin/index.html.erb:305
+#: ../../../app/views/admin/index.html.erb:311
 msgid "Track email notifications, push cleanup, and system processing tasks"
 msgstr ""
 "E-Mail-Benachrichtigungen, Push-Bereinigung und Systemverarbeitungsaufgaben ve"
 "rfolgen"
 
-#: ../../../app/views/admin/index.html.erb:306
+#: ../../../app/views/admin/index.html.erb:312
 msgid "🗄️ Explore Database:"
 msgstr "🗄️ Datenbank erkunden:"
 
-#: ../../../app/views/admin/index.html.erb:306
+#: ../../../app/views/admin/index.html.erb:312
 msgid "Direct access to users, pushes, audit logs, and file storage records"
 msgstr ""
 "Direkter Zugriff auf Benutzer, Push-Benachrichtigungen, Audit-Protokolle und D"
 "ateispeicherdatensätze"
 
-#: ../../../app/views/admin/index.html.erb:307
+#: ../../../app/views/admin/index.html.erb:313
 msgid "📈 View System Stats:"
 msgstr "📈 Systemstatistiken anzeigen:"
 
-#: ../../../app/views/admin/index.html.erb:307
+#: ../../../app/views/admin/index.html.erb:313
 msgid "Monitor user activity, push counts, and audit log entries"
 msgstr "Überwachen Sie Benutzeraktivitäten, Push-Zähler und Audit-Log-Einträge."
 
-#: ../../../app/views/admin/index.html.erb:308
+#: ../../../app/views/admin/index.html.erb:314
 msgid "🔍 Track Activity:"
 msgstr "🔍 Aktivität verfolgen:"
 
-#: ../../../app/views/admin/index.html.erb:308
+#: ../../../app/views/admin/index.html.erb:314
 msgid "Review audit logs to understand system usage and security events"
 msgstr ""
 "Überprüfen Sie die Audit-Protokolle, um die Systemnutzung und Sicherheitsereig"
@@ -752,7 +887,7 @@ msgstr "Letzte Anmeldung"
 
 #: ../../../app/views/admin/users/index.html.erb:53
 #: ../../../app/views/admin/users/index.html.erb:145
-#: ../../../app/views/madmin/application/index.html.erb:63
+#: ../../../app/views/madmin/application/index.html.erb:71
 #: ../../../app/views/madmin/users/index.html.erb:63
 #: ../../../app/views/pushes/index.html.erb:37
 msgid "Actions"
@@ -820,18 +955,18 @@ msgstr "Keine regelmäßigen Benutzer gefunden"
 msgid "All users in the system are administrators."
 msgstr "Alle Benutzer des Systems sind Administratoren."
 
-#: ../../../app/views/application/_push_expiration.html.erb:2
+#: ../../../app/views/application/_push_expiration.html.erb:5
 #: ../../../app/views/pushes/audit.html.erb:95
 #: ../../../app/views/pushes/index.html.erb:88
 #: ../../../app/views/shared/_dashboard_header.html.erb:17
 msgid "Expired"
 msgstr "Abgelaufen"
 
-#: ../../../app/views/application/_push_expiration.html.erb:3
+#: ../../../app/views/application/_push_expiration.html.erb:6
 msgid "The file download links above will expire in:"
 msgstr "Die oben stehenden Links zum Herunterladen von Dateien laufen ab in:"
 
-#: ../../../app/views/application/_push_expiration.html.erb:5
+#: ../../../app/views/application/_push_expiration.html.erb:8
 msgid "You can refresh the page to regenerate new download links if views remain."
 msgstr ""
 "Sie können die Seite aktualisieren, um neue Download-Links zu generieren, wenn"
@@ -1125,7 +1260,7 @@ msgid "Disable two-factor authentication"
 msgstr "Deaktivieren Sie die Zwei-Faktor-Authentifizierung"
 
 #: ../../../app/views/devise/registrations/edit.html.erb:71
-#: ../../../app/views/devise/registrations/token.html.erb:59
+#: ../../../app/views/devise/registrations/token.html.erb:93
 #: ../../../app/views/pushes/show.html.erb:115
 msgid "Are you sure?"
 msgstr "Wirklich sicher?"
@@ -1154,32 +1289,53 @@ msgstr ""
 "Bewahren sie dieses Token sicher auf. Es ermöglicht vollen Zugriff auf Ihr Kon"
 "to."
 
-#: ../../../app/views/devise/registrations/token.html.erb:16
+#: ../../../app/views/devise/registrations/token.html.erb:26
+msgid "Copy this token now. It will not be shown again."
+msgstr "Kopieren Sie dieses Token jetzt. Es wird nicht erneut angezeigt."
+
+#: ../../../app/views/devise/registrations/token.html.erb:29
 #: ../../../app/views/pushes/show.html.erb:4
 #: ../../../app/views/pushes/show.html.erb:64
 msgid "Copied!"
 msgstr "Kopiert!"
 
-#: ../../../app/views/devise/registrations/token.html.erb:17
+#: ../../../app/views/devise/registrations/token.html.erb:30
+#: ../../../app/views/devise/registrations/token.html.erb:55
 msgid "Current Token"
 msgstr "Aktuelles Token"
 
-#: ../../../app/views/devise/registrations/token.html.erb:18
+#: ../../../app/views/devise/registrations/token.html.erb:31
 msgid "Your API token is blurred out.  Click below to reveal it."
 msgstr "Ihr API-Token ist unkenntlich gemacht. Klicken Sie unten, um es anzuzeigen."
 
-#: ../../../app/views/devise/registrations/token.html.erb:35
-#: ../../../app/views/devise/registrations/token.html.erb:41
+#: ../../../app/views/devise/registrations/token.html.erb:50
+msgid ""
+"Your existing API token still works, but it cannot be displayed. Generate a ne"
+"w token if you need to copy it."
+msgstr ""
+"Ihr bestehendes API-Token funktioniert weiterhin, kann aber nicht angezeigt we"
+"rden. Generieren Sie ein neues Token, falls Sie es kopieren müssen."
+
+#: ../../../app/views/devise/registrations/token.html.erb:56
+msgid ""
+"Only a hint of this token is stored. Generate a new token if you need to copy "
+"the full value."
+msgstr ""
+"Es wird nur ein Hinweis auf dieses Token gespeichert. Generieren Sie ein neues"
+" Token, wenn Sie den vollständigen Wert kopieren müssen."
+
+#: ../../../app/views/devise/registrations/token.html.erb:69
+#: ../../../app/views/devise/registrations/token.html.erb:75
 msgid "Regenerate Token"
 msgstr "Token erneueren"
 
-#: ../../../app/views/devise/registrations/token.html.erb:37
+#: ../../../app/views/devise/registrations/token.html.erb:71
 msgid "To delete this token and regenerate a new one, use the button below."
 msgstr ""
 "Um dieses Token zu löschen und ein neues zu generieren, verwenden Sie den Butt"
 "on unten."
 
-#: ../../../app/views/devise/registrations/token.html.erb:38
+#: ../../../app/views/devise/registrations/token.html.erb:72
 msgid ""
 "Note that this will invalidate any tools that may be using the existing key an"
 "d will have to be updated with the new token."
@@ -1188,23 +1344,23 @@ msgstr ""
 " mehr funktionieren könnten ungültig werden und mit dem neuen Token aktualisie"
 "rt werden müssen."
 
-#: ../../../app/views/devise/registrations/token.html.erb:52
+#: ../../../app/views/devise/registrations/token.html.erb:86
 msgid "Delete and generate a new API token?"
 msgstr "API-Token löschen und neu generieren?"
 
-#: ../../../app/views/devise/registrations/token.html.erb:56
+#: ../../../app/views/devise/registrations/token.html.erb:90
 msgid "This will delete this token and "
 msgstr "Dadurch wird dieses Token gelöscht und"
 
-#: ../../../app/views/devise/registrations/token.html.erb:57
+#: ../../../app/views/devise/registrations/token.html.erb:91
 msgid "invalidate any tools that may be using it"
 msgstr "alle Tools ungültig machen, die es möglicherweise verwenden"
 
-#: ../../../app/views/devise/registrations/token.html.erb:58
+#: ../../../app/views/devise/registrations/token.html.erb:92
 msgid "A new token will be generated in its place."
 msgstr "Es wird ein neues Token generiert."
 
-#: ../../../app/views/devise/registrations/token.html.erb:62
+#: ../../../app/views/devise/registrations/token.html.erb:96
 #: ../../../app/views/madmin/application/_form.html.erb:212
 #: ../../../app/views/madmin/users/_form.html.erb:82
 #: ../../../app/views/pushes/audit.html.erb:220
@@ -1213,15 +1369,9 @@ msgstr "Es wird ein neues Token generiert."
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: ../../../app/views/devise/registrations/token.html.erb:63
+#: ../../../app/views/devise/registrations/token.html.erb:97
 msgid "Delete & Regenerate"
 msgstr "Löschen & neu generieren"
-
-#: ../../../app/views/devise/registrations/token.html.erb:63
-#: ../../../app/views/pushes/audit.html.erb:221
-#: ../../../app/views/pushes/show.html.erb:119
-msgid "Processing..."
-msgstr "Verarbeitung… "
 
 #: ../../../app/views/devise/sessions/new.html.erb:12
 #: ../../../app/views/shared/_pw_generator_modal.html.erb:29
@@ -1428,7 +1578,7 @@ msgid "Edit %{name}"
 msgstr "Bearbeiten %{name}"
 
 #: ../../../app/views/madmin/application/edit.html.erb:13
-#: ../../../app/views/madmin/application/index.html.erb:77
+#: ../../../app/views/madmin/application/index.html.erb:85
 #: ../../../app/views/madmin/application/show.html.erb:25
 #: ../../../app/views/pushes/index.html.erb:103
 #: ../../../app/views/pushes/preview.html.erb:123
@@ -1450,33 +1600,35 @@ msgstr "%{name}-Datensätze verwalten"
 msgid "New %{name}"
 msgstr "Neu %{name}"
 
-#: ../../../app/views/madmin/application/index.html.erb:26
+#: ../../../app/views/madmin/application/index.html.erb:27
 #: ../../../app/views/madmin/users/index.html.erb:26
 msgid "Search %{name}..."
 msgstr "Suche %{name}..."
 
-#: ../../../app/views/madmin/application/index.html.erb:27
+#: ../../../app/views/madmin/application/index.html.erb:28
 #: ../../../app/views/madmin/users/index.html.erb:27
 msgid "Search"
 msgstr "Suchen"
 
-#: ../../../app/views/madmin/application/index.html.erb:40
+#: ../../../app/views/madmin/application/index.html.erb:41
 #: ../../../app/views/madmin/users/index.html.erb:40
 #: ../../../app/views/shared/_dashboard_header.html.erb:11
 msgid "All"
 msgstr "Alle"
 
-#: ../../../app/views/madmin/application/index.html.erb:76
+#: ../../../app/views/madmin/application/index.html.erb:54
+msgid "Showing records that match the current filter."
+msgstr "Es werden Datensätze angezeigt, die dem aktuellen Filter entsprechen."
+
+#: ../../../app/views/madmin/application/index.html.erb:55
+msgid "Clear filter"
+msgstr "Filter löschen"
+
+#: ../../../app/views/madmin/application/index.html.erb:84
 #: ../../../app/views/madmin/users/index.html.erb:82
-#: ../../../app/views/pushes/_files_form.html.erb:9
-#: ../../../app/views/pushes/_form.html.erb:9
-#: ../../../app/views/pushes/_qr_form.html.erb:9
-#: ../../../app/views/pushes/_url_form.html.erb:9
-#: ../../../app/views/pushes/audit.html.erb:35
+msgctxt "button"
 msgid "View"
-msgid_plural "Views"
-msgstr[0] "Ansicht"
-msgstr[1] "Ansichten"
+msgstr "Ansehen"
 
 #: ../../../app/views/madmin/application/new.html.erb:18
 msgid "Create a new %{name} record"
@@ -2226,8 +2378,8 @@ msgid "Requests API availability (not available in OSS)"
 msgstr "Verfügbarkeit der Requests-API (in der Open-Source-Version nicht verfügbar)"
 
 #: ../../../app/views/pages/api.html.erb:91
-#: ../../../app/views/pushes/_form.html.erb:103
-#: ../../../app/views/pushes/_qr_form.html.erb:83
+#: ../../../app/views/pushes/_form.html.erb:101
+#: ../../../app/views/pushes/_qr_form.html.erb:81
 msgid "Password Generator"
 msgstr "Passwortgenerator"
 
@@ -2833,81 +2985,75 @@ msgstr[1] "%{count} Fehler haben das Speichern dieses Push verhindert:"
 msgid "Securely Send Files"
 msgstr "Dateien sicher senden"
 
-#: ../../../app/views/pushes/_files_form.html.erb:6
-#: ../../../app/views/pushes/_form.html.erb:6
-#: ../../../app/views/pushes/_qr_form.html.erb:6
-#: ../../../app/views/pushes/_url_form.html.erb:6
-#: ../../../app/views/pushes/audit.html.erb:43
-msgid "Day"
-msgid_plural "Days"
-msgstr[0] "Tag"
-msgstr[1] "Tage"
-
-#: ../../../app/views/pushes/_files_form.html.erb:7
-#: ../../../app/views/pushes/_files_form.html.erb:90
-#: ../../../app/views/pushes/_form.html.erb:7
-#: ../../../app/views/pushes/_form.html.erb:134
-#: ../../../app/views/pushes/_qr_form.html.erb:7
-#: ../../../app/views/pushes/_qr_form.html.erb:114
-#: ../../../app/views/pushes/_url_form.html.erb:7
-#: ../../../app/views/pushes/_url_form.html.erb:58
-msgid "Days"
-msgstr "Tage"
-
 #: ../../../app/views/pushes/_files_form.html.erb:10
-#: ../../../app/views/pushes/_files_form.html.erb:107
+#: ../../../app/views/pushes/_files_form.html.erb:162
 #: ../../../app/views/pushes/_form.html.erb:10
-#: ../../../app/views/pushes/_form.html.erb:150
-#: ../../../app/views/pushes/_qr_form.html.erb:10
-#: ../../../app/views/pushes/_qr_form.html.erb:130
-#: ../../../app/views/pushes/_url_form.html.erb:10
-#: ../../../app/views/pushes/_url_form.html.erb:76
-msgid "Views"
-msgstr "Aufrufe"
-
-#: ../../../app/views/pushes/_files_form.html.erb:12
-#: ../../../app/views/pushes/_files_form.html.erb:143
-#: ../../../app/views/pushes/_form.html.erb:12
 #: ../../../app/views/pushes/_form.html.erb:186
-#: ../../../app/views/pushes/_qr_form.html.erb:12
+#: ../../../app/views/pushes/_qr_form.html.erb:10
 #: ../../../app/views/pushes/_qr_form.html.erb:168
-#: ../../../app/views/pushes/_url_form.html.erb:12
+#: ../../../app/views/pushes/_url_form.html.erb:10
 #: ../../../app/views/pushes/_url_form.html.erb:104
 #: ../../../app/views/shared/_pw_generator_modal.html.erb:143
 msgid "Save"
 msgstr "Speichern"
 
-#: ../../../app/views/pushes/_files_form.html.erb:13
-#: ../../../app/views/pushes/_form.html.erb:13
-#: ../../../app/views/pushes/_qr_form.html.erb:13
-#: ../../../app/views/pushes/_url_form.html.erb:13
+#: ../../../app/views/pushes/_files_form.html.erb:11
+#: ../../../app/views/pushes/_form.html.erb:11
+#: ../../../app/views/pushes/_qr_form.html.erb:11
+#: ../../../app/views/pushes/_url_form.html.erb:11
 msgid "Saved!"
 msgstr "Gespeichert!"
 
-#: ../../../app/views/pushes/_files_form.html.erb:28
+#: ../../../app/views/pushes/_files_form.html.erb:26
 msgid "Uploaded Files"
 msgstr "Hochgeladene Dateien"
 
-#: ../../../app/views/pushes/_files_form.html.erb:44
+#: ../../../app/views/pushes/_files_form.html.erb:42
 msgid "Are you sure you want to delete this file?"
 msgstr "Möchten Sie diese Datei wirklich löschen?"
 
-#: ../../../app/views/pushes/_files_form.html.erb:57
+#: ../../../app/views/pushes/_files_form.html.erb:55
 msgid "Add Files..."
 msgstr "Dateien hinzufügen..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:72
+#: ../../../app/views/pushes/_files_form.html.erb:70
+msgid "Cancel upload"
+msgstr "Upload abbrechen"
+
+#: ../../../app/views/pushes/_files_form.html.erb:71
+msgid "Uploading..."
+msgstr "Wird hochgeladen..."
+
+#: ../../../app/views/pushes/_files_form.html.erb:85
 msgid "You can upload up to %{count} files per push."
 msgstr "Es können bis zu %{count} Dateien pro Push hochladen werden."
 
-#: ../../../app/views/pushes/_files_form.html.erb:76
-#: ../../../app/views/pushes/_form.html.erb:120
-#: ../../../app/views/pushes/_qr_form.html.erb:100
-#: ../../../app/views/pushes/_url_form.html.erb:44
+#: ../../../app/views/pushes/_files_form.html.erb:87
+msgid "Maximum size per file is %{size}."
+msgstr "Die maximale Größe pro Datei beträgt %{size}."
+
+#: ../../../app/views/pushes/_files_form.html.erb:93
+#: ../../../app/views/pushes/_form.html.erb:118
+#: ../../../app/views/pushes/_qr_form.html.erb:98
+#: ../../../app/views/pushes/_url_form.html.erb:42
 msgid "Expire secret link and delete after:"
 msgstr "Geheimer Link wird gelöscht nach:"
 
-#: ../../../app/views/pushes/_files_form.html.erb:110
+#: ../../../app/views/pushes/_files_form.html.erb:96
+#: ../../../app/views/pushes/_form.html.erb:121
+#: ../../../app/views/pushes/_qr_form.html.erb:101
+#: ../../../app/views/pushes/_url_form.html.erb:45
+msgid "Expiration in days"
+msgstr "Ablaufdatum in Tagen"
+
+#: ../../../app/views/pushes/_files_form.html.erb:114
+#: ../../../app/views/pushes/_form.html.erb:138
+#: ../../../app/views/pushes/_qr_form.html.erb:118
+#: ../../../app/views/pushes/_url_form.html.erb:63
+msgid "Expiration in views"
+msgstr "Ablaufdatum in Ansichten"
+
+#: ../../../app/views/pushes/_files_form.html.erb:129
 #: ../../../app/views/pushes/_form.html.erb:153
 #: ../../../app/views/pushes/_qr_form.html.erb:133
 #: ../../../app/views/pushes/_url_form.html.erb:79
@@ -2915,14 +3061,14 @@ msgstr "Geheimer Link wird gelöscht nach:"
 msgid "(whichever comes first)"
 msgstr "(Welcher Fall auch immer zuerst eintritt …)"
 
-#: ../../../app/views/pushes/_files_form.html.erb:124
+#: ../../../app/views/pushes/_files_form.html.erb:143
 #: ../../../app/views/pushes/_form.html.erb:167
 #: ../../../app/views/pushes/_qr_form.html.erb:148
 #: ../../../app/views/pushes/_url_form.html.erb:94
 msgid "Use a 1-click retrieval step"
 msgstr "Verwenden Sie einen 1-Klick-Abrufschritt"
 
-#: ../../../app/views/pushes/_files_form.html.erb:125
+#: ../../../app/views/pushes/_files_form.html.erb:144
 #: ../../../app/views/pushes/_form.html.erb:168
 #: ../../../app/views/pushes/_qr_form.html.erb:149
 #: ../../../app/views/pushes/audit.html.erb:70
@@ -2931,27 +3077,27 @@ msgstr ""
 "Schutz gegen Chat-Systeme und URL-Scanner, die die Anzahl der Ansichten „auffr"
 "essen“ können."
 
-#: ../../../app/views/pushes/_files_form.html.erb:133
+#: ../../../app/views/pushes/_files_form.html.erb:152
 #: ../../../app/views/pushes/_form.html.erb:176
 #: ../../../app/views/pushes/_qr_form.html.erb:158
 msgid "Allow immediate deletion"
 msgstr "Sofortiges Löschen erlauben"
 
-#: ../../../app/views/pushes/_files_form.html.erb:134
+#: ../../../app/views/pushes/_files_form.html.erb:153
 #: ../../../app/views/pushes/_form.html.erb:177
 #: ../../../app/views/pushes/_qr_form.html.erb:159
 msgid "Allow users to delete this push once retrieved."
 msgstr "Erlauben Sie Benutzern, diesen Push nach dem Abrufen zu löschen."
 
-#: ../../../app/views/pushes/_files_form.html.erb:143
+#: ../../../app/views/pushes/_files_form.html.erb:162
 #: ../../../app/views/pushes/_form.html.erb:186
 #: ../../../app/views/pushes/_qr_form.html.erb:168
 #: ../../../app/views/pushes/_url_form.html.erb:104
 msgid "the above settings as the page default."
 msgstr "der Einstellungen als Standardeinstellungen."
 
-#: ../../../app/views/pushes/_files_form.html.erb:153
-#: ../../../app/views/pushes/_files_form.html.erb:176
+#: ../../../app/views/pushes/_files_form.html.erb:172
+#: ../../../app/views/pushes/_files_form.html.erb:195
 #: ../../../app/views/pushes/_form.html.erb:196
 #: ../../../app/views/pushes/_form.html.erb:206
 #: ../../../app/views/pushes/_qr_form.html.erb:178
@@ -2961,26 +3107,26 @@ msgstr "der Einstellungen als Standardeinstellungen."
 msgid "Optional"
 msgstr "Optional"
 
-#: ../../../app/views/pushes/_files_form.html.erb:156
+#: ../../../app/views/pushes/_files_form.html.erb:175
 #: ../../../app/views/pushes/_form.html.erb:199
 #: ../../../app/views/pushes/_qr_form.html.erb:181
 #: ../../../app/views/pushes/_url_form.html.erb:117
 msgid "A name shown in the dashboard, notifications and emails."
 msgstr "Ein Name, der im Dashboard, in Benachrichtigungen und E-Mails angezeigt wird."
 
-#: ../../../app/views/pushes/_files_form.html.erb:161
+#: ../../../app/views/pushes/_files_form.html.erb:180
 msgid "Message"
 msgstr "Nachricht"
 
-#: ../../../app/views/pushes/_files_form.html.erb:164
+#: ../../../app/views/pushes/_files_form.html.erb:183
 msgid "Optional: A message to be included with the push"
 msgstr "Optional: Eine Nachricht, die in den Push eingeschlossen werden soll"
 
-#: ../../../app/views/pushes/_files_form.html.erb:168
+#: ../../../app/views/pushes/_files_form.html.erb:187
 msgid "Encrypted and visible to the receiving party"
 msgstr "Verschlüsselt und für den Empfänger sichtbar"
 
-#: ../../../app/views/pushes/_files_form.html.erb:173
+#: ../../../app/views/pushes/_files_form.html.erb:192
 #: ../../../app/views/pushes/_form.html.erb:203
 #: ../../../app/views/pushes/_qr_form.html.erb:185
 #: ../../../app/views/pushes/_url_form.html.erb:121
@@ -2988,14 +3134,14 @@ msgstr "Verschlüsselt und für den Empfänger sichtbar"
 msgid "Note"
 msgstr "Notiz"
 
-#: ../../../app/views/pushes/_files_form.html.erb:179
+#: ../../../app/views/pushes/_files_form.html.erb:198
 #: ../../../app/views/pushes/_form.html.erb:209
 #: ../../../app/views/pushes/_qr_form.html.erb:191
 #: ../../../app/views/pushes/_url_form.html.erb:127
 msgid "Encrypted and visible only to you"
 msgstr "Verschlüsselt und nur für Sie sichtbar"
 
-#: ../../../app/views/pushes/_files_form.html.erb:184
+#: ../../../app/views/pushes/_files_form.html.erb:203
 msgid ""
 "Once expired, all files and content of the push will be deleted immediately an"
 "d entirely."
@@ -3003,33 +3149,33 @@ msgstr ""
 "Nach Ablauf werden alle Dateien und Inhalte des Pushs sofort und vollständig g"
 "elöscht."
 
-#: ../../../app/views/pushes/_files_form.html.erb:185
+#: ../../../app/views/pushes/_files_form.html.erb:204
 #: ../../../app/views/pushes/_url_form.html.erb:133
 msgid "An audit log of activity will be available."
 msgstr "Ein Audit-Protokoll der Aktivität wird verfügbar sein."
 
-#: ../../../app/views/pushes/_files_form.html.erb:194
+#: ../../../app/views/pushes/_files_form.html.erb:213
 #: ../../../app/views/pushes/_form.html.erb:224
 #: ../../../app/views/pushes/_qr_form.html.erb:206
 #: ../../../app/views/pushes/_url_form.html.erb:142
 msgid "Updating..."
 msgstr "Aktualisierung..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:194
+#: ../../../app/views/pushes/_files_form.html.erb:213
 #: ../../../app/views/pushes/_form.html.erb:224
 #: ../../../app/views/pushes/_qr_form.html.erb:206
 #: ../../../app/views/pushes/_url_form.html.erb:142
 msgid "Update Push"
 msgstr "Push aktualisieren"
 
-#: ../../../app/views/pushes/_files_form.html.erb:196
+#: ../../../app/views/pushes/_files_form.html.erb:215
 #: ../../../app/views/pushes/_form.html.erb:226
 #: ../../../app/views/pushes/_qr_form.html.erb:208
 #: ../../../app/views/pushes/_url_form.html.erb:144
 msgid "Pushing..."
 msgstr "Pushe..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:196
+#: ../../../app/views/pushes/_files_form.html.erb:215
 #: ../../../app/views/pushes/_form.html.erb:226
 #: ../../../app/views/pushes/_qr_form.html.erb:208
 #: ../../../app/views/pushes/_url_form.html.erb:144
@@ -3040,55 +3186,55 @@ msgstr "Push It!"
 msgid "Securely Send a Password"
 msgstr "Sicheres Senden eines Passworts"
 
-#: ../../../app/views/pushes/_form.html.erb:33
-#: ../../../app/views/pushes/_qr_form.html.erb:33
+#: ../../../app/views/pushes/_form.html.erb:31
+#: ../../../app/views/pushes/_qr_form.html.erb:31
 msgid "%{value} bits"
 msgstr "%{value} Bits"
 
-#: ../../../app/views/pushes/_form.html.erb:34
+#: ../../../app/views/pushes/_form.html.erb:32
 #: ../../../app/views/pushes/_passphrase_field.html.erb:10
-#: ../../../app/views/pushes/_qr_form.html.erb:34
+#: ../../../app/views/pushes/_qr_form.html.erb:32
 msgid "Password generation failed."
 msgstr "Die Passwortgenerierung ist fehlgeschlagen."
 
-#: ../../../app/views/pushes/_form.html.erb:50
+#: ../../../app/views/pushes/_form.html.erb:48
 msgid "Content is hidden for privacy. Click the field below to reveal and edit."
 msgstr ""
 "Aus Datenschutzgründen ist der Inhalt ausgeblendet. Klicken Sie auf das Feld u"
 "nten, um es anzuzeigen und zu bearbeiten."
 
-#: ../../../app/views/pushes/_form.html.erb:54
-#: ../../../app/views/pushes/_form.html.erb:71
+#: ../../../app/views/pushes/_form.html.erb:52
+#: ../../../app/views/pushes/_form.html.erb:69
 msgid "Enter the Password or Text to push..."
 msgstr "Geben Sie das Passwort oder den Text zum Pushen ein..."
 
-#: ../../../app/views/pushes/_form.html.erb:67
-#: ../../../app/views/pushes/_form.html.erb:86
-#: ../../../app/views/pushes/_form.html.erb:87
-#: ../../../app/views/pushes/_qr_form.html.erb:47
-#: ../../../app/views/pushes/_qr_form.html.erb:67
-#: ../../../app/views/pushes/_qr_form.html.erb:68
+#: ../../../app/views/pushes/_form.html.erb:65
+#: ../../../app/views/pushes/_form.html.erb:84
+#: ../../../app/views/pushes/_form.html.erb:85
+#: ../../../app/views/pushes/_qr_form.html.erb:45
+#: ../../../app/views/pushes/_qr_form.html.erb:65
+#: ../../../app/views/pushes/_qr_form.html.erb:66
 msgid "Hide payload"
 msgstr "Nutzdaten ausblenden"
 
-#: ../../../app/views/pushes/_form.html.erb:68
-#: ../../../app/views/pushes/_qr_form.html.erb:48
+#: ../../../app/views/pushes/_form.html.erb:66
+#: ../../../app/views/pushes/_qr_form.html.erb:46
 msgid "Show payload"
 msgstr "Nutzdaten anzeigen"
 
-#: ../../../app/views/pushes/_form.html.erb:96
-#: ../../../app/views/pushes/_qr_form.html.erb:76
+#: ../../../app/views/pushes/_form.html.erb:94
+#: ../../../app/views/pushes/_qr_form.html.erb:74
 msgid "Characters"
 msgstr "Zeichen"
 
-#: ../../../app/views/pushes/_form.html.erb:107
-#: ../../../app/views/pushes/_qr_form.html.erb:87
+#: ../../../app/views/pushes/_form.html.erb:105
+#: ../../../app/views/pushes/_qr_form.html.erb:85
 #: ../../../app/views/shared/_pw_generate_confirm_modal.html.erb:18
 msgid "Generate Password"
 msgstr "Passwort generieren"
 
-#: ../../../app/views/pushes/_form.html.erb:111
-#: ../../../app/views/pushes/_qr_form.html.erb:91
+#: ../../../app/views/pushes/_form.html.erb:109
+#: ../../../app/views/pushes/_qr_form.html.erb:89
 msgid "Configure Generator"
 msgstr "Generator konfigurieren"
 
@@ -3143,7 +3289,7 @@ msgstr "Passphrase generieren"
 msgid "Securely Send a QR Code"
 msgstr "Sicheres Senden eines QR-Codes"
 
-#: ../../../app/views/pushes/_qr_form.html.erb:51
+#: ../../../app/views/pushes/_qr_form.html.erb:49
 msgid "Enter up to 1024 characters..."
 msgstr "Geben Sie bis zu 1024 Zeichen ein ..."
 
@@ -3166,11 +3312,11 @@ msgstr ""
 msgid "Securely Send URLs"
 msgstr "URLs sicher senden"
 
-#: ../../../app/views/pushes/_url_form.html.erb:26
+#: ../../../app/views/pushes/_url_form.html.erb:24
 msgid "URL Redirection"
 msgstr "URL-Umleitung"
 
-#: ../../../app/views/pushes/_url_form.html.erb:30
+#: ../../../app/views/pushes/_url_form.html.erb:28
 msgid "Enter the URL to redirect to..."
 msgstr "Geben Sie die URL ein zu welcher die Weiterleitung erfolgen soll..."
 
@@ -3191,12 +3337,6 @@ msgstr "Nach Ablauf wird die Push-URL vollständig gelöscht."
 #: ../../../app/views/pushes/audit.html.erb:1
 msgid "Audit Log for %{push_id}"
 msgstr "Audit-Protokoll für %{push_id}"
-
-#: ../../../app/views/pushes/audit.html.erb:4
-#: ../../../app/views/pushes/index.html.erb:107
-#: ../../../app/views/pushes/preview.html.erb:120
-msgid "Audit Log"
-msgstr "Audit-Log"
 
 #: ../../../app/views/pushes/audit.html.erb:7
 msgid "Pushed on"
@@ -3223,9 +3363,28 @@ msgstr "Einstellungen"
 msgid "Expire after"
 msgstr "Ablauf nach"
 
+#: ../../../app/views/pushes/audit.html.erb:35
+msgid "View"
+msgid_plural "Views"
+msgstr[0] "Ansicht"
+msgstr[1] "Ansichten"
+
 #: ../../../app/views/pushes/audit.html.erb:36
 msgid "The push expires after this number of views."
 msgstr "Der Push läuft nach dieser Anzahl von Aufrufen ab."
+
+#: ../../../app/views/pushes/audit.html.erb:43
+#: ../../../test/helpers/pushes_helper_test.rb:222
+#: ../../../test/helpers/pushes_helper_test.rb:223
+#: ../../../test/helpers/pushes_helper_test.rb:224
+#: ../../../test/helpers/pushes_helper_test.rb:226
+#: ../../../test/helpers/pushes_helper_test.rb:227
+#: ../../../test/helpers/pushes_helper_test.rb:228
+#: ../../../test/helpers/pushes_helper_test.rb:229
+msgid "Day"
+msgid_plural "Days"
+msgstr[0] "Tag"
+msgstr[1] "Tage"
 
 #: ../../../app/views/pushes/audit.html.erb:44
 msgid "The push expires after this number of days."
@@ -3374,6 +3533,11 @@ msgid ""
 msgstr ""
 "Das Audit-Log (einschließlich zukünftiger Aufrufversuche) wird auch in Zukunft"
 " beibehalten."
+
+#: ../../../app/views/pushes/audit.html.erb:221
+#: ../../../app/views/pushes/show.html.erb:119
+msgid "Processing..."
+msgstr "Verarbeitung… "
 
 #: ../../../app/views/pushes/audit.html.erb:234
 msgid "Activity Log"
@@ -4177,6 +4341,14 @@ msgstr ""
 msgid "Enable two-factor authentication"
 msgstr "Aktivieren Sie die Zwei-Faktor-Authentifizierung"
 
+#: ../../../lib/pwpush/file_limits.rb:58 ../../../lib/pwpush/file_limits.rb:65
+msgid "%{filename} is too large. Maximum size per file is %{size}."
+msgstr "%{filename} ist zu groß. Die maximale Dateigröße beträgt %{size}."
+
+#: ../../../lib/pwpush/file_limits.rb:60
+msgid "This file is too large. Maximum size per file is %{size}."
+msgstr "Diese Datei ist zu groß. Die maximale Dateigröße beträgt %{size}."
+
 #: ../../../lib/pwpush/generator/charsets.rb:27
 msgid "Character set is empty."
 msgstr "Der Zeichensatz ist leer."
@@ -4221,3 +4393,61 @@ msgstr "%{name} muss zwischen %{min} und %{max} liegen."
 #: ../../../lib/pwpush/generator/wordlists.rb:29
 msgid "Word list missing for %{language}"
 msgstr "Für %{language} fehlt die Wortliste."
+
+#: ../../../lib/pwpush/multipart/session.rb:25
+#: ../../../lib/pwpush/multipart/session.rb:27
+msgid "File size is invalid."
+msgstr "Die Dateigröße ist ungültig."
+
+#: ../../../lib/pwpush/multipart/session.rb:33
+msgid "A filename is required."
+msgstr "Ein Dateiname ist erforderlich."
+
+#: ../../../lib/pwpush/multipart/session.rb:70
+msgid "Could not start the upload. Please try again."
+msgstr "Der Upload konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
+
+#: ../../../lib/pwpush/multipart/session.rb:77
+#: ../../../lib/pwpush/multipart/session.rb:81
+#: ../../../lib/pwpush/multipart/session.rb:109
+#: ../../../lib/pwpush/multipart/session.rb:111
+msgid "Upload not found."
+msgstr "Upload nicht gefunden."
+
+#: ../../../lib/pwpush/multipart/session.rb:110
+msgid "This upload has already been attached."
+msgstr "Dieser Upload wurde bereits angehängt."
+
+#: ../../../lib/pwpush/multipart/session.rb:146
+msgid "No parts were requested."
+msgstr "Es wurden keine Teile angefordert."
+
+#: ../../../lib/pwpush/multipart/session.rb:147
+msgid "Too many parts requested at once."
+msgstr "Es wurden zu viele Teile auf einmal angefordert."
+
+#: ../../../lib/pwpush/multipart/session.rb:167
+msgid "Part numbers are invalid."
+msgstr "Die Teilenummern sind ungültig."
+
+#: ../../../lib/pwpush/multipart/session.rb:190
+msgid "Could not complete the upload. Please try again."
+msgstr "Der Upload konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut."
+
+#: ../../../lib/pwpush/multipart/session.rb:205
+msgid "Part number is out of range."
+msgstr "Die Teilenummer liegt außerhalb des gültigen Bereichs."
+
+#: ../../../lib/pwpush/multipart/session.rb:218
+msgid "Uploaded parts are invalid."
+msgstr "Hochgeladene Teile sind ungültig."
+
+#: ../../../lib/pwpush/multipart/session.rb:227
+msgid "The uploaded file does not match the expected size."
+msgstr "Die hochgeladene Datei entspricht nicht der erwarteten Größe."
+
+#: ../../../lib/pwpush/multipart/session.rb:266
+#: ../../../lib/pwpush/multipart/session.rb:269
+#: ../../../lib/pwpush/multipart/session.rb:270
+msgid "Uploaded parts are incomplete."
+msgstr "Die hochgeladenen Teile sind unvollständig."

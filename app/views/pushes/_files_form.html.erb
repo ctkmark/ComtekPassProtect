@@ -3,11 +3,9 @@
 <div class='container'
     data-controller="knobs form"
     data-knobs-tab-name-value="file"
-    data-knobs-lang-day-value="<%= _('Day') %>"
-    data-knobs-lang-days-value="<%= _('Days') %>"
+    data-knobs-day-labels-value='<%= knobs_day_labels_json(@push.settings_for_kind) %>'
     data-knobs-default-days-value="<%= @push.persisted? ? @push.days_remaining : @push.settings_for_kind.expire_after_days_default %>"
-    data-knobs-lang-view-value="<%= _('View') %>"
-    data-knobs-lang-views-value="<%= _('Views') %>"
+    data-knobs-view-labels-value='<%= knobs_view_labels_json(@push.settings_for_kind) %>'
     data-knobs-default-views-value="<%= @push.persisted? ? @push.views_remaining : @push.settings_for_kind.expire_after_views_default %>"
     data-knobs-lang-save-value="<%= _('Save') %>"
     data-knobs-lang-saved-value="<%= _('Saved!') %>"
@@ -57,7 +55,21 @@
                 <h5 class="card-header"><%= _('Add Files...') %></h5>
                 <div class="card-body">
                     <div id="progress-bars" class="list-group"></div>
-                    <div data-controller="multi-upload" data-multi-upload-max-files-value="<%= @push.settings_for_kind.max_file_uploads %>">
+                    <div data-controller="multi-upload"
+                         data-multi-upload-max-files-value="<%= @push.settings_for_kind.max_file_uploads %>"
+                         data-multi-upload-max-file-size-value="<%= Pwpush::FileLimits.max_file_size_bytes.to_i %>"
+                         data-multi-upload-max-file-size-label-value="<%= Pwpush::FileLimits.human_max_file_size %>"
+                         data-multi-upload-file-too-large-message-value="<%= Pwpush::FileLimits.too_large_message_template %>"
+                         data-multi-upload-multipart-enabled-value="<%= Pwpush::Multipart.available? %>"
+                         data-multi-upload-part-size-value="<%= Pwpush::Multipart.available? ? Pwpush::Multipart.part_size_bytes : 0 %>"
+                         data-multi-upload-concurrency-value="<%= Pwpush::Multipart.available? ? Pwpush::Multipart.concurrency : 4 %>"
+                         data-multi-upload-create-url-value="<%= multipart_uploads_path %>"
+                         data-multi-upload-parts-url-value="<%= parts_multipart_uploads_path %>"
+                         data-multi-upload-complete-url-value="<%= complete_multipart_uploads_path %>"
+                         data-multi-upload-abort-url-value="<%= abort_multipart_uploads_path %>"
+                         data-multi-upload-cancel-label-value="<%= _('Cancel upload') %>"
+                         data-multi-upload-uploading-label-value="<%= _('Uploading...') %>">
+                        <div id="file-size-error" class="alert alert-danger d-none" role="alert"></div>
                         <div id="selected-files" data-multi-upload-target="files" class="list-group"></div>
                         <div class="file my-3">
                             <%= f.file_field :files,
@@ -69,13 +81,19 @@
                         </div>
                     </div>
                 </div>
-                <div id="file-count-footer" class="card-footer text-muted"> <%= _('You can upload up to %{count} files per push.') % { count: @push.settings_for_kind.max_file_uploads } %> </div>
+                <div id="file-count-footer" class="card-footer text-muted">
+                  <%= _('You can upload up to %{count} files per push.') % { count: @push.settings_for_kind.max_file_uploads } %>
+                  <% if Pwpush::FileLimits.limited? %>
+                    <%= _('Maximum size per file is %{size}.') % { size: Pwpush::FileLimits.human_max_file_size } %>
+                  <% end %>
+                </div>
             </div>
 
             <div class="border rounded-3 p-3 p-md-4">
                 <div class="fw-medium mb-3"><em class="bi bi-clock me-1"></em><%= _('Expire secret link and delete after:') %></div>
                 <div class='row align-items-center mb-2'>
                     <div class='col'>
+                        <%= label_tag "push_expire_after_days", _('Expiration in days'), class: "visually-hidden" %>
                         <%= range_field_tag("push_expire_after_days", @push.persisted? ? @push.days_remaining : @push.settings_for_kind.expire_after_days_default,
                                             { :name => "push[expire_after_days]",
                                               :class => "form-range",
@@ -87,12 +105,13 @@
                                               }) %>
                     </div>
                     <div class='col-auto'>
-                        <span class="badge rounded-pill bg-primary" data-knobs-target="daysRangeLabel"><%= @push.persisted? ? @push.days_remaining : @push.settings_for_kind.expire_after_days_default %> <%= _('Days') %></span>
+                        <span class="badge rounded-pill bg-primary" data-knobs-target="daysRangeLabel"><%= knobs_expiration_count_label("Day", "Days", @push.persisted? ? @push.days_remaining : @push.settings_for_kind.expire_after_days_default) %></span>
                     </div>
                 </div>
 
                 <div class='row align-items-center mb-2'>
                     <div class='col'>
+                        <%= label_tag "push_expire_after_views", _('Expiration in views'), class: "visually-hidden" %>
                         <%= range_field_tag("push_expire_after_views", @push.persisted? ? @push.views_remaining : @push.settings_for_kind.expire_after_views_default,
                                            { :name => "push[expire_after_views]",
                                              :class => "form-range",
@@ -104,7 +123,7 @@
                                              }) %>
                     </div>
                     <div class='col-auto'>
-                        <span class="badge rounded-pill bg-primary" data-knobs-target="viewsRangeLabel"><%= @push.persisted? ? @push.views_remaining : @push.settings_for_kind.expire_after_views_default %> <%= _('Views') %></span>
+                        <span class="badge rounded-pill bg-primary" data-knobs-target="viewsRangeLabel"><%= knobs_expiration_count_label("View", "Views", @push.persisted? ? @push.views_remaining : @push.settings_for_kind.expire_after_views_default) %></span>
                     </div>
                 </div>
                 <p class='text-center text-muted small mb-0'><%= _('(whichever comes first)') %></p>

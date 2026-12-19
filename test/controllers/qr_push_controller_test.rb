@@ -71,14 +71,14 @@ class QrPushControllerTest < ActionDispatch::IntegrationTest
   test "get active dashboard with token" do
     @luca = users(:luca)
     get active_json_pushes_path(format: :json),
-      headers: {"X-User-Email": @luca.email, "X-User-Token": @luca.authentication_token}
+      headers: {"X-User-Email": @luca.email, "X-User-Token": api_token_for(@luca)}
     assert_response :success
   end
 
   test "get expired dashboard with token" do
     @luca = users(:luca)
     get expired_json_pushes_path(format: :json),
-      headers: {"X-User-Email": @luca.email, "X-User-Token": @luca.authentication_token}
+      headers: {"X-User-Email": @luca.email, "X-User-Token": api_token_for(@luca)}
     assert_response :success
   end
 
@@ -142,5 +142,51 @@ class QrPushControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to root_path
     assert_equal I18n._("QR code pushes are disabled."), flash[:notice]
+  end
+
+  # When anonymous pushes are disabled (Settings.allow_anonymous = false)
+  test "when allow_anonymous disabled, anonymous user cannot access new QR form" do
+    Settings.allow_anonymous = false
+
+    get new_push_path(tab: "qr")
+
+    assert_response :redirect
+    follow_redirect!
+    assert response.body.include?("You need to sign in or sign up before continuing.")
+  end
+
+  test "when allow_anonymous disabled, anonymous user cannot create QR push" do
+    Settings.allow_anonymous = false
+
+    assert_no_difference("Push.count") do
+      post pushes_path, params: {
+        push: {
+          kind: "qr",
+          payload: "testqr"
+        }
+      }
+    end
+
+    assert_response :redirect
+    follow_redirect!
+    assert response.body.include?("You need to sign in or sign up before continuing.")
+  end
+
+  test "when allow_anonymous disabled, logged-in user can access new and create QR push" do
+    Settings.allow_anonymous = false
+    @luca = users(:luca)
+    sign_in @luca
+
+    get new_push_path(tab: "qr")
+    assert_response :success
+    assert response.body.include?("Tip: Only enter a password into the box")
+
+    post pushes_path, params: {
+      push: {
+        kind: "qr",
+        payload: "testqr"
+      }
+    }
+    assert_response :redirect
   end
 end

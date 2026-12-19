@@ -2,11 +2,12 @@
 ARG BUNDLE_WITHOUT=development:test
 ARG BUNDLE_DEPLOYMENT=true
 
-FROM ruby:4.0.7-alpine AS build-env
+FROM ruby:4.0.10-alpine AS build-env
 
 # include global args
 ARG BUNDLE_WITHOUT
 ARG BUNDLE_DEPLOYMENT
+ARG TARGETARCH
 
 LABEL org.opencontainers.image.authors='pglombardo@hey.com'
 
@@ -35,10 +36,19 @@ WORKDIR ${APP_ROOT}
 # Copy dependency files first for better layer caching
 COPY Gemfile Gemfile.lock ./
 
-# Install Ruby dependencies - this layer will be cached unless Gemfile changes
-RUN bundle config set without "${BUNDLE_WITHOUT}" \
+# Install Ruby dependencies into a persistent BuildKit cache mount so a
+# Gemfile.lock bump only fetches/compiles the gems that changed, then copy the
+# result into vendor/bundle (the cache mount itself is never part of the image).
+# The cache is keyed per-arch so native extensions are never shared across
+# platforms. TARGETARCH is declared in this stage above. CI persists the mount
+# between runs via buildkit-cache-dance.
+RUN --mount=type=cache,id=bundle-${TARGETARCH},target=/cache/bundle,sharing=locked \
+    bundle config set without "${BUNDLE_WITHOUT}" \
     && bundle config set deployment "${BUNDLE_DEPLOYMENT}" \
-    && bundle install \
+    && BUNDLE_PATH=/cache/bundle bundle install \
+    && BUNDLE_PATH=/cache/bundle bundle clean --force \
+    && mkdir -p vendor \
+    && cp -a /cache/bundle vendor/bundle \
     && rm -rf vendor/bundle/ruby/*/cache \
     && rm -rf vendor/bundle/ruby/*/bundler/gems/*/.git \
     && find vendor/bundle/ruby/*/gems/ -name "*.c" -delete \
@@ -63,13 +73,12 @@ COPY ./ ${APP_ROOT}/
 # Then set it when running the container:
 #    docker run -e SECRET_KEY_BASE=<your-secret> ...
 
-# Precompile bootsnap cache only for amd64 architecture
-RUN if [ "$TARGETARCH" = "amd64" ]; then \
-      SECRET_KEY_BASE_DUMMY=1 bundle exec bootsnap precompile --gemfile && \
-      SECRET_KEY_BASE_DUMMY=1 bundle exec bootsnap precompile app/ lib/ ; \
-    else \
-      echo "Skipping bootsnap precompilation for $TARGETARCH" ; \
-    fi
+# Precompile bootsnap cache. Native arm64 builds do not hit the QEMU-only
+# bootsnap bug (Shopify/bootsnap#495), so run this on every architecture.
+# TARGETARCH is a BuildKit builtin; it must be declared in this stage to be set.
+RUN echo "Precompiling bootsnap for ${TARGETARCH:-unknown}" && \
+    SECRET_KEY_BASE_DUMMY=1 bundle exec bootsnap precompile --gemfile && \
+    SECRET_KEY_BASE_DUMMY=1 bundle exec bootsnap precompile app/ lib/
 
 # Precompile Rails assets - this layer will be rebuilt when assets change
 RUN SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile
@@ -78,7 +87,7 @@ RUN rm -rf tmp/cache tmp/pids tmp/sockets app/assets/images/features
 
 ################## Build done ##################
 
-FROM ruby:4.0.7-alpine
+FROM ruby:4.0.10-alpine AS app
 
 # include global args
 ARG BUNDLE_WITHOUT
@@ -139,11 +148,25 @@ RUN rm -rf ${APP_ROOT}/.do \
       ${APP_ROOT}/app.json \
       ${APP_ROOT}/bin/move_up_stable_tag.sh \
       ${APP_ROOT}/containers \
-      ${APP_ROOT}/test \
-      ${APP_ROOT}/ct.yaml
+      ${APP_ROOT}/test
 
 RUN touch /opt/PasswordPusher/.env.production && chown pwpusher:pwpusher /opt/PasswordPusher/.env.production
 
 USER pwpusher
 EXPOSE 80 443 5100
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint"]
+
+FROM app AS worker
+ENV PWP_WORKER=true
+USER pwpusher
+ENTRYPOINT ["/usr/local/bin/docker-worker-entrypoint"]
+
+FROM app AS public-gateway
+ENV PWP_PUBLIC_GATEWAY=true
+USER pwpusher
+EXPOSE 80 443 5100
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint"]
+
+# Last stage is the default target, so `docker build -f containers/docker/Dockerfile .`
+# still produces the pwpush image.
+FROM app AS pwpush

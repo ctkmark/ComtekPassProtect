@@ -28,12 +28,17 @@ production:
   purge_unattached_blobs:
     class: PurgeUnattachedBlobsJob
     queue: recurring
-    schedule: every 3 days
+    schedule: every day at 2am
 
   cleanup_cache:
     class: CleanupCacheJob
     queue: recurring
     schedule: every day at 3am
+
+  check_for_updates:
+    class: CheckForUpdatesJob
+    queue: recurring
+    schedule: every day at 3:41am
 
   clear_solid_queue_finished_jobs:
     command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
@@ -59,9 +64,14 @@ development:
   purge_unattached_blobs:
     class: PurgeUnattachedBlobsJob
     queue: recurring
-    schedule: every 3 days
+    schedule: every day at 2am
 
   cleanup_cache:
     class: CleanupCacheJob
     queue: recurring
     schedule: every 6 hours
+
+  check_for_updates:
+    class: CheckForUpdatesJob
+    queue: recurring
+    schedule: every day at 3:41am

@@ -6,6 +6,8 @@ require "rails/test_help"
 require "minitest/rails"
 require "i18n/tasks"
 require_relative "selenium_error_patch"
+require_relative "support/release_check_http_stub"
+require_relative "support/fake_s3_backend"
 
 # Rubocop forces assert_not to be used instead of refute
 # This adds assert_not to Minitest::Test
@@ -33,6 +35,18 @@ class ActiveSupport::TestCase
   end
 
   # Add more helper methods to be used by all tests here...
+
+  # Known plaintext API tokens for fixture users (digests only are stored in the DB).
+  FIXTURE_API_TOKENS = {
+    "luca@example.org" => "1234567890",
+    "one@example.org" => "0987654321",
+    "giuliana@example.org" => "2014"
+  }.freeze
+
+  def api_token_for(user)
+    user.instance_variable_get(:@raw_authentication_token).presence ||
+      FIXTURE_API_TOKENS.fetch(user.email)
+  end
 
   def assert_audit_log_created(push, kind)
     assert push.audit_logs.where(kind: kind).exists?,

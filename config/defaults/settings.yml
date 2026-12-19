@@ -80,22 +80,27 @@ host_protocol: 'https'
 # trusted.  By default, Password Pusher trusts common private and non-routable
 # IPv4 ranges: loopback (127.0.0.0/8), RFC 1918 (10.0.0.0/8, 172.16.0.0/12,
 # 192.168.0.0/16), IPv4 link-local (169.254.0.0/16), and RFC 6598 shared space
-# (100.64.0.0/10), plus IPv6 localhost (::1).  Typical Docker and LAN reverse
-# proxies fall in these ranges, so no extra configuration is needed.
+# (100.64.0.0/10); plus IPv6 localhost (::1), ULA (fc00::/7), and link-local
+# (fe80::/10). Typical Docker and LAN reverse proxies fall in these ranges, so
+# no extra configuration is needed.
 #
 # If your reverse proxy uses a public IP or another range (for example a hosted
 # load balancer outside those networks), add its address below—or use Cloudflare
 # Proxy below when fronting with Cloudflare.
+# Direct connections do not supply a trusted client IP via forwarded headers;
+# configure the address or CIDR of every reverse proxy that connects to Password
+# Pusher.
 #
-# Multiple IP addresses can be added by separating them with a comma.
+# Multiple addresses can be added by separating them with a comma.
+# Each entry may be a single IP address or a CIDR range.
 #
 # Environment Variable Override:
-# PWP__TRUSTED_PROXIES='<ipaddress>'
-# PWP__TRUSTED_PROXIES='<ipaddress1>,<ipaddress2>'
+# PWP__TRUSTED_PROXIES='203.0.113.10'
+# PWP__TRUSTED_PROXIES='203.0.113.10,198.51.100.0/24'
 #
 # trusted_proxies:
-#   - '1.2.3.4'
-#   - '2.3.4.5'
+#   - '203.0.113.10'
+#   - '198.51.100.0/24'
 
 ## Cloudflare Proxy
 #
@@ -320,12 +325,20 @@ mail:
   # smtp_password: ''
 
   # Use STARTTLS when connecting to your SMTP server and fail if unsupported.
+  # Ignored when smtp_ssl is true.
   # Environment Variable Override: PWP__MAIL__SMTP_STARTTLS='true'
   # smtp_starttls: false
 
   # Detects if STARTTLS is enabled in your SMTP server and starts to use it. Defaults to true.
+  # Ignored when smtp_ssl is true.
   # Environment Variable Override: PWP__MAIL__SMTP_ENABLE_STARTTLS_AUTO='false'
   smtp_enable_starttls_auto: true
+
+  # Use implicit TLS (SMTPS) from the first byte. Typical for port 465.
+  # When true, both STARTTLS modes are turned off. The mail gem raises if they are combined.
+  # Leave false for the usual port 587 STARTTLS setup.
+  # Environment Variable Override: PWP__MAIL__SMTP_SSL='true'
+  smtp_ssl: false
 
   # Number of seconds to wait while attempting to open a connection.
   # Environment Variable Override: PWP__MAIL__SMTP_OPEN_TIMEOUT='10'
@@ -619,6 +632,88 @@ files:
   #
   max_file_uploads: 10
 
+  # Maximum Size Per File
+  #
+  # default: 100GB
+  #
+  # Application-level cap on each uploaded file (web direct upload and JSON API).
+  # 100GB is the product goal and is large enough not to break existing users,
+  # while still bounding disk-fill risk on local storage and through-Puma uploads.
+  # Set to 0, blank, or "unlimited" to disable the application limit.
+  #
+  # Units are binary (1GB = 1024^3 bytes). Examples: 256MB, 5GB, 100GB.
+  #
+  # Invalid values (for example 10MBB) raise a configuration error rather than
+  # disabling the cap. Proxies, Thruster, and Cloudflare have their own
+  # body-size limits; proxy limits apply to the whole request, not each file.
+  # Raise those (or bypass them via direct-to-storage uploads) for large files.
+  # See containers/examples/pwpush-and-nginx/ and the README "Large file uploads"
+  # section.
+  #
+  # Environment variable override:
+  # PWP__FILES__MAX_FILE_SIZE='100GB'
+  #
+  max_file_size: '100GB'
+
+  # Signed Blob Download URL Lifetime
+  #
+  # default: 5 minutes
+  #
+  # How long signed Active Storage *download* URLs last on the secret-link show
+  # page. Keep this short: a leaked download URL is a capability until it expires.
+  # Raise it if recipients need longer to finish downloading large files.
+  #
+  # Environment variable override:
+  # PWP__FILES__BLOB_URLS_EXPIRE_IN='5 minutes'
+  #
+  blob_urls_expire_in: 5 minutes
+
+  # Direct Upload URL Lifetime
+  #
+  # default: 1 hour
+  #
+  # How long signed Active Storage *upload* (PUT) URLs last. Large files can take
+  # longer than 5 minutes to transfer, and the previous 5-minute default caused
+  # those uploads to fail with 404 once the token expired (#5084).
+  #
+  # A longer upload URL does not change download URL expiry (see above). The
+  # tradeoff of raising this further is a longer window during which an in-progress
+  # upload URL could be reused if it leaked.
+  #
+  # Environment variable override:
+  # PWP__FILES__DIRECT_UPLOAD_URLS_EXPIRE_IN='1 hour'
+  #
+  direct_upload_urls_expire_in: 1 hour
+
+  # Multipart Upload Part Size (S3-compatible storage only)
+  #
+  # default: 16MB
+  #
+  # Browser uploads to S3, MinIO, Wasabi, R2, Spaces, and other S3-compatible
+  # services split files into parts of this size and PUT each part directly to
+  # the bucket. Must be at least 10MB (S3 requires 5MB for every part except the
+  # last; 10MB keeps a 100GB file under S3's 10,000-part limit). Files smaller
+  # than this size keep the existing single PUT direct-upload path.
+  #
+  # Local disk, Google Cloud Storage, and Azure Blob are unchanged.
+  #
+  # Environment variable override:
+  # PWP__FILES__MULTIPART_PART_SIZE='16MB'
+  #
+  multipart_part_size: '16MB'
+
+  # Multipart Upload Concurrency (S3-compatible storage only)
+  #
+  # default: 4
+  #
+  # How many part PUTs the browser issues in parallel. Raise on fast links;
+  # lower if the client or provider throttles. Allowed range: 1-16.
+  #
+  # Environment variable override:
+  # PWP__FILES__MULTIPART_CONCURRENCY=4
+  #
+  multipart_concurrency: 4
+
   # File Storage
   #
   # Password Pusher can store uploaded files into Amazon S3, Google Cloud Services
@@ -631,6 +726,13 @@ files:
   #   * minio    - use Minio S3 (and provide 's3' credentials below)
   #   * google   - use Google Cloud Storage (and provide 'gcs' credentials below)
   #   * microsoft - use Microsoft Azure Storage (and provide 'as' credentials below)
+  #
+  # S3-compatible backends (amazon, minio, and the providers in storage.yml)
+  # support browser multipart uploads for large files. The bucket must allow
+  # CORS PUT and HEAD from your Password Pusher origin, and must ExposeHeaders
+  # ETag (the browser reads ETag after each part). Add a lifecycle rule that
+  # aborts incomplete multipart uploads after a day so abandoned parts do not
+  # sit in the bucket. See the README "Large file uploads" section.
   #
   # Environment variable override:
   # PWP__FILES__STORAGE='local'
@@ -669,6 +771,11 @@ files:
     gsa_email: null
 
   # Microsoft Azure Storage Credentials
+  #
+  # Direct uploads sign a SAS URL. azure-blob ~> 0.10.0 (the adapter this app
+  # uses) sets sv=2024-05-04, which raises the Put Blob cap from 256MB (#1208)
+  # to 5000 MiB. Files larger than that still need multipart/Put Block (a later
+  # phase). Do not pin an older azure-blob that signs sv=2018-11-09.
   as:
     # Environment Variable Override: PWP__FILES__AS__STORAGE_ACCOUNT_NAME=''
     storage_account_name: ''
@@ -934,6 +1041,46 @@ brand:
 #
 # Default: true
 show_version: true
+
+### Check for new releases
+#
+# When true, the application periodically checks
+# https://docs.pwpush.com/releases/oss.json for newer Password Pusher
+# releases and shows an in-app notice to administrators.
+#
+# The request sends no query parameters or instance identifiers. Only the
+# channel target version and release notes from the public feed are stored.
+#
+# Set to false to disable the daily check and hide the admin update banner.
+#
+# Environment variable override:
+# PWP__CHECK_FOR_UPDATES=false
+#
+# Default: true
+check_for_updates: true
+
+### Release channel for update notices
+#
+# Which release channel the admin update notice follows:
+#   latest — notify when a new release is published (default)
+#   stable — notify only when the Docker `stable` tag has moved
+#            (pglombardo/pwpush:stable)
+#
+# Docker images cannot detect whether they were started from `:latest` or
+# `:stable`. The `stable` tag is a retag of a versioned image, so the image
+# itself has no channel marker. Set this explicitly if you run the `stable`
+# tag so the banner matches what `docker pull pglombardo/pwpush:stable`
+# will actually deliver. Re-pulling `stable` will not clear a `latest`
+# notice.
+#
+# Unknown values fall back to `latest`. Existing installs keep current
+# behavior unless this is changed.
+#
+# Environment variable override:
+# PWP__RELEASE_CHANNEL=stable
+#
+# Default: latest
+release_channel: latest
 
 ### Show the GDPR cookie consent banner
 #

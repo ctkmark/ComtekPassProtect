@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pwpush-oss 1.0\n"
 "Report-Msgid-Bugs-To: contact@translation.io\n"
-"POT-Creation-Date: 2026-10-16 13:05+0200\n"
-"PO-Revision-Date: 2026-10-16 11:05+0000\n"
+"POT-Creation-Date: 2026-12-05 16:29+0100\n"
+"PO-Revision-Date: 2026-12-05 15:29+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -26,6 +26,10 @@ msgstr "カスタムCSSの更新に成功しました。"
 msgid "Error updating CSS: %{error}"
 msgstr "CSSの更新エラー: %{error}"
 
+#: ../../../app/controllers/admin/release_checks_controller.rb:16
+msgid "Could not check for updates. Try again later."
+msgstr "アップデートを確認できませんでした。しばらくしてからもう一度お試しください。"
+
 #: ../../../app/controllers/admin/users_controller.rb:49
 msgid "You cannot delete your own account."
 msgstr "自分のアカウントを削除することはできません。"
@@ -41,9 +45,9 @@ msgstr "パスフレーズの入力回数が多すぎます。1分ほどお待�
 #: ../../../app/controllers/api/v2/pushes_controller.rb:84
 #: ../../../app/controllers/pushes_controller.rb:129
 #: ../../../app/controllers/pushes_controller.rb:176
-#: ../../../app/controllers/pushes_controller.rb:270
-#: ../../../app/controllers/pushes_controller.rb:326
-#: ../../../app/controllers/pushes_controller.rb:356
+#: ../../../app/controllers/pushes_controller.rb:284
+#: ../../../app/controllers/pushes_controller.rb:340
+#: ../../../app/controllers/pushes_controller.rb:370
 msgid "That push doesn't belong to you."
 msgstr "そのプッシュはあなたのものではありません。"
 
@@ -61,7 +65,7 @@ msgid "Too many email notification requests. Please try again in a minute."
 msgstr "メール通知リクエストが多すぎます。しばらくしてからもう一度お試しください。"
 
 #: ../../../app/controllers/api/v2/pushes_controller.rb:93
-#: ../../../app/controllers/pushes_controller.rb:279
+#: ../../../app/controllers/pushes_controller.rb:293
 #: ../../../app/views/pages/api.html.erb:313
 msgid "Recipient(s) are added to the queue to be sent."
 msgstr "受信者が送信待ちリストに追加されます。"
@@ -73,6 +77,22 @@ msgstr "受信者が送信待ちリストに追加されます。"
 #: ../../../test/integration/require_mfa_test.rb:74
 msgid "Two-factor authentication is required. Please set it up to continue."
 msgstr "二段階認証が必要です。設定を完了してから続行してください。"
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:13
+#: ../../../app/controllers/multipart_uploads_controller.rb:18
+msgid "Too many requests. Please try again in a minute."
+msgstr "リクエストが多すぎます。しばらくしてからもう一度お試しください。"
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:59
+#: ../../../app/controllers/pushes_controller.rb:558
+#: ../../../app/models/push.rb:341
+msgid "File pushes are disabled."
+msgstr "ファイルプッシュは無効です。"
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:69
+#: ../../../lib/pwpush/multipart/session.rb:85
+msgid "Multipart uploads are not available."
+msgstr "複数パートのアップロードは利用できません。"
 
 #: ../../../app/controllers/pushes_controller.rb:109
 msgid ""
@@ -97,75 +117,70 @@ msgstr "少なくとも %{count} (経過日数 + 1) である必要がありま�
 msgid "must be at least %{count} (views already consumed + 1)."
 msgstr "少なくとも %{count} (すでに消費されたビュー + 1) である必要があります。"
 
-#: ../../../app/controllers/pushes_controller.rb:241
-#: ../../../app/models/push.rb:121
+#: ../../../app/controllers/pushes_controller.rb:242
+#: ../../../app/models/push.rb:129
 msgid "You can only attach up to %{count} files per push."
 msgstr "1 回のプッシュで添付できるファイルは最大 %{count} 個です。"
 
-#: ../../../app/controllers/pushes_controller.rb:254
+#: ../../../app/controllers/pushes_controller.rb:268
 msgid "Push was successfully updated."
 msgstr "プッシュが正常に更新されました。"
 
-#: ../../../app/controllers/pushes_controller.rb:319
-#: ../../../app/controllers/pushes_controller.rb:503
+#: ../../../app/controllers/pushes_controller.rb:333
+#: ../../../app/controllers/pushes_controller.rb:525
 #: ../../../test/integration/disable_logins_test.rb:54
 msgid "The audit log is only available when signed in."
 msgstr "監査ログは、ログインしている場合のみ利用可能です。"
 
-#: ../../../app/controllers/pushes_controller.rb:321
+#: ../../../app/controllers/pushes_controller.rb:335
 msgid "You must be signed in to view the audit log."
 msgstr "監査ログを表示するには、ログインする必要があります。"
 
-#: ../../../app/controllers/pushes_controller.rb:336
+#: ../../../app/controllers/pushes_controller.rb:350
 msgid "That push is not deletable by viewers and does not belong to you."
 msgstr "そのプッシュは閲覧者によって削除することはできず、あなたのものではありません。"
 
-#: ../../../app/controllers/pushes_controller.rb:341
-#: ../../../app/controllers/pushes_controller.rb:362
+#: ../../../app/controllers/pushes_controller.rb:355
+#: ../../../app/controllers/pushes_controller.rb:376
 msgid "That push has already expired."
 msgstr "そのプッシュはすでに期限切れです。"
 
-#: ../../../app/controllers/pushes_controller.rb:349
+#: ../../../app/controllers/pushes_controller.rb:363
 #: ../../../app/views/pushes/audit.html.erb:96
 msgid "The push content has been deleted and the secret URL expired."
 msgstr "プッシュ コンテンツが削除され、シークレット URL が期限切れになりました。"
 
-#: ../../../app/controllers/pushes_controller.rb:368
+#: ../../../app/controllers/pushes_controller.rb:382
 msgid "You cannot delete the last file from a file push."
 msgstr "ファイル プッシュから最後のファイルを削除することはできません。"
 
-#: ../../../app/controllers/pushes_controller.rb:377
+#: ../../../app/controllers/pushes_controller.rb:391
 msgid "File was successfully deleted."
 msgstr "ファイルは正常に削除されました。"
 
-#: ../../../app/controllers/pushes_controller.rb:379
+#: ../../../app/controllers/pushes_controller.rb:393
 msgid "File not found."
 msgstr "ファイルが見つかりません。"
 
-#: ../../../app/controllers/pushes_controller.rb:495
+#: ../../../app/controllers/pushes_controller.rb:517
 #: ../../../test/integration/disable_logins_test.rb:144
 msgid "The push dashboard is not available while logins are disabled."
 msgstr "ログインが無効になっている間は、プッシュ通知ダッシュボードは利用できません。"
 
-#: ../../../app/controllers/pushes_controller.rb:528
+#: ../../../app/controllers/pushes_controller.rb:550
 #: ../../../test/integration/disable_logins_test.rb:135
 msgid "File pushes are unavailable while logins are disabled."
 msgstr "ログインが無効になっている間は、ファイルのプッシュは利用できません。"
 
-#: ../../../app/controllers/pushes_controller.rb:536
-#: ../../../app/models/push.rb:300
-msgid "File pushes are disabled."
-msgstr "ファイルプッシュは無効です。"
-
-#: ../../../app/controllers/pushes_controller.rb:541
-#: ../../../app/models/push.rb:304
+#: ../../../app/controllers/pushes_controller.rb:563
+#: ../../../app/models/push.rb:345
 #: ../../../test/controllers/urls_controller_test.rb:110
 #: ../../../test/controllers/urls_controller_test.rb:127
 msgid "URL pushes are disabled."
 msgstr "URL プッシュは無効です。"
 
-#: ../../../app/controllers/pushes_controller.rb:553
-#: ../../../app/models/push.rb:308
+#: ../../../app/controllers/pushes_controller.rb:575
+#: ../../../app/models/push.rb:349
 #: ../../../test/controllers/qr_push_controller_test.rb:128
 #: ../../../test/controllers/qr_push_controller_test.rb:144
 msgid "QR code pushes are disabled."
@@ -181,11 +196,11 @@ msgid ""
 "ode."
 msgstr "ブートコードが無効または欠落しています。アプリケーションログでブートコードを確認してください。"
 
-#: ../../../app/controllers/users/sessions_controller.rb:58
+#: ../../../app/controllers/users/sessions_controller.rb:62
 msgid "Session expired. Please sign in again."
 msgstr "セッションの有効期限が切れました。再度ログインしてください。"
 
-#: ../../../app/controllers/users/sessions_controller.rb:70
+#: ../../../app/controllers/users/sessions_controller.rb:90
 #: ../../../app/controllers/users/two_factor_controller.rb:25
 msgid "Incorrect verification code."
 msgstr "認証コードが間違っています。"
@@ -206,7 +221,25 @@ msgstr "二段階認証は管理者によって必須とされているため、
 msgid "Two-factor authentication has been disabled."
 msgstr "二段階認証は無効になっています。"
 
-#: ../../../app/helpers/pushes_helper.rb:15
+#: ../../../app/helpers/admin_helper.rb:14
+msgid ""
+"Password Pusher v%{version} is now available on the stable channel (you're run"
+"ning v%{current})."
+msgstr "Password Pusher v%{version}が安定版チャネルで利用可能になりました（現在お使いのバージョンはv%{current}です）。"
+
+#: ../../../app/helpers/admin_helper.rb:19
+msgid "Password Pusher v%{latest} is available (you're running v%{current})"
+msgstr "Password Pusher v%{latest}が利用可能です（現在v%{current}を実行中です）"
+
+#: ../../../app/helpers/admin_helper.rb:28
+msgid "You're running the current stable version."
+msgstr "現在、安定版をご利用中です。"
+
+#: ../../../app/helpers/admin_helper.rb:30
+msgid "You're running the latest version."
+msgstr "最新バージョンをお使いです。"
+
+#: ../../../app/helpers/pushes_helper.rb:65
 #: ../../../app/helpers/share_message_helper.rb:46
 #: ../../../app/views/pushes/preview.html.erb:76
 #: ../../../app/views/pushes/print_preview.html.erb:13
@@ -270,6 +303,13 @@ msgstr "一部のメールは送信できませんでした。"
 msgid "An unexpected error occurred while sending the email."
 msgstr "メール送信中に予期せぬエラーが発生しました。"
 
+#: ../../../app/madmin/resources/push_resource.rb:24
+#: ../../../app/views/pushes/audit.html.erb:4
+#: ../../../app/views/pushes/index.html.erb:107
+#: ../../../app/views/pushes/preview.html.erb:120
+msgid "Audit Log"
+msgstr "監査ログ"
+
 #: ../../../app/mailers/push_created_mailer.rb:14
 msgid "Someone"
 msgstr "誰か"
@@ -324,31 +364,53 @@ msgid ""
 "otal_count} recipients"
 msgstr "最大%{count}件のメールアドレスに通知できます。既に%{total_count}件の受信者にメールを送信済みです。"
 
-#: ../../../app/models/push.rb:130 ../../../app/models/push.rb:148
-#: ../../../app/models/push.rb:162
+#: ../../../app/models/push.rb:153
+msgid "File upload is incomplete."
+msgstr "ファイルのアップロードが完了していません。"
+
+#: ../../../app/models/push.rb:171 ../../../app/models/push.rb:189
+#: ../../../app/models/push.rb:203
 msgid "Payload is required."
 msgstr "ペイロードが必要です。"
 
-#: ../../../app/models/push.rb:135
+#: ../../../app/models/push.rb:176
 msgid "The payload is too large.  You can only push up to %{count} bytes."
 msgstr "ペイロードが大きすぎます。プッシュできるのは最大 %{count} バイトまでです。"
 
-#: ../../../app/models/push.rb:145 ../../../test/models/url_test.rb:68
+#: ../../../app/models/push.rb:186 ../../../test/models/url_test.rb:68
 #: ../../../test/models/url_test.rb:78 ../../../test/models/url_test.rb:88
 msgid "must be a valid HTTP or HTTPS URL."
 msgstr "有効な HTTP または HTTPS URL である必要があります。"
 
-#: ../../../app/models/push.rb:159
+#: ../../../app/models/push.rb:200
 msgid "The QR code payload is too large.  You can only push up to %{count} bytes."
 msgstr "QR コードのペイロードが大きすぎます。プッシュできるのは最大 %{count} バイトまでです。"
 
-#: ../../../app/models/push.rb:351
+#: ../../../app/models/push.rb:392
 msgid "are not available for expired pushes"
 msgstr "期限切れのプッシュ通知には利用できません"
 
-#: ../../../app/models/push.rb:352
+#: ../../../app/models/push.rb:393
 msgid "is not available for expired pushes"
 msgstr "期限切れのプッシュ通知には利用できません"
+
+#: ../../../app/services/release_check.rb:110
+msgid "Update check complete: version v%{version} is available on the stable channel."
+msgstr "アップデートチェック完了：バージョンv%{version}が安定版チャネルで利用可能です。"
+
+#: ../../../app/services/release_check.rb:112
+msgid "Update check complete: version v%{latest} is available."
+msgstr "アップデートチェック完了：バージョンv%{latest}が利用可能です。"
+
+#: ../../../app/services/release_check.rb:115
+msgid ""
+"Update check complete: you're running the current stable version (v%{version})"
+"."
+msgstr "アップデートチェックが完了しました。現在、安定版（v%{version}）を実行しています。"
+
+#: ../../../app/services/release_check.rb:117
+msgid "Update check complete: you're running the latest version (v%{version})."
+msgstr "アップデートチェックが完了しました。最新バージョン（v%{version}）が実行されています。"
 
 #: ../../../app/validators/multiple_emails_validator.rb:20
 msgid "has commas used in the wrong way"
@@ -381,7 +443,7 @@ msgid "Administration Home"
 msgstr "管理ホーム"
 
 #: ../../../app/views/admin/_navigation.html.erb:37
-#: ../../../app/views/admin/index.html.erb:121
+#: ../../../app/views/admin/index.html.erb:127
 msgid "System Administration"
 msgstr "システム管理"
 
@@ -390,13 +452,13 @@ msgid "Admin Users"
 msgstr "管理者ユーザー"
 
 #: ../../../app/views/admin/_navigation.html.erb:50
-#: ../../../app/views/admin/index.html.erb:161
+#: ../../../app/views/admin/index.html.erb:167
 #: ../../../app/views/madmin/dashboard/show.html.erb:1
 msgid "Data Explorer"
 msgstr "データエクスプローラー"
 
 #: ../../../app/views/admin/_navigation.html.erb:57
-#: ../../../app/views/admin/index.html.erb:146
+#: ../../../app/views/admin/index.html.erb:152
 #: ../../../app/views/layouts/mission_control/jobs/_application_selection.html.erb:37
 msgid "Background Jobs"
 msgstr "バックグラウンドジョブ"
@@ -406,6 +468,67 @@ msgstr "バックグラウンドジョブ"
 #: ../../../app/views/admin/custom_css/edit.html.erb:6
 msgid "Custom CSS"
 msgstr "カスタムCSS"
+
+#: ../../../app/views/admin/_release_banner.html.erb:10
+msgid "This update includes a security release. Please upgrade as soon as possible."
+msgstr "今回のアップデートにはセキュリティ対策が含まれています。できるだけ早くアップデートしてください。"
+
+#: ../../../app/views/admin/_release_banner.html.erb:15
+#: ../../../app/views/admin/_release_status_card.html.erb:34
+msgid "Docker users: re-pull pglombardo/pwpush:stable to upgrade."
+msgstr "Dockerユーザーの方へ：アップグレードするには、pglombardo/pwpush:stable を再度プルしてください。"
+
+#: ../../../app/views/admin/_release_banner.html.erb:20
+#: ../../../app/views/admin/_release_status_card.html.erb:39
+msgid "View release notes"
+msgstr "リリースノートを見る"
+
+#: ../../../app/views/admin/_release_banner.html.erb:25
+msgid "Dismiss"
+msgstr "却下する"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:5
+msgid "Version & Updates"
+msgstr "バージョンとアップデート"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:7
+#: ../../../app/views/admin/index.html.erb:21
+msgid "OSS Version %{version}"
+msgstr "OSSバージョン%{version}"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:11
+msgid "Update channel: %{channel}"
+msgstr "チャンネルを更新します: %{channel}"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:16
+msgid "Check now"
+msgstr "今すぐチェック"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:22
+msgid "Update checks are disabled for this instance."
+msgstr "このインスタンスでは、更新チェックが無効になっています。"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:26
+msgid "No update information yet. Run a check to see if a newer release is available."
+msgstr "現時点では更新情報はありません。より新しいリリースが利用可能かどうか確認してください。"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:44
+msgid ""
+"A newer release includes security fixes. This notice cannot be dismissed until"
+" you upgrade."
+msgstr "新しいリリースにはセキュリティ修正が含まれています。アップグレードするまで、この通知は閉じることができません。"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:48
+msgid "Newer releases"
+msgstr "最新リリース"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:57
+msgid "Security"
+msgstr "安全"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:69
+msgid "Notes"
+msgstr "カスタムドメインノート"
 
 #: ../../../app/views/admin/custom_css/edit.html.erb:7
 msgid ""
@@ -512,161 +635,157 @@ msgid ""
 "ocation."
 msgstr "この中央の場所からアプリケーション設定とシステム管理を管理します。"
 
-#: ../../../app/views/admin/index.html.erb:21
-msgid "OSS Version %{version}"
-msgstr "OSSバージョン%{version}"
-
-#: ../../../app/views/admin/index.html.erb:40
+#: ../../../app/views/admin/index.html.erb:46
 msgid "Total Users"
 msgstr "総ユーザー数"
 
-#: ../../../app/views/admin/index.html.erb:60
+#: ../../../app/views/admin/index.html.erb:66
 msgid "Total Pushes"
 msgstr "合計プッシュ数"
 
-#: ../../../app/views/admin/index.html.erb:80
+#: ../../../app/views/admin/index.html.erb:86
 msgid "Active Pushes"
 msgstr "アクティブプッシュ"
 
-#: ../../../app/views/admin/index.html.erb:100
+#: ../../../app/views/admin/index.html.erb:106
 msgid "Total Audit Logs"
 msgstr "監査ログの合計"
 
-#: ../../../app/views/admin/index.html.erb:123
+#: ../../../app/views/admin/index.html.erb:129
 msgid ""
 "Monitor system performance, manage background jobs, and analyze usage patterns"
 "."
 msgstr "システム パフォーマンスを監視し、バックグラウンド ジョブを管理し、使用パターンを分析します。"
 
-#: ../../../app/views/admin/index.html.erb:131
+#: ../../../app/views/admin/index.html.erb:137
 #: ../../../app/views/admin/users/index.html.erb:1
 #: ../../../app/views/admin/users/index.html.erb:9
 #: ../../../app/views/admin/users/index.html.erb:23
 msgid "Administrator Management"
 msgstr "管理者管理"
 
-#: ../../../app/views/admin/index.html.erb:132
+#: ../../../app/views/admin/index.html.erb:138
 msgid "Manage admin accounts and privileges"
 msgstr "管理者アカウントと権限を管理する"
 
-#: ../../../app/views/admin/index.html.erb:147
+#: ../../../app/views/admin/index.html.erb:153
 msgid "Monitor and manage queued tasks"
 msgstr "キューに入れられたタスクを監視および管理する"
 
-#: ../../../app/views/admin/index.html.erb:162
+#: ../../../app/views/admin/index.html.erb:168
 msgid "Query data and manage records"
 msgstr "データのクエリとレコードの管理"
 
-#: ../../../app/views/admin/index.html.erb:184
+#: ../../../app/views/admin/index.html.erb:190
 msgid "Database Administration"
 msgstr "データベース管理"
 
-#: ../../../app/views/admin/index.html.erb:186
+#: ../../../app/views/admin/index.html.erb:192
 msgid "Direct access to database records and user management tools."
 msgstr "データベース レコードおよびユーザー管理ツールへの直接アクセス。"
 
-#: ../../../app/views/admin/index.html.erb:192
+#: ../../../app/views/admin/index.html.erb:198
 msgid "Advanced Database Access"
 msgstr "高度なデータベースアクセス"
 
-#: ../../../app/views/admin/index.html.erb:193
+#: ../../../app/views/admin/index.html.erb:199
 msgid "Direct record manipulation and management"
 msgstr "直接的な記録操作と管理"
 
-#: ../../../app/views/admin/index.html.erb:196
+#: ../../../app/views/admin/index.html.erb:202
 msgid "Open Data Explorer"
 msgstr "データエクスプローラーを開く"
 
-#: ../../../app/views/admin/index.html.erb:218
+#: ../../../app/views/admin/index.html.erb:224
 msgid "Resources & Support"
 msgstr "リソースとサポート"
 
-#: ../../../app/views/admin/index.html.erb:220
+#: ../../../app/views/admin/index.html.erb:226
 msgid "Access documentation, source code, releases, and get help when you need it."
 msgstr "ドキュメント、ソース コード、リリースにアクセスし、必要なときにヘルプを受けることができます。"
 
-#: ../../../app/views/admin/index.html.erb:230
+#: ../../../app/views/admin/index.html.erb:236
 msgid "GitHub Repository"
 msgstr "GitHubリポジトリ"
 
-#: ../../../app/views/admin/index.html.erb:231
+#: ../../../app/views/admin/index.html.erb:237
 msgid "View source code and contribute"
 msgstr "ソースコードを表示して貢献する"
 
-#: ../../../app/views/admin/index.html.erb:246
+#: ../../../app/views/admin/index.html.erb:252
 msgid "Latest Releases"
 msgstr "最新リリース"
 
-#: ../../../app/views/admin/index.html.erb:247
+#: ../../../app/views/admin/index.html.erb:253
 msgid "View changelog and download updates"
 msgstr "変更履歴を表示し、アップデートをダウンロードする"
 
-#: ../../../app/views/admin/index.html.erb:262
+#: ../../../app/views/admin/index.html.erb:268
 #: ../../../app/views/pages/about.html.erb:102
 #: ../../../app/views/shared/_footer.html.erb:19
 #: ../../../app/views/users/first_runs/new.html.erb:190
 msgid "Documentation"
 msgstr "ドキュメンテーション"
 
-#: ../../../app/views/admin/index.html.erb:263
+#: ../../../app/views/admin/index.html.erb:269
 msgid "Complete setup and usage guides"
 msgstr "完全なセットアップと使用ガイド"
 
-#: ../../../app/views/admin/index.html.erb:278
+#: ../../../app/views/admin/index.html.erb:284
 msgid "Support"
 msgstr "サポート"
 
-#: ../../../app/views/admin/index.html.erb:279
+#: ../../../app/views/admin/index.html.erb:285
 msgid "Get help and report issues"
 msgstr "ヘルプを入手して問題を報告する"
 
-#: ../../../app/views/admin/index.html.erb:299
+#: ../../../app/views/admin/index.html.erb:305
 msgid "Getting Started"
 msgstr "はじめる"
 
-#: ../../../app/views/admin/index.html.erb:302
+#: ../../../app/views/admin/index.html.erb:308
 msgid ""
 "Welcome to the Password Pusher Administration Center! Here's your complete too"
 "lkit:"
 msgstr "パスワードプッシャー管理センターへようこそ！ツールキット一式はこちらです："
 
-#: ../../../app/views/admin/index.html.erb:304
+#: ../../../app/views/admin/index.html.erb:310
 msgid "👥 Manage Administrators:"
 msgstr "👥 管理者の管理:"
 
-#: ../../../app/views/admin/index.html.erb:304
+#: ../../../app/views/admin/index.html.erb:310
 msgid "Promote or revoke admin privileges for users in your system"
 msgstr "システム内のユーザーの管理者権限を昇格または取り消す"
 
-#: ../../../app/views/admin/index.html.erb:305
+#: ../../../app/views/admin/index.html.erb:311
 msgid "📊 Monitor Background Jobs:"
 msgstr "📊 バックグラウンドジョブを監視する:"
 
-#: ../../../app/views/admin/index.html.erb:305
+#: ../../../app/views/admin/index.html.erb:311
 msgid "Track email notifications, push cleanup, and system processing tasks"
 msgstr "メール通知、プッシュクリーンアップ、システム処理タスクを追跡します"
 
-#: ../../../app/views/admin/index.html.erb:306
+#: ../../../app/views/admin/index.html.erb:312
 msgid "🗄️ Explore Database:"
 msgstr "🗄️ データベースを探索:"
 
-#: ../../../app/views/admin/index.html.erb:306
+#: ../../../app/views/admin/index.html.erb:312
 msgid "Direct access to users, pushes, audit logs, and file storage records"
 msgstr "ユーザー、プッシュ、監査ログ、ファイルストレージレコードへの直接アクセス"
 
-#: ../../../app/views/admin/index.html.erb:307
+#: ../../../app/views/admin/index.html.erb:313
 msgid "📈 View System Stats:"
 msgstr "📈 システム統計を表示:"
 
-#: ../../../app/views/admin/index.html.erb:307
+#: ../../../app/views/admin/index.html.erb:313
 msgid "Monitor user activity, push counts, and audit log entries"
 msgstr "ユーザーアクティビティ、プッシュ数、監査ログエントリを監視する"
 
-#: ../../../app/views/admin/index.html.erb:308
+#: ../../../app/views/admin/index.html.erb:314
 msgid "🔍 Track Activity:"
 msgstr "🔍 アクティビティを追跡:"
 
-#: ../../../app/views/admin/index.html.erb:308
+#: ../../../app/views/admin/index.html.erb:314
 msgid "Review audit logs to understand system usage and security events"
 msgstr "監査ログを確認してシステムの使用状況とセキュリティイベントを把握する"
 
@@ -704,7 +823,7 @@ msgstr "最終サインイン"
 
 #: ../../../app/views/admin/users/index.html.erb:53
 #: ../../../app/views/admin/users/index.html.erb:145
-#: ../../../app/views/madmin/application/index.html.erb:63
+#: ../../../app/views/madmin/application/index.html.erb:71
 #: ../../../app/views/madmin/users/index.html.erb:63
 #: ../../../app/views/pushes/index.html.erb:37
 msgid "Actions"
@@ -768,18 +887,18 @@ msgstr "常連ユーザーなし"
 msgid "All users in the system are administrators."
 msgstr "システムのすべてのユーザーは管理者です。"
 
-#: ../../../app/views/application/_push_expiration.html.erb:2
+#: ../../../app/views/application/_push_expiration.html.erb:5
 #: ../../../app/views/pushes/audit.html.erb:95
 #: ../../../app/views/pushes/index.html.erb:88
 #: ../../../app/views/shared/_dashboard_header.html.erb:17
 msgid "Expired"
 msgstr "期限切れ"
 
-#: ../../../app/views/application/_push_expiration.html.erb:3
+#: ../../../app/views/application/_push_expiration.html.erb:6
 msgid "The file download links above will expire in:"
 msgstr "上記のファイルのダウンロード リンクの有効期限は以下のとおりです:"
 
-#: ../../../app/views/application/_push_expiration.html.erb:5
+#: ../../../app/views/application/_push_expiration.html.erb:8
 msgid "You can refresh the page to regenerate new download links if views remain."
 msgstr "ビューが残っている場合は、ページを更新して新しいダウンロード リンクを再生成できます。"
 
@@ -1051,7 +1170,7 @@ msgid "Disable two-factor authentication"
 msgstr "2要素認証を無効にする"
 
 #: ../../../app/views/devise/registrations/edit.html.erb:71
-#: ../../../app/views/devise/registrations/token.html.erb:59
+#: ../../../app/views/devise/registrations/token.html.erb:93
 #: ../../../app/views/pushes/show.html.erb:115
 msgid "Are you sure?"
 msgstr "本気ですか？"
@@ -1076,52 +1195,69 @@ msgstr "このトークンは、アカウントに固有です。コマンド �
 msgid "Make sure to keep this token secure.  It provides full access to your account."
 msgstr "このトークンは安全に保管してください。アカウントへのフルアクセスを提供します。"
 
-#: ../../../app/views/devise/registrations/token.html.erb:16
+#: ../../../app/views/devise/registrations/token.html.erb:26
+msgid "Copy this token now. It will not be shown again."
+msgstr "このトークンを今すぐコピーしてください。二度と表示されません。"
+
+#: ../../../app/views/devise/registrations/token.html.erb:29
 #: ../../../app/views/pushes/show.html.erb:4
 #: ../../../app/views/pushes/show.html.erb:64
 msgid "Copied!"
 msgstr "コピーしました！"
 
-#: ../../../app/views/devise/registrations/token.html.erb:17
+#: ../../../app/views/devise/registrations/token.html.erb:30
+#: ../../../app/views/devise/registrations/token.html.erb:55
 msgid "Current Token"
 msgstr "現在のトークン"
 
-#: ../../../app/views/devise/registrations/token.html.erb:18
+#: ../../../app/views/devise/registrations/token.html.erb:31
 msgid "Your API token is blurred out.  Click below to reveal it."
 msgstr "API トークンがぼやけています。下をクリックすると表示されます。"
 
-#: ../../../app/views/devise/registrations/token.html.erb:35
-#: ../../../app/views/devise/registrations/token.html.erb:41
+#: ../../../app/views/devise/registrations/token.html.erb:50
+msgid ""
+"Your existing API token still works, but it cannot be displayed. Generate a ne"
+"w token if you need to copy it."
+msgstr "既存のAPIトークンは引き続き有効ですが、表示することはできません。トークンをコピーする必要がある場合は、新しいトークンを生成してください。"
+
+#: ../../../app/views/devise/registrations/token.html.erb:56
+msgid ""
+"Only a hint of this token is stored. Generate a new token if you need to copy "
+"the full value."
+msgstr "このトークンには、その一部のみが保存されます。完全な値をコピーする必要がある場合は、新しいトークンを生成してください。"
+
+#: ../../../app/views/devise/registrations/token.html.erb:69
+#: ../../../app/views/devise/registrations/token.html.erb:75
 msgid "Regenerate Token"
 msgstr "トークンの再生成"
 
-#: ../../../app/views/devise/registrations/token.html.erb:37
+#: ../../../app/views/devise/registrations/token.html.erb:71
 msgid "To delete this token and regenerate a new one, use the button below."
 msgstr "このトークンを削除して新しいトークンを再生成するには、下のボタンを使用します。"
 
-#: ../../../app/views/devise/registrations/token.html.erb:38
+#: ../../../app/views/devise/registrations/token.html.erb:72
 msgid ""
 "Note that this will invalidate any tools that may be using the existing key an"
 "d will have to be updated with the new token."
 msgstr "これにより、既存のキーを使用している可能性のあるツールが無効になり、新しいトークンで更新する必要があることに注意してください。"
 
-#: ../../../app/views/devise/registrations/token.html.erb:52
+#: ../../../app/views/devise/registrations/token.html.erb:86
 msgid "Delete and generate a new API token?"
 msgstr "新しい API トークンを削除して生成しますか?"
 
-#: ../../../app/views/devise/registrations/token.html.erb:56
+#: ../../../app/views/devise/registrations/token.html.erb:90
 msgid "This will delete this token and "
 msgstr "これにより、このトークンが削除され、"
 
-#: ../../../app/views/devise/registrations/token.html.erb:57
+#: ../../../app/views/devise/registrations/token.html.erb:91
 msgid "invalidate any tools that may be using it"
 msgstr "それを使用している可能性のあるツールを無効にする"
 
-#: ../../../app/views/devise/registrations/token.html.erb:58
+#: ../../../app/views/devise/registrations/token.html.erb:92
 msgid "A new token will be generated in its place."
 msgstr "その場所に新しいトークンが生成されます。"
 
-#: ../../../app/views/devise/registrations/token.html.erb:62
+#: ../../../app/views/devise/registrations/token.html.erb:96
 #: ../../../app/views/madmin/application/_form.html.erb:212
 #: ../../../app/views/madmin/users/_form.html.erb:82
 #: ../../../app/views/pushes/audit.html.erb:220
@@ -1130,15 +1266,9 @@ msgstr "その場所に新しいトークンが生成されます。"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: ../../../app/views/devise/registrations/token.html.erb:63
+#: ../../../app/views/devise/registrations/token.html.erb:97
 msgid "Delete & Regenerate"
 msgstr "削除して再生成"
-
-#: ../../../app/views/devise/registrations/token.html.erb:63
-#: ../../../app/views/pushes/audit.html.erb:221
-#: ../../../app/views/pushes/show.html.erb:119
-msgid "Processing..."
-msgstr "処理..."
 
 #: ../../../app/views/devise/sessions/new.html.erb:12
 #: ../../../app/views/shared/_pw_generator_modal.html.erb:29
@@ -1338,7 +1468,7 @@ msgid "Edit %{name}"
 msgstr "%{name}を編集"
 
 #: ../../../app/views/madmin/application/edit.html.erb:13
-#: ../../../app/views/madmin/application/index.html.erb:77
+#: ../../../app/views/madmin/application/index.html.erb:85
 #: ../../../app/views/madmin/application/show.html.erb:25
 #: ../../../app/views/pushes/index.html.erb:103
 #: ../../../app/views/pushes/preview.html.erb:123
@@ -1360,33 +1490,35 @@ msgstr "%{name}レコードを管理する"
 msgid "New %{name}"
 msgstr "新着%{name}"
 
-#: ../../../app/views/madmin/application/index.html.erb:26
+#: ../../../app/views/madmin/application/index.html.erb:27
 #: ../../../app/views/madmin/users/index.html.erb:26
 msgid "Search %{name}..."
 msgstr "%{name}を検索..."
 
-#: ../../../app/views/madmin/application/index.html.erb:27
+#: ../../../app/views/madmin/application/index.html.erb:28
 #: ../../../app/views/madmin/users/index.html.erb:27
 msgid "Search"
 msgstr "検索"
 
-#: ../../../app/views/madmin/application/index.html.erb:40
+#: ../../../app/views/madmin/application/index.html.erb:41
 #: ../../../app/views/madmin/users/index.html.erb:40
 #: ../../../app/views/shared/_dashboard_header.html.erb:11
 msgid "All"
 msgstr "全て"
 
-#: ../../../app/views/madmin/application/index.html.erb:76
+#: ../../../app/views/madmin/application/index.html.erb:54
+msgid "Showing records that match the current filter."
+msgstr "現在のフィルター条件に一致するレコードを表示しています。"
+
+#: ../../../app/views/madmin/application/index.html.erb:55
+msgid "Clear filter"
+msgstr "フィルターをクリア"
+
+#: ../../../app/views/madmin/application/index.html.erb:84
 #: ../../../app/views/madmin/users/index.html.erb:82
-#: ../../../app/views/pushes/_files_form.html.erb:9
-#: ../../../app/views/pushes/_form.html.erb:9
-#: ../../../app/views/pushes/_qr_form.html.erb:9
-#: ../../../app/views/pushes/_url_form.html.erb:9
-#: ../../../app/views/pushes/audit.html.erb:35
+msgctxt "button"
 msgid "View"
-msgid_plural "Views"
-msgstr[0] "ビュー"
-msgstr[1] ""
+msgstr "表示"
 
 #: ../../../app/views/madmin/application/new.html.erb:18
 msgid "Create a new %{name} record"
@@ -2080,8 +2212,8 @@ msgid "Requests API availability (not available in OSS)"
 msgstr "APIの利用可否に関するリクエスト（OSSでは利用不可）"
 
 #: ../../../app/views/pages/api.html.erb:91
-#: ../../../app/views/pushes/_form.html.erb:103
-#: ../../../app/views/pushes/_qr_form.html.erb:83
+#: ../../../app/views/pushes/_form.html.erb:101
+#: ../../../app/views/pushes/_qr_form.html.erb:81
 msgid "Password Generator"
 msgstr "パスワードジェネレータ"
 
@@ -2613,81 +2745,75 @@ msgstr[1] ""
 msgid "Securely Send Files"
 msgstr "ファイルを安全に送信"
 
-#: ../../../app/views/pushes/_files_form.html.erb:6
-#: ../../../app/views/pushes/_form.html.erb:6
-#: ../../../app/views/pushes/_qr_form.html.erb:6
-#: ../../../app/views/pushes/_url_form.html.erb:6
-#: ../../../app/views/pushes/audit.html.erb:43
-msgid "Day"
-msgid_plural "Days"
-msgstr[0] "日間"
-msgstr[1] ""
-
-#: ../../../app/views/pushes/_files_form.html.erb:7
-#: ../../../app/views/pushes/_files_form.html.erb:90
-#: ../../../app/views/pushes/_form.html.erb:7
-#: ../../../app/views/pushes/_form.html.erb:134
-#: ../../../app/views/pushes/_qr_form.html.erb:7
-#: ../../../app/views/pushes/_qr_form.html.erb:114
-#: ../../../app/views/pushes/_url_form.html.erb:7
-#: ../../../app/views/pushes/_url_form.html.erb:58
-msgid "Days"
-msgstr "日間"
-
 #: ../../../app/views/pushes/_files_form.html.erb:10
-#: ../../../app/views/pushes/_files_form.html.erb:107
+#: ../../../app/views/pushes/_files_form.html.erb:162
 #: ../../../app/views/pushes/_form.html.erb:10
-#: ../../../app/views/pushes/_form.html.erb:150
-#: ../../../app/views/pushes/_qr_form.html.erb:10
-#: ../../../app/views/pushes/_qr_form.html.erb:130
-#: ../../../app/views/pushes/_url_form.html.erb:10
-#: ../../../app/views/pushes/_url_form.html.erb:76
-msgid "Views"
-msgstr "ビュー"
-
-#: ../../../app/views/pushes/_files_form.html.erb:12
-#: ../../../app/views/pushes/_files_form.html.erb:143
-#: ../../../app/views/pushes/_form.html.erb:12
 #: ../../../app/views/pushes/_form.html.erb:186
-#: ../../../app/views/pushes/_qr_form.html.erb:12
+#: ../../../app/views/pushes/_qr_form.html.erb:10
 #: ../../../app/views/pushes/_qr_form.html.erb:168
-#: ../../../app/views/pushes/_url_form.html.erb:12
+#: ../../../app/views/pushes/_url_form.html.erb:10
 #: ../../../app/views/pushes/_url_form.html.erb:104
 #: ../../../app/views/shared/_pw_generator_modal.html.erb:143
 msgid "Save"
 msgstr "保存"
 
-#: ../../../app/views/pushes/_files_form.html.erb:13
-#: ../../../app/views/pushes/_form.html.erb:13
-#: ../../../app/views/pushes/_qr_form.html.erb:13
-#: ../../../app/views/pushes/_url_form.html.erb:13
+#: ../../../app/views/pushes/_files_form.html.erb:11
+#: ../../../app/views/pushes/_form.html.erb:11
+#: ../../../app/views/pushes/_qr_form.html.erb:11
+#: ../../../app/views/pushes/_url_form.html.erb:11
 msgid "Saved!"
 msgstr "保存しました！"
 
-#: ../../../app/views/pushes/_files_form.html.erb:28
+#: ../../../app/views/pushes/_files_form.html.erb:26
 msgid "Uploaded Files"
 msgstr "アップロードされたファイル"
 
-#: ../../../app/views/pushes/_files_form.html.erb:44
+#: ../../../app/views/pushes/_files_form.html.erb:42
 msgid "Are you sure you want to delete this file?"
 msgstr "このファイルを削除してもよろしいですか?"
 
-#: ../../../app/views/pushes/_files_form.html.erb:57
+#: ../../../app/views/pushes/_files_form.html.erb:55
 msgid "Add Files..."
 msgstr "追加ファイル..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:72
+#: ../../../app/views/pushes/_files_form.html.erb:70
+msgid "Cancel upload"
+msgstr "アップロードをキャンセル"
+
+#: ../../../app/views/pushes/_files_form.html.erb:71
+msgid "Uploading..."
+msgstr "アップロード中..."
+
+#: ../../../app/views/pushes/_files_form.html.erb:85
 msgid "You can upload up to %{count} files per push."
 msgstr "プッシュごとに最大%{count}ファイルをアップロードできます。"
 
-#: ../../../app/views/pushes/_files_form.html.erb:76
-#: ../../../app/views/pushes/_form.html.erb:120
-#: ../../../app/views/pushes/_qr_form.html.erb:100
-#: ../../../app/views/pushes/_url_form.html.erb:44
+#: ../../../app/views/pushes/_files_form.html.erb:87
+msgid "Maximum size per file is %{size}."
+msgstr "ファイルあたりの最大サイズは%{size}です。"
+
+#: ../../../app/views/pushes/_files_form.html.erb:93
+#: ../../../app/views/pushes/_form.html.erb:118
+#: ../../../app/views/pushes/_qr_form.html.erb:98
+#: ../../../app/views/pushes/_url_form.html.erb:42
 msgid "Expire secret link and delete after:"
 msgstr "リンクを期限切れにする条件を設定する"
 
-#: ../../../app/views/pushes/_files_form.html.erb:110
+#: ../../../app/views/pushes/_files_form.html.erb:96
+#: ../../../app/views/pushes/_form.html.erb:121
+#: ../../../app/views/pushes/_qr_form.html.erb:101
+#: ../../../app/views/pushes/_url_form.html.erb:45
+msgid "Expiration in days"
+msgstr "有効期限（日数）"
+
+#: ../../../app/views/pushes/_files_form.html.erb:114
+#: ../../../app/views/pushes/_form.html.erb:138
+#: ../../../app/views/pushes/_qr_form.html.erb:118
+#: ../../../app/views/pushes/_url_form.html.erb:63
+msgid "Expiration in views"
+msgstr "視聴回数の有効期限"
+
+#: ../../../app/views/pushes/_files_form.html.erb:129
 #: ../../../app/views/pushes/_form.html.erb:153
 #: ../../../app/views/pushes/_qr_form.html.erb:133
 #: ../../../app/views/pushes/_url_form.html.erb:79
@@ -2695,41 +2821,41 @@ msgstr "リンクを期限切れにする条件を設定する"
 msgid "(whichever comes first)"
 msgstr "（いずれか早い方）"
 
-#: ../../../app/views/pushes/_files_form.html.erb:124
+#: ../../../app/views/pushes/_files_form.html.erb:143
 #: ../../../app/views/pushes/_form.html.erb:167
 #: ../../../app/views/pushes/_qr_form.html.erb:148
 #: ../../../app/views/pushes/_url_form.html.erb:94
 msgid "Use a 1-click retrieval step"
 msgstr "ワンクリック取得ステップを使用する"
 
-#: ../../../app/views/pushes/_files_form.html.erb:125
+#: ../../../app/views/pushes/_files_form.html.erb:144
 #: ../../../app/views/pushes/_form.html.erb:168
 #: ../../../app/views/pushes/_qr_form.html.erb:149
 #: ../../../app/views/pushes/audit.html.erb:70
 msgid "Helps to avoid chat systems and URL scanners from eating up views."
 msgstr "チャット システムや URL スキャナーがビューを食い尽くすのを防ぐのに役立ちます。"
 
-#: ../../../app/views/pushes/_files_form.html.erb:133
+#: ../../../app/views/pushes/_files_form.html.erb:152
 #: ../../../app/views/pushes/_form.html.erb:176
 #: ../../../app/views/pushes/_qr_form.html.erb:158
 msgid "Allow immediate deletion"
 msgstr "即時削除を許可する"
 
-#: ../../../app/views/pushes/_files_form.html.erb:134
+#: ../../../app/views/pushes/_files_form.html.erb:153
 #: ../../../app/views/pushes/_form.html.erb:177
 #: ../../../app/views/pushes/_qr_form.html.erb:159
 msgid "Allow users to delete this push once retrieved."
 msgstr "取得したプッシュをユーザーが削除できるようにします。"
 
-#: ../../../app/views/pushes/_files_form.html.erb:143
+#: ../../../app/views/pushes/_files_form.html.erb:162
 #: ../../../app/views/pushes/_form.html.erb:186
 #: ../../../app/views/pushes/_qr_form.html.erb:168
 #: ../../../app/views/pushes/_url_form.html.erb:104
 msgid "the above settings as the page default."
 msgstr "上記の設定をページのデフォルトとして使用します。"
 
-#: ../../../app/views/pushes/_files_form.html.erb:153
-#: ../../../app/views/pushes/_files_form.html.erb:176
+#: ../../../app/views/pushes/_files_form.html.erb:172
+#: ../../../app/views/pushes/_files_form.html.erb:195
 #: ../../../app/views/pushes/_form.html.erb:196
 #: ../../../app/views/pushes/_form.html.erb:206
 #: ../../../app/views/pushes/_qr_form.html.erb:178
@@ -2739,26 +2865,26 @@ msgstr "上記の設定をページのデフォルトとして使用します。
 msgid "Optional"
 msgstr "オプション"
 
-#: ../../../app/views/pushes/_files_form.html.erb:156
+#: ../../../app/views/pushes/_files_form.html.erb:175
 #: ../../../app/views/pushes/_form.html.erb:199
 #: ../../../app/views/pushes/_qr_form.html.erb:181
 #: ../../../app/views/pushes/_url_form.html.erb:117
 msgid "A name shown in the dashboard, notifications and emails."
 msgstr "ダッシュボード、通知、メールに表示される名前。"
 
-#: ../../../app/views/pushes/_files_form.html.erb:161
+#: ../../../app/views/pushes/_files_form.html.erb:180
 msgid "Message"
 msgstr "メッセージ"
 
-#: ../../../app/views/pushes/_files_form.html.erb:164
+#: ../../../app/views/pushes/_files_form.html.erb:183
 msgid "Optional: A message to be included with the push"
 msgstr "オプション: プッシュに含めるメッセージ"
 
-#: ../../../app/views/pushes/_files_form.html.erb:168
+#: ../../../app/views/pushes/_files_form.html.erb:187
 msgid "Encrypted and visible to the receiving party"
 msgstr "暗号化され、受信者に表示されます"
 
-#: ../../../app/views/pushes/_files_form.html.erb:173
+#: ../../../app/views/pushes/_files_form.html.erb:192
 #: ../../../app/views/pushes/_form.html.erb:203
 #: ../../../app/views/pushes/_qr_form.html.erb:185
 #: ../../../app/views/pushes/_url_form.html.erb:121
@@ -2766,46 +2892,46 @@ msgstr "暗号化され、受信者に表示されます"
 msgid "Note"
 msgstr "ノート"
 
-#: ../../../app/views/pushes/_files_form.html.erb:179
+#: ../../../app/views/pushes/_files_form.html.erb:198
 #: ../../../app/views/pushes/_form.html.erb:209
 #: ../../../app/views/pushes/_qr_form.html.erb:191
 #: ../../../app/views/pushes/_url_form.html.erb:127
 msgid "Encrypted and visible only to you"
 msgstr "暗号化され、自分だけに表示されます"
 
-#: ../../../app/views/pushes/_files_form.html.erb:184
+#: ../../../app/views/pushes/_files_form.html.erb:203
 msgid ""
 "Once expired, all files and content of the push will be deleted immediately an"
 "d entirely."
 msgstr "有効期限が切れると、プッシュのすべてのファイルとコンテンツはすぐに完全に削除されます。"
 
-#: ../../../app/views/pushes/_files_form.html.erb:185
+#: ../../../app/views/pushes/_files_form.html.erb:204
 #: ../../../app/views/pushes/_url_form.html.erb:133
 msgid "An audit log of activity will be available."
 msgstr "アクティビティの監査ログが利用可能になります。"
 
-#: ../../../app/views/pushes/_files_form.html.erb:194
+#: ../../../app/views/pushes/_files_form.html.erb:213
 #: ../../../app/views/pushes/_form.html.erb:224
 #: ../../../app/views/pushes/_qr_form.html.erb:206
 #: ../../../app/views/pushes/_url_form.html.erb:142
 msgid "Updating..."
 msgstr "更新中..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:194
+#: ../../../app/views/pushes/_files_form.html.erb:213
 #: ../../../app/views/pushes/_form.html.erb:224
 #: ../../../app/views/pushes/_qr_form.html.erb:206
 #: ../../../app/views/pushes/_url_form.html.erb:142
 msgid "Update Push"
 msgstr "アップデートプッシュ"
 
-#: ../../../app/views/pushes/_files_form.html.erb:196
+#: ../../../app/views/pushes/_files_form.html.erb:215
 #: ../../../app/views/pushes/_form.html.erb:226
 #: ../../../app/views/pushes/_qr_form.html.erb:208
 #: ../../../app/views/pushes/_url_form.html.erb:144
 msgid "Pushing..."
 msgstr "押す..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:196
+#: ../../../app/views/pushes/_files_form.html.erb:215
 #: ../../../app/views/pushes/_form.html.erb:226
 #: ../../../app/views/pushes/_qr_form.html.erb:208
 #: ../../../app/views/pushes/_url_form.html.erb:144
@@ -2816,53 +2942,53 @@ msgstr "変換する"
 msgid "Securely Send a Password"
 msgstr "パスワードを安全に送信する"
 
-#: ../../../app/views/pushes/_form.html.erb:33
-#: ../../../app/views/pushes/_qr_form.html.erb:33
+#: ../../../app/views/pushes/_form.html.erb:31
+#: ../../../app/views/pushes/_qr_form.html.erb:31
 msgid "%{value} bits"
 msgstr "%{value} ビット"
 
-#: ../../../app/views/pushes/_form.html.erb:34
+#: ../../../app/views/pushes/_form.html.erb:32
 #: ../../../app/views/pushes/_passphrase_field.html.erb:10
-#: ../../../app/views/pushes/_qr_form.html.erb:34
+#: ../../../app/views/pushes/_qr_form.html.erb:32
 msgid "Password generation failed."
 msgstr "パスワードの生成に失敗しました。"
 
-#: ../../../app/views/pushes/_form.html.erb:50
+#: ../../../app/views/pushes/_form.html.erb:48
 msgid "Content is hidden for privacy. Click the field below to reveal and edit."
 msgstr "プライバシー保護のため、コンテンツは非表示になっています。下のフィールドをクリックすると表示・編集できます。"
 
-#: ../../../app/views/pushes/_form.html.erb:54
-#: ../../../app/views/pushes/_form.html.erb:71
+#: ../../../app/views/pushes/_form.html.erb:52
+#: ../../../app/views/pushes/_form.html.erb:69
 msgid "Enter the Password or Text to push..."
 msgstr "パスワードまたはプッシュするテキストを入力してください..."
 
-#: ../../../app/views/pushes/_form.html.erb:67
-#: ../../../app/views/pushes/_form.html.erb:86
-#: ../../../app/views/pushes/_form.html.erb:87
-#: ../../../app/views/pushes/_qr_form.html.erb:47
-#: ../../../app/views/pushes/_qr_form.html.erb:67
-#: ../../../app/views/pushes/_qr_form.html.erb:68
+#: ../../../app/views/pushes/_form.html.erb:65
+#: ../../../app/views/pushes/_form.html.erb:84
+#: ../../../app/views/pushes/_form.html.erb:85
+#: ../../../app/views/pushes/_qr_form.html.erb:45
+#: ../../../app/views/pushes/_qr_form.html.erb:65
+#: ../../../app/views/pushes/_qr_form.html.erb:66
 msgid "Hide payload"
 msgstr "ペイロードを非表示にする"
 
-#: ../../../app/views/pushes/_form.html.erb:68
-#: ../../../app/views/pushes/_qr_form.html.erb:48
+#: ../../../app/views/pushes/_form.html.erb:66
+#: ../../../app/views/pushes/_qr_form.html.erb:46
 msgid "Show payload"
 msgstr "ペイロードを表示"
 
-#: ../../../app/views/pushes/_form.html.erb:96
-#: ../../../app/views/pushes/_qr_form.html.erb:76
+#: ../../../app/views/pushes/_form.html.erb:94
+#: ../../../app/views/pushes/_qr_form.html.erb:74
 msgid "Characters"
 msgstr "文字"
 
-#: ../../../app/views/pushes/_form.html.erb:107
-#: ../../../app/views/pushes/_qr_form.html.erb:87
+#: ../../../app/views/pushes/_form.html.erb:105
+#: ../../../app/views/pushes/_qr_form.html.erb:85
 #: ../../../app/views/shared/_pw_generate_confirm_modal.html.erb:18
 msgid "Generate Password"
 msgstr "パスワードの生成"
 
-#: ../../../app/views/pushes/_form.html.erb:111
-#: ../../../app/views/pushes/_qr_form.html.erb:91
+#: ../../../app/views/pushes/_form.html.erb:109
+#: ../../../app/views/pushes/_qr_form.html.erb:89
 msgid "Configure Generator"
 msgstr "ジェネレーターの設定"
 
@@ -2912,7 +3038,7 @@ msgstr "パスフレーズを生成する"
 msgid "Securely Send a QR Code"
 msgstr "QRコードを安全に送信する"
 
-#: ../../../app/views/pushes/_qr_form.html.erb:51
+#: ../../../app/views/pushes/_qr_form.html.erb:49
 msgid "Enter up to 1024 characters..."
 msgstr "最大 1024 文字を入力してください..."
 
@@ -2931,11 +3057,11 @@ msgstr "パスワードがぼやけています。下をクリックすると表
 msgid "Securely Send URLs"
 msgstr "URL を安全に送信する"
 
-#: ../../../app/views/pushes/_url_form.html.erb:26
+#: ../../../app/views/pushes/_url_form.html.erb:24
 msgid "URL Redirection"
 msgstr "URL リダイレクト"
 
-#: ../../../app/views/pushes/_url_form.html.erb:30
+#: ../../../app/views/pushes/_url_form.html.erb:28
 msgid "Enter the URL to redirect to..."
 msgstr "リダイレクト先の URL を入力してください..."
 
@@ -2954,12 +3080,6 @@ msgstr "有効期限が切れると、プッシュ URL は完全に削除され�
 #: ../../../app/views/pushes/audit.html.erb:1
 msgid "Audit Log for %{push_id}"
 msgstr "%{push_id} の監査ログ"
-
-#: ../../../app/views/pushes/audit.html.erb:4
-#: ../../../app/views/pushes/index.html.erb:107
-#: ../../../app/views/pushes/preview.html.erb:120
-msgid "Audit Log"
-msgstr "監査ログ"
 
 #: ../../../app/views/pushes/audit.html.erb:7
 msgid "Pushed on"
@@ -2986,9 +3106,28 @@ msgstr "設定"
 msgid "Expire after"
 msgstr "期限切れ"
 
+#: ../../../app/views/pushes/audit.html.erb:35
+msgid "View"
+msgid_plural "Views"
+msgstr[0] "ビュー"
+msgstr[1] ""
+
 #: ../../../app/views/pushes/audit.html.erb:36
 msgid "The push expires after this number of views."
 msgstr "この数のビューが経過すると、プッシュは期限切れになります。"
+
+#: ../../../app/views/pushes/audit.html.erb:43
+#: ../../../test/helpers/pushes_helper_test.rb:222
+#: ../../../test/helpers/pushes_helper_test.rb:223
+#: ../../../test/helpers/pushes_helper_test.rb:224
+#: ../../../test/helpers/pushes_helper_test.rb:226
+#: ../../../test/helpers/pushes_helper_test.rb:227
+#: ../../../test/helpers/pushes_helper_test.rb:228
+#: ../../../test/helpers/pushes_helper_test.rb:229
+msgid "Day"
+msgid_plural "Days"
+msgstr[0] "日間"
+msgstr[1] ""
 
 #: ../../../app/views/pushes/audit.html.erb:44
 msgid "The push expires after this number of days."
@@ -3129,6 +3268,11 @@ msgid ""
 "The audit log (including future attempted views) will still be maintained goin"
 "g forward."
 msgstr "監査ログ (今後試行されるビューを含む) は、今後も維持されます。"
+
+#: ../../../app/views/pushes/audit.html.erb:221
+#: ../../../app/views/pushes/show.html.erb:119
+msgid "Processing..."
+msgstr "処理..."
 
 #: ../../../app/views/pushes/audit.html.erb:234
 msgid "Activity Log"
@@ -3881,6 +4025,14 @@ msgstr "コードをスキャンできない場合は、この秘密情報を手
 msgid "Enable two-factor authentication"
 msgstr "2要素認証を有効にする"
 
+#: ../../../lib/pwpush/file_limits.rb:58 ../../../lib/pwpush/file_limits.rb:65
+msgid "%{filename} is too large. Maximum size per file is %{size}."
+msgstr "%{filename} は大きすぎます。ファイルあたりの最大サイズは %{size} です。"
+
+#: ../../../lib/pwpush/file_limits.rb:60
+msgid "This file is too large. Maximum size per file is %{size}."
+msgstr "このファイルは大きすぎます。ファイルあたりの最大サイズは%{size}です。"
+
 #: ../../../lib/pwpush/generator/charsets.rb:27
 msgid "Character set is empty."
 msgstr "文字セットが空です。"
@@ -3925,3 +4077,61 @@ msgstr "%{name} は %{min} と %{max} の間にある必要があります。"
 #: ../../../lib/pwpush/generator/wordlists.rb:29
 msgid "Word list missing for %{language}"
 msgstr "%{language} の単語リストがありません"
+
+#: ../../../lib/pwpush/multipart/session.rb:25
+#: ../../../lib/pwpush/multipart/session.rb:27
+msgid "File size is invalid."
+msgstr "ファイルサイズが無効です。"
+
+#: ../../../lib/pwpush/multipart/session.rb:33
+msgid "A filename is required."
+msgstr "ファイル名は必須です。"
+
+#: ../../../lib/pwpush/multipart/session.rb:70
+msgid "Could not start the upload. Please try again."
+msgstr "アップロードを開始できませんでした。もう一度お試しください。"
+
+#: ../../../lib/pwpush/multipart/session.rb:77
+#: ../../../lib/pwpush/multipart/session.rb:81
+#: ../../../lib/pwpush/multipart/session.rb:109
+#: ../../../lib/pwpush/multipart/session.rb:111
+msgid "Upload not found."
+msgstr "アップロードファイルが見つかりません。"
+
+#: ../../../lib/pwpush/multipart/session.rb:110
+msgid "This upload has already been attached."
+msgstr "このファイルは既に添付されています。"
+
+#: ../../../lib/pwpush/multipart/session.rb:146
+msgid "No parts were requested."
+msgstr "部品の要求はありませんでした。"
+
+#: ../../../lib/pwpush/multipart/session.rb:147
+msgid "Too many parts requested at once."
+msgstr "一度に要求された部品が多すぎます。"
+
+#: ../../../lib/pwpush/multipart/session.rb:167
+msgid "Part numbers are invalid."
+msgstr "部品番号が無効です。"
+
+#: ../../../lib/pwpush/multipart/session.rb:190
+msgid "Could not complete the upload. Please try again."
+msgstr "アップロードを完了できませんでした。もう一度お試しください。"
+
+#: ../../../lib/pwpush/multipart/session.rb:205
+msgid "Part number is out of range."
+msgstr "部品番号が範囲外です。"
+
+#: ../../../lib/pwpush/multipart/session.rb:218
+msgid "Uploaded parts are invalid."
+msgstr "アップロードされた部品は無効です。"
+
+#: ../../../lib/pwpush/multipart/session.rb:227
+msgid "The uploaded file does not match the expected size."
+msgstr "アップロードされたファイルのサイズが想定サイズと一致しません。"
+
+#: ../../../lib/pwpush/multipart/session.rb:266
+#: ../../../lib/pwpush/multipart/session.rb:269
+#: ../../../lib/pwpush/multipart/session.rb:270
+msgid "Uploaded parts are incomplete."
+msgstr "アップロードされた部分は不完全です。"

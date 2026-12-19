@@ -1,31 +1,29 @@
 # Helm
 
-A basic Helm deploy of Password Push
+The Password Pusher Helm chart has moved to [apnotic/pwpush-helm](https://github.com/apnotic/pwpush-helm) (`charts/passwordpusher`, chart name `passwordpusher`).
 
-## Quickstart
+Docs: [Self-hosted Kubernetes](https://docs.pwpush.com/docs/self-hosted-kubernetes/).
 
-Requires Helm 3+
+## Install
 
-```
-helm install
-  --create-namespace \
-  --namespace pwpush \
-  my-passwordpusher \
-  .
-```
+Requires Helm 3+.
 
-Where `.` is the path to this `helm` directory. This will create a basic deployment and service, which you can forward to your local machine by running:
-
-```
-kubectl port-forward --namespace pwpush svc/my-passwordpusher-helm 5555:5100
+```bash
+helm repo add pwpush https://apnotic.github.io/pwpush-helm
+helm repo update
+helm install my-passwordpusher pwpush/passwordpusher
 ```
 
-and then opening up your browser to [localhost:5555](http://localhost:5555).
+Or from OCI:
 
-## Uninstall
-
+```bash
+helm install my-passwordpusher oci://ghcr.io/apnotic/charts/passwordpusher
 ```
-helm uninstall \
-  -n pwpush \
-  my-passwordpush
+
+## Upgrade from this directory
+
+The chart name (`passwordpusher`) and resource names are unchanged. An existing install from `containers/helm` can be upgraded in place:
+
+```bash
+helm upgrade my-passwordpusher pwpush/passwordpusher
 ```

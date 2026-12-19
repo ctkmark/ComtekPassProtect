@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pwpush-oss 1.0\n"
 "Report-Msgid-Bugs-To: contact@translation.io\n"
-"POT-Creation-Date: 2026-10-16 13:05+0200\n"
-"PO-Revision-Date: 2026-10-16 11:05+0000\n"
+"POT-Creation-Date: 2026-12-05 16:29+0100\n"
+"PO-Revision-Date: 2026-12-05 15:29+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Czech\n"
 "Language: cs\n"
@@ -26,6 +26,10 @@ msgstr "Vlastní CSS byl úspěšně aktualizován."
 msgid "Error updating CSS: %{error}"
 msgstr "Chyba při aktualizaci CSS: %{error}"
 
+#: ../../../app/controllers/admin/release_checks_controller.rb:16
+msgid "Could not check for updates. Try again later."
+msgstr "Nepodařilo se zkontrolovat aktualizace. Zkuste to znovu později."
+
 #: ../../../app/controllers/admin/users_controller.rb:49
 msgid "You cannot delete your own account."
 msgstr "Svůj vlastní účet smazat nemůžete."
@@ -41,9 +45,9 @@ msgstr "Příliš mnoho pokusů o zadání hesla. Zkuste to prosím znovu za min
 #: ../../../app/controllers/api/v2/pushes_controller.rb:84
 #: ../../../app/controllers/pushes_controller.rb:129
 #: ../../../app/controllers/pushes_controller.rb:176
-#: ../../../app/controllers/pushes_controller.rb:270
-#: ../../../app/controllers/pushes_controller.rb:326
-#: ../../../app/controllers/pushes_controller.rb:356
+#: ../../../app/controllers/pushes_controller.rb:284
+#: ../../../app/controllers/pushes_controller.rb:340
+#: ../../../app/controllers/pushes_controller.rb:370
 msgid "That push doesn't belong to you."
 msgstr "Ten tlak ti nepatří."
 
@@ -63,7 +67,7 @@ msgid "Too many email notification requests. Please try again in a minute."
 msgstr "Příliš mnoho žádostí o e-mailová oznámení. Zkuste to prosím znovu za minutu."
 
 #: ../../../app/controllers/api/v2/pushes_controller.rb:93
-#: ../../../app/controllers/pushes_controller.rb:279
+#: ../../../app/controllers/pushes_controller.rb:293
 #: ../../../app/views/pages/api.html.erb:313
 msgid "Recipient(s) are added to the queue to be sent."
 msgstr "Příjemce(é) jsou přidáni do fronty k odeslání."
@@ -75,6 +79,22 @@ msgstr "Příjemce(é) jsou přidáni do fronty k odeslání."
 #: ../../../test/integration/require_mfa_test.rb:74
 msgid "Two-factor authentication is required. Please set it up to continue."
 msgstr "Je vyžadováno dvoufaktorové ověřování. Pro pokračování jej prosím nastavte."
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:13
+#: ../../../app/controllers/multipart_uploads_controller.rb:18
+msgid "Too many requests. Please try again in a minute."
+msgstr "Příliš mnoho požadavků. Zkuste to prosím znovu za minutu."
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:59
+#: ../../../app/controllers/pushes_controller.rb:558
+#: ../../../app/models/push.rb:341
+msgid "File pushes are disabled."
+msgstr "Odesílání souborů je zakázáno."
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:69
+#: ../../../lib/pwpush/multipart/session.rb:85
+msgid "Multipart uploads are not available."
+msgstr "Vícedílné nahrávání není k dispozici."
 
 #: ../../../app/controllers/pushes_controller.rb:109
 msgid ""
@@ -101,75 +121,70 @@ msgstr "musí být alespoň %{count} (počet uplynulých dnů + 1)."
 msgid "must be at least %{count} (views already consumed + 1)."
 msgstr "musí být alespoň %{count} (počet již spotřebovaných zobrazení + 1)."
 
-#: ../../../app/controllers/pushes_controller.rb:241
-#: ../../../app/models/push.rb:121
+#: ../../../app/controllers/pushes_controller.rb:242
+#: ../../../app/models/push.rb:129
 msgid "You can only attach up to %{count} files per push."
 msgstr "Na jedno push můžete připojit maximálně %{count} souborů."
 
-#: ../../../app/controllers/pushes_controller.rb:254
+#: ../../../app/controllers/pushes_controller.rb:268
 msgid "Push was successfully updated."
 msgstr "Push byl úspěšně aktualizován."
 
-#: ../../../app/controllers/pushes_controller.rb:319
-#: ../../../app/controllers/pushes_controller.rb:503
+#: ../../../app/controllers/pushes_controller.rb:333
+#: ../../../app/controllers/pushes_controller.rb:525
 #: ../../../test/integration/disable_logins_test.rb:54
 msgid "The audit log is only available when signed in."
 msgstr "Protokol auditu je k dispozici pouze po přihlášení."
 
-#: ../../../app/controllers/pushes_controller.rb:321
+#: ../../../app/controllers/pushes_controller.rb:335
 msgid "You must be signed in to view the audit log."
 msgstr "Pro zobrazení protokolu auditu se musíte přihlásit."
 
-#: ../../../app/controllers/pushes_controller.rb:336
+#: ../../../app/controllers/pushes_controller.rb:350
 msgid "That push is not deletable by viewers and does not belong to you."
 msgstr "Toto oznámení nemohou diváci smazat a nepatří vám."
 
-#: ../../../app/controllers/pushes_controller.rb:341
-#: ../../../app/controllers/pushes_controller.rb:362
+#: ../../../app/controllers/pushes_controller.rb:355
+#: ../../../app/controllers/pushes_controller.rb:376
 msgid "That push has already expired."
 msgstr "Platnost tohoto podnětu již vypršela."
 
-#: ../../../app/controllers/pushes_controller.rb:349
+#: ../../../app/controllers/pushes_controller.rb:363
 #: ../../../app/views/pushes/audit.html.erb:96
 msgid "The push content has been deleted and the secret URL expired."
 msgstr "Push obsah byl smazán a platnost tajné adresy URL vypršela."
 
-#: ../../../app/controllers/pushes_controller.rb:368
+#: ../../../app/controllers/pushes_controller.rb:382
 msgid "You cannot delete the last file from a file push."
 msgstr "Z nahrání souboru nelze smazat poslední soubor."
 
-#: ../../../app/controllers/pushes_controller.rb:377
+#: ../../../app/controllers/pushes_controller.rb:391
 msgid "File was successfully deleted."
 msgstr "Soubor byl úspěšně smazán."
 
-#: ../../../app/controllers/pushes_controller.rb:379
+#: ../../../app/controllers/pushes_controller.rb:393
 msgid "File not found."
 msgstr "Soubor nebyl nalezen."
 
-#: ../../../app/controllers/pushes_controller.rb:495
+#: ../../../app/controllers/pushes_controller.rb:517
 #: ../../../test/integration/disable_logins_test.rb:144
 msgid "The push dashboard is not available while logins are disabled."
 msgstr "Panel push requestů není k dispozici, pokud jsou přihlášení zakázána."
 
-#: ../../../app/controllers/pushes_controller.rb:528
+#: ../../../app/controllers/pushes_controller.rb:550
 #: ../../../test/integration/disable_logins_test.rb:135
 msgid "File pushes are unavailable while logins are disabled."
 msgstr "Odesílání souborů není k dispozici, pokud je přihlášení zakázáno."
 
-#: ../../../app/controllers/pushes_controller.rb:536
-#: ../../../app/models/push.rb:300
-msgid "File pushes are disabled."
-msgstr "Odesílání souborů je zakázáno."
-
-#: ../../../app/controllers/pushes_controller.rb:541
-#: ../../../app/models/push.rb:304
+#: ../../../app/controllers/pushes_controller.rb:563
+#: ../../../app/models/push.rb:345
 #: ../../../test/controllers/urls_controller_test.rb:110
 #: ../../../test/controllers/urls_controller_test.rb:127
 msgid "URL pushes are disabled."
 msgstr "Odesílání URL adres je zakázáno."
 
-#: ../../../app/controllers/pushes_controller.rb:553
-#: ../../../app/models/push.rb:308
+#: ../../../app/controllers/pushes_controller.rb:575
+#: ../../../app/models/push.rb:349
 #: ../../../test/controllers/qr_push_controller_test.rb:128
 #: ../../../test/controllers/qr_push_controller_test.rb:144
 msgid "QR code pushes are disabled."
@@ -187,11 +202,11 @@ msgstr ""
 "Neplatný nebo chybějící spouštěcí kód. Zkontrolujte prosím spouštěcí kód v pro"
 "tokolech aplikace."
 
-#: ../../../app/controllers/users/sessions_controller.rb:58
+#: ../../../app/controllers/users/sessions_controller.rb:62
 msgid "Session expired. Please sign in again."
 msgstr "Relace vypršela. Přihlaste se prosím znovu."
 
-#: ../../../app/controllers/users/sessions_controller.rb:70
+#: ../../../app/controllers/users/sessions_controller.rb:90
 #: ../../../app/controllers/users/two_factor_controller.rb:25
 msgid "Incorrect verification code."
 msgstr "Nesprávný ověřovací kód."
@@ -212,7 +227,27 @@ msgstr "Dvoufaktorové ověřování nelze zakázat, protože ho vyžaduje admin
 msgid "Two-factor authentication has been disabled."
 msgstr "Dvoufaktorové ověřování bylo zakázáno."
 
-#: ../../../app/helpers/pushes_helper.rb:15
+#: ../../../app/helpers/admin_helper.rb:14
+msgid ""
+"Password Pusher v%{version} is now available on the stable channel (you're run"
+"ning v%{current})."
+msgstr ""
+"Password Pusher v%{version} je nyní k dispozici na stabilním kanálu (používáte"
+" verzi v%{current})."
+
+#: ../../../app/helpers/admin_helper.rb:19
+msgid "Password Pusher v%{latest} is available (you're running v%{current})"
+msgstr "Password Pusher v%{latest} je k dispozici (spouštíte verzi%{current})"
+
+#: ../../../app/helpers/admin_helper.rb:28
+msgid "You're running the current stable version."
+msgstr "Používáte aktuální stabilní verzi."
+
+#: ../../../app/helpers/admin_helper.rb:30
+msgid "You're running the latest version."
+msgstr "Používáte nejnovější verzi."
+
+#: ../../../app/helpers/pushes_helper.rb:65
 #: ../../../app/helpers/share_message_helper.rb:46
 #: ../../../app/views/pushes/preview.html.erb:76
 #: ../../../app/views/pushes/print_preview.html.erb:13
@@ -280,6 +315,13 @@ msgstr "Některé e-maily se nepodařilo odeslat."
 msgid "An unexpected error occurred while sending the email."
 msgstr "Při odesílání e-mailu došlo k neočekávané chybě."
 
+#: ../../../app/madmin/resources/push_resource.rb:24
+#: ../../../app/views/pushes/audit.html.erb:4
+#: ../../../app/views/pushes/index.html.erb:107
+#: ../../../app/views/pushes/preview.html.erb:120
+msgid "Audit Log"
+msgstr "Protokol auditu"
+
 #: ../../../app/mailers/push_created_mailer.rb:14
 msgid "Someone"
 msgstr "Někdo"
@@ -336,31 +378,57 @@ msgstr ""
 "Můžete odeslat oznámení až na %{count} e-mailů a již jste odeslali e-maily pří"
 "jemcům %{total_count}"
 
-#: ../../../app/models/push.rb:130 ../../../app/models/push.rb:148
-#: ../../../app/models/push.rb:162
+#: ../../../app/models/push.rb:153
+msgid "File upload is incomplete."
+msgstr "Nahrávání souboru je neúplné."
+
+#: ../../../app/models/push.rb:171 ../../../app/models/push.rb:189
+#: ../../../app/models/push.rb:203
 msgid "Payload is required."
 msgstr "Je vyžadováno užitečné zatížení."
 
-#: ../../../app/models/push.rb:135
+#: ../../../app/models/push.rb:176
 msgid "The payload is too large.  You can only push up to %{count} bytes."
 msgstr "Užitečné zatížení je příliš velké. Můžete vložit pouze %{count} bajtů."
 
-#: ../../../app/models/push.rb:145 ../../../test/models/url_test.rb:68
+#: ../../../app/models/push.rb:186 ../../../test/models/url_test.rb:68
 #: ../../../test/models/url_test.rb:78 ../../../test/models/url_test.rb:88
 msgid "must be a valid HTTP or HTTPS URL."
 msgstr "musí být platná HTTP nebo HTTPS URL."
 
-#: ../../../app/models/push.rb:159
+#: ../../../app/models/push.rb:200
 msgid "The QR code payload is too large.  You can only push up to %{count} bytes."
 msgstr "Obsah QR kódu je příliš velký. Můžete vložit maximálně %{count} bajtů."
 
-#: ../../../app/models/push.rb:351
+#: ../../../app/models/push.rb:392
 msgid "are not available for expired pushes"
 msgstr "nejsou k dispozici pro expirované pushy"
 
-#: ../../../app/models/push.rb:352
+#: ../../../app/models/push.rb:393
 msgid "is not available for expired pushes"
 msgstr "není k dispozici pro expirované pushy"
+
+#: ../../../app/services/release_check.rb:110
+msgid "Update check complete: version v%{version} is available on the stable channel."
+msgstr ""
+"Kontrola aktualizací dokončena: verze v%{version} je k dispozici na stabilním "
+"kanálu."
+
+#: ../../../app/services/release_check.rb:112
+msgid "Update check complete: version v%{latest} is available."
+msgstr "Kontrola aktualizací dokončena: verze v%{latest} je k dispozici."
+
+#: ../../../app/services/release_check.rb:115
+msgid ""
+"Update check complete: you're running the current stable version (v%{version})"
+"."
+msgstr ""
+"Kontrola aktualizací dokončena: používáte aktuální stabilní verzi (v%{version}"
+")."
+
+#: ../../../app/services/release_check.rb:117
+msgid "Update check complete: you're running the latest version (v%{version})."
+msgstr "Kontrola aktualizací dokončena: používáte nejnovější verzi (v%{version})."
 
 #: ../../../app/validators/multiple_emails_validator.rb:20
 msgid "has commas used in the wrong way"
@@ -393,7 +461,7 @@ msgid "Administration Home"
 msgstr "Administrativní domovská stránka"
 
 #: ../../../app/views/admin/_navigation.html.erb:37
-#: ../../../app/views/admin/index.html.erb:121
+#: ../../../app/views/admin/index.html.erb:127
 msgid "System Administration"
 msgstr "Správa systému"
 
@@ -402,13 +470,13 @@ msgid "Admin Users"
 msgstr "Administrátoři"
 
 #: ../../../app/views/admin/_navigation.html.erb:50
-#: ../../../app/views/admin/index.html.erb:161
+#: ../../../app/views/admin/index.html.erb:167
 #: ../../../app/views/madmin/dashboard/show.html.erb:1
 msgid "Data Explorer"
 msgstr "Průzkumník dat"
 
 #: ../../../app/views/admin/_navigation.html.erb:57
-#: ../../../app/views/admin/index.html.erb:146
+#: ../../../app/views/admin/index.html.erb:152
 #: ../../../app/views/layouts/mission_control/jobs/_application_selection.html.erb:37
 msgid "Background Jobs"
 msgstr "Úlohy na pozadí"
@@ -418,6 +486,75 @@ msgstr "Úlohy na pozadí"
 #: ../../../app/views/admin/custom_css/edit.html.erb:6
 msgid "Custom CSS"
 msgstr "Vlastní CSS"
+
+#: ../../../app/views/admin/_release_banner.html.erb:10
+msgid "This update includes a security release. Please upgrade as soon as possible."
+msgstr ""
+"Tato aktualizace obsahuje bezpečnostní verzi. Proveďte prosím aktualizaci co n"
+"ejdříve."
+
+#: ../../../app/views/admin/_release_banner.html.erb:15
+#: ../../../app/views/admin/_release_status_card.html.erb:34
+msgid "Docker users: re-pull pglombardo/pwpush:stable to upgrade."
+msgstr ""
+"Uživatelé Dockeru: pro aktualizaci znovu stáhněte soubor pglombardo/pwpush:sta"
+"ble."
+
+#: ../../../app/views/admin/_release_banner.html.erb:20
+#: ../../../app/views/admin/_release_status_card.html.erb:39
+msgid "View release notes"
+msgstr "Zobrazit poznámky k vydání"
+
+#: ../../../app/views/admin/_release_banner.html.erb:25
+msgid "Dismiss"
+msgstr "Propustit"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:5
+msgid "Version & Updates"
+msgstr "Verze a aktualizace"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:7
+#: ../../../app/views/admin/index.html.erb:21
+msgid "OSS Version %{version}"
+msgstr "Verze OSS %{version}"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:11
+msgid "Update channel: %{channel}"
+msgstr "Aktualizační kanál: %{channel}"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:16
+msgid "Check now"
+msgstr "Zkontrolovat nyní"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:22
+msgid "Update checks are disabled for this instance."
+msgstr "Kontroly aktualizací jsou pro tuto instanci zakázány."
+
+#: ../../../app/views/admin/_release_status_card.html.erb:26
+msgid "No update information yet. Run a check to see if a newer release is available."
+msgstr ""
+"Zatím nejsou k dispozici žádné informace o aktualizaci. Zkontrolujte, zda je k"
+" dispozici novější verze."
+
+#: ../../../app/views/admin/_release_status_card.html.erb:44
+msgid ""
+"A newer release includes security fixes. This notice cannot be dismissed until"
+" you upgrade."
+msgstr ""
+"Novější verze obsahuje opravy zabezpečení. Toto upozornění nelze zavřít, dokud"
+" neprovedete upgrade."
+
+#: ../../../app/views/admin/_release_status_card.html.erb:48
+msgid "Newer releases"
+msgstr "Novější vydání"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:57
+msgid "Security"
+msgstr "Zabezpečení"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:69
+msgid "Notes"
+msgstr "Vlastní poznámky k doméně"
 
 #: ../../../app/views/admin/custom_css/edit.html.erb:7
 msgid ""
@@ -531,27 +668,23 @@ msgstr ""
 "Spravujte nastavení aplikací a administraci systému z tohoto centrálního místa"
 "."
 
-#: ../../../app/views/admin/index.html.erb:21
-msgid "OSS Version %{version}"
-msgstr "Verze OSS %{version}"
-
-#: ../../../app/views/admin/index.html.erb:40
+#: ../../../app/views/admin/index.html.erb:46
 msgid "Total Users"
 msgstr "Celkový počet uživatelů"
 
-#: ../../../app/views/admin/index.html.erb:60
+#: ../../../app/views/admin/index.html.erb:66
 msgid "Total Pushes"
 msgstr "Celkový počet odtlačků"
 
-#: ../../../app/views/admin/index.html.erb:80
+#: ../../../app/views/admin/index.html.erb:86
 msgid "Active Pushes"
 msgstr "Aktivní tlačí"
 
-#: ../../../app/views/admin/index.html.erb:100
+#: ../../../app/views/admin/index.html.erb:106
 msgid "Total Audit Logs"
 msgstr "Celkový počet protokolů auditu"
 
-#: ../../../app/views/admin/index.html.erb:123
+#: ../../../app/views/admin/index.html.erb:129
 msgid ""
 "Monitor system performance, manage background jobs, and analyze usage patterns"
 "."
@@ -559,95 +692,95 @@ msgstr ""
 "Monitorujte výkon systému, spravujte úlohy na pozadí a analyzujte vzorce použí"
 "vání."
 
-#: ../../../app/views/admin/index.html.erb:131
+#: ../../../app/views/admin/index.html.erb:137
 #: ../../../app/views/admin/users/index.html.erb:1
 #: ../../../app/views/admin/users/index.html.erb:9
 #: ../../../app/views/admin/users/index.html.erb:23
 msgid "Administrator Management"
 msgstr "Správa správce"
 
-#: ../../../app/views/admin/index.html.erb:132
+#: ../../../app/views/admin/index.html.erb:138
 msgid "Manage admin accounts and privileges"
 msgstr "Správa administrátorských účtů a oprávnění"
 
-#: ../../../app/views/admin/index.html.erb:147
+#: ../../../app/views/admin/index.html.erb:153
 msgid "Monitor and manage queued tasks"
 msgstr "Monitorování a správa úloh ve frontě"
 
-#: ../../../app/views/admin/index.html.erb:162
+#: ../../../app/views/admin/index.html.erb:168
 msgid "Query data and manage records"
 msgstr "Dotazování dat a správa záznamů"
 
-#: ../../../app/views/admin/index.html.erb:184
+#: ../../../app/views/admin/index.html.erb:190
 msgid "Database Administration"
 msgstr "Správa databáze"
 
-#: ../../../app/views/admin/index.html.erb:186
+#: ../../../app/views/admin/index.html.erb:192
 msgid "Direct access to database records and user management tools."
 msgstr "Přímý přístup k databázovým záznamům a nástrojům pro správu uživatelů."
 
-#: ../../../app/views/admin/index.html.erb:192
+#: ../../../app/views/admin/index.html.erb:198
 msgid "Advanced Database Access"
 msgstr "Pokročilý přístup k databázi"
 
-#: ../../../app/views/admin/index.html.erb:193
+#: ../../../app/views/admin/index.html.erb:199
 msgid "Direct record manipulation and management"
 msgstr "Přímá manipulace a správa záznamů"
 
-#: ../../../app/views/admin/index.html.erb:196
+#: ../../../app/views/admin/index.html.erb:202
 msgid "Open Data Explorer"
 msgstr "Otevřít Průzkumník dat"
 
-#: ../../../app/views/admin/index.html.erb:218
+#: ../../../app/views/admin/index.html.erb:224
 msgid "Resources & Support"
 msgstr "Zdroje a podpora"
 
-#: ../../../app/views/admin/index.html.erb:220
+#: ../../../app/views/admin/index.html.erb:226
 msgid "Access documentation, source code, releases, and get help when you need it."
 msgstr ""
 "Získejte přístup k dokumentaci, zdrojovému kódu, verzím a získejte pomoc, když"
 " ji potřebujete."
 
-#: ../../../app/views/admin/index.html.erb:230
+#: ../../../app/views/admin/index.html.erb:236
 msgid "GitHub Repository"
 msgstr "Repozitář GitHubu"
 
-#: ../../../app/views/admin/index.html.erb:231
+#: ../../../app/views/admin/index.html.erb:237
 msgid "View source code and contribute"
 msgstr "Zobrazit zdrojový kód a přispět"
 
-#: ../../../app/views/admin/index.html.erb:246
+#: ../../../app/views/admin/index.html.erb:252
 msgid "Latest Releases"
 msgstr "Nejnovější vydání"
 
-#: ../../../app/views/admin/index.html.erb:247
+#: ../../../app/views/admin/index.html.erb:253
 msgid "View changelog and download updates"
 msgstr "Zobrazit seznam změn a stáhnout aktualizace"
 
-#: ../../../app/views/admin/index.html.erb:262
+#: ../../../app/views/admin/index.html.erb:268
 #: ../../../app/views/pages/about.html.erb:102
 #: ../../../app/views/shared/_footer.html.erb:19
 #: ../../../app/views/users/first_runs/new.html.erb:190
 msgid "Documentation"
 msgstr "Dokumentace"
 
-#: ../../../app/views/admin/index.html.erb:263
+#: ../../../app/views/admin/index.html.erb:269
 msgid "Complete setup and usage guides"
 msgstr "Kompletní návody k nastavení a použití"
 
-#: ../../../app/views/admin/index.html.erb:278
+#: ../../../app/views/admin/index.html.erb:284
 msgid "Support"
 msgstr "Podpora"
 
-#: ../../../app/views/admin/index.html.erb:279
+#: ../../../app/views/admin/index.html.erb:285
 msgid "Get help and report issues"
 msgstr "Získejte pomoc a nahlaste problémy"
 
-#: ../../../app/views/admin/index.html.erb:299
+#: ../../../app/views/admin/index.html.erb:305
 msgid "Getting Started"
 msgstr "Začínáme"
 
-#: ../../../app/views/admin/index.html.erb:302
+#: ../../../app/views/admin/index.html.erb:308
 msgid ""
 "Welcome to the Password Pusher Administration Center! Here's your complete too"
 "lkit:"
@@ -655,51 +788,51 @@ msgstr ""
 "Vítejte v Centru pro správu Password Pusher! Zde je vaše kompletní sada nástro"
 "jů:"
 
-#: ../../../app/views/admin/index.html.erb:304
+#: ../../../app/views/admin/index.html.erb:310
 msgid "👥 Manage Administrators:"
 msgstr "👥 Správa administrátorů:"
 
-#: ../../../app/views/admin/index.html.erb:304
+#: ../../../app/views/admin/index.html.erb:310
 msgid "Promote or revoke admin privileges for users in your system"
 msgstr ""
 "Zvýšení nebo zrušení administrátorských oprávnění pro uživatele ve vašem systé"
 "mu"
 
-#: ../../../app/views/admin/index.html.erb:305
+#: ../../../app/views/admin/index.html.erb:311
 msgid "📊 Monitor Background Jobs:"
 msgstr "📊 Monitorování úloh na pozadí:"
 
-#: ../../../app/views/admin/index.html.erb:305
+#: ../../../app/views/admin/index.html.erb:311
 msgid "Track email notifications, push cleanup, and system processing tasks"
 msgstr ""
 "Sledování e-mailových oznámení, čištění push notifikací a úloh systémového zpr"
 "acování"
 
-#: ../../../app/views/admin/index.html.erb:306
+#: ../../../app/views/admin/index.html.erb:312
 msgid "🗄️ Explore Database:"
 msgstr "🗄️ Prozkoumejte databázi:"
 
-#: ../../../app/views/admin/index.html.erb:306
+#: ../../../app/views/admin/index.html.erb:312
 msgid "Direct access to users, pushes, audit logs, and file storage records"
 msgstr ""
 "Přímý přístup k uživatelům, nabízeným hlášením, protokolům auditu a záznamům o"
 " úložišti souborů"
 
-#: ../../../app/views/admin/index.html.erb:307
+#: ../../../app/views/admin/index.html.erb:313
 msgid "📈 View System Stats:"
 msgstr "📈 Zobrazit statistiky systému:"
 
-#: ../../../app/views/admin/index.html.erb:307
+#: ../../../app/views/admin/index.html.erb:313
 msgid "Monitor user activity, push counts, and audit log entries"
 msgstr ""
 "Sledování aktivity uživatelů, počtu odeslaných zpráv a položek v protokolu aud"
 "itu"
 
-#: ../../../app/views/admin/index.html.erb:308
+#: ../../../app/views/admin/index.html.erb:314
 msgid "🔍 Track Activity:"
 msgstr "🔍 Sledování aktivity:"
 
-#: ../../../app/views/admin/index.html.erb:308
+#: ../../../app/views/admin/index.html.erb:314
 msgid "Review audit logs to understand system usage and security events"
 msgstr ""
 "Procházení protokolů auditu pro pochopení využití systému a bezpečnostních udá"
@@ -739,7 +872,7 @@ msgstr "Poslední přihlášení"
 
 #: ../../../app/views/admin/users/index.html.erb:53
 #: ../../../app/views/admin/users/index.html.erb:145
-#: ../../../app/views/madmin/application/index.html.erb:63
+#: ../../../app/views/madmin/application/index.html.erb:71
 #: ../../../app/views/madmin/users/index.html.erb:63
 #: ../../../app/views/pushes/index.html.erb:37
 msgid "Actions"
@@ -807,18 +940,18 @@ msgstr "Nebyli nalezeni žádní pravidelní uživatelé"
 msgid "All users in the system are administrators."
 msgstr "Všichni uživatelé v systému jsou správci."
 
-#: ../../../app/views/application/_push_expiration.html.erb:2
+#: ../../../app/views/application/_push_expiration.html.erb:5
 #: ../../../app/views/pushes/audit.html.erb:95
 #: ../../../app/views/pushes/index.html.erb:88
 #: ../../../app/views/shared/_dashboard_header.html.erb:17
 msgid "Expired"
 msgstr "Platnost vypršela"
 
-#: ../../../app/views/application/_push_expiration.html.erb:3
+#: ../../../app/views/application/_push_expiration.html.erb:6
 msgid "The file download links above will expire in:"
 msgstr "Platnost odkazů pro stažení souboru výše vyprší za:"
 
-#: ../../../app/views/application/_push_expiration.html.erb:5
+#: ../../../app/views/application/_push_expiration.html.erb:8
 msgid "You can refresh the page to regenerate new download links if views remain."
 msgstr ""
 "Pokud zůstanou zobrazení, můžete stránku obnovit a znovu vygenerovat nové odka"
@@ -1100,7 +1233,7 @@ msgid "Disable two-factor authentication"
 msgstr "Zakázat dvoufaktorové ověřování"
 
 #: ../../../app/views/devise/registrations/edit.html.erb:71
-#: ../../../app/views/devise/registrations/token.html.erb:59
+#: ../../../app/views/devise/registrations/token.html.erb:93
 #: ../../../app/views/pushes/show.html.erb:115
 msgid "Are you sure?"
 msgstr "Jste si jistí?"
@@ -1129,30 +1262,51 @@ msgstr ""
 "Ujistěte se, že je tento token zabezpečený. Poskytuje plný přístup k vašemu úč"
 "tu."
 
-#: ../../../app/views/devise/registrations/token.html.erb:16
+#: ../../../app/views/devise/registrations/token.html.erb:26
+msgid "Copy this token now. It will not be shown again."
+msgstr "Zkopírujte tento token nyní. Už se nezobrazí."
+
+#: ../../../app/views/devise/registrations/token.html.erb:29
 #: ../../../app/views/pushes/show.html.erb:4
 #: ../../../app/views/pushes/show.html.erb:64
 msgid "Copied!"
 msgstr "Zkopírováno!"
 
-#: ../../../app/views/devise/registrations/token.html.erb:17
+#: ../../../app/views/devise/registrations/token.html.erb:30
+#: ../../../app/views/devise/registrations/token.html.erb:55
 msgid "Current Token"
 msgstr "Aktuální token"
 
-#: ../../../app/views/devise/registrations/token.html.erb:18
+#: ../../../app/views/devise/registrations/token.html.erb:31
 msgid "Your API token is blurred out.  Click below to reveal it."
 msgstr "Váš token API je rozmazaný. Kliknutím níže jej odhalíte."
 
-#: ../../../app/views/devise/registrations/token.html.erb:35
-#: ../../../app/views/devise/registrations/token.html.erb:41
+#: ../../../app/views/devise/registrations/token.html.erb:50
+msgid ""
+"Your existing API token still works, but it cannot be displayed. Generate a ne"
+"w token if you need to copy it."
+msgstr ""
+"Váš stávající token API stále funguje, ale nelze jej zobrazit. Pokud ho potřeb"
+"ujete zkopírovat, vygenerujte nový token."
+
+#: ../../../app/views/devise/registrations/token.html.erb:56
+msgid ""
+"Only a hint of this token is stored. Generate a new token if you need to copy "
+"the full value."
+msgstr ""
+"Ukládá se pouze nápověda k tomuto tokenu. Pokud potřebujete zkopírovat celou h"
+"odnotu, vygenerujte nový token."
+
+#: ../../../app/views/devise/registrations/token.html.erb:69
+#: ../../../app/views/devise/registrations/token.html.erb:75
 msgid "Regenerate Token"
 msgstr "Obnovit token"
 
-#: ../../../app/views/devise/registrations/token.html.erb:37
+#: ../../../app/views/devise/registrations/token.html.erb:71
 msgid "To delete this token and regenerate a new one, use the button below."
 msgstr "Chcete-li tento token smazat a vygenerovat nový, použijte tlačítko níže."
 
-#: ../../../app/views/devise/registrations/token.html.erb:38
+#: ../../../app/views/devise/registrations/token.html.erb:72
 msgid ""
 "Note that this will invalidate any tools that may be using the existing key an"
 "d will have to be updated with the new token."
@@ -1160,23 +1314,23 @@ msgstr ""
 "Všimněte si, že to znehodnotí všechny nástroje, které mohou používat stávající"
 " klíč a bude nutné je aktualizovat pomocí nového tokenu."
 
-#: ../../../app/views/devise/registrations/token.html.erb:52
+#: ../../../app/views/devise/registrations/token.html.erb:86
 msgid "Delete and generate a new API token?"
 msgstr "Smazat a vygenerovat nový token API?"
 
-#: ../../../app/views/devise/registrations/token.html.erb:56
+#: ../../../app/views/devise/registrations/token.html.erb:90
 msgid "This will delete this token and "
 msgstr "Tím smažete tento token a"
 
-#: ../../../app/views/devise/registrations/token.html.erb:57
+#: ../../../app/views/devise/registrations/token.html.erb:91
 msgid "invalidate any tools that may be using it"
 msgstr "zrušit platnost všech nástrojů, které jej mohou používat"
 
-#: ../../../app/views/devise/registrations/token.html.erb:58
+#: ../../../app/views/devise/registrations/token.html.erb:92
 msgid "A new token will be generated in its place."
 msgstr "Na jeho místo bude vygenerován nový token."
 
-#: ../../../app/views/devise/registrations/token.html.erb:62
+#: ../../../app/views/devise/registrations/token.html.erb:96
 #: ../../../app/views/madmin/application/_form.html.erb:212
 #: ../../../app/views/madmin/users/_form.html.erb:82
 #: ../../../app/views/pushes/audit.html.erb:220
@@ -1185,15 +1339,9 @@ msgstr "Na jeho místo bude vygenerován nový token."
 msgid "Cancel"
 msgstr "Storno"
 
-#: ../../../app/views/devise/registrations/token.html.erb:63
+#: ../../../app/views/devise/registrations/token.html.erb:97
 msgid "Delete & Regenerate"
 msgstr "Smazat a obnovit"
-
-#: ../../../app/views/devise/registrations/token.html.erb:63
-#: ../../../app/views/pushes/audit.html.erb:221
-#: ../../../app/views/pushes/show.html.erb:119
-msgid "Processing..."
-msgstr "Zpracovává se..."
 
 #: ../../../app/views/devise/sessions/new.html.erb:12
 #: ../../../app/views/shared/_pw_generator_modal.html.erb:29
@@ -1395,7 +1543,7 @@ msgid "Edit %{name}"
 msgstr "Upravit %{name}"
 
 #: ../../../app/views/madmin/application/edit.html.erb:13
-#: ../../../app/views/madmin/application/index.html.erb:77
+#: ../../../app/views/madmin/application/index.html.erb:85
 #: ../../../app/views/madmin/application/show.html.erb:25
 #: ../../../app/views/pushes/index.html.erb:103
 #: ../../../app/views/pushes/preview.html.erb:123
@@ -1417,34 +1565,35 @@ msgstr "Správa záznamů %{name}"
 msgid "New %{name}"
 msgstr "Nový %{name}"
 
-#: ../../../app/views/madmin/application/index.html.erb:26
+#: ../../../app/views/madmin/application/index.html.erb:27
 #: ../../../app/views/madmin/users/index.html.erb:26
 msgid "Search %{name}..."
 msgstr "Hledat %{name}..."
 
-#: ../../../app/views/madmin/application/index.html.erb:27
+#: ../../../app/views/madmin/application/index.html.erb:28
 #: ../../../app/views/madmin/users/index.html.erb:27
 msgid "Search"
 msgstr "Vyhledávání"
 
-#: ../../../app/views/madmin/application/index.html.erb:40
+#: ../../../app/views/madmin/application/index.html.erb:41
 #: ../../../app/views/madmin/users/index.html.erb:40
 #: ../../../app/views/shared/_dashboard_header.html.erb:11
 msgid "All"
 msgstr "Všechno"
 
-#: ../../../app/views/madmin/application/index.html.erb:76
+#: ../../../app/views/madmin/application/index.html.erb:54
+msgid "Showing records that match the current filter."
+msgstr "Zobrazují se záznamy, které odpovídají aktuálnímu filtru."
+
+#: ../../../app/views/madmin/application/index.html.erb:55
+msgid "Clear filter"
+msgstr "Vymazat filtr"
+
+#: ../../../app/views/madmin/application/index.html.erb:84
 #: ../../../app/views/madmin/users/index.html.erb:82
-#: ../../../app/views/pushes/_files_form.html.erb:9
-#: ../../../app/views/pushes/_form.html.erb:9
-#: ../../../app/views/pushes/_qr_form.html.erb:9
-#: ../../../app/views/pushes/_url_form.html.erb:9
-#: ../../../app/views/pushes/audit.html.erb:35
+msgctxt "button"
 msgid "View"
-msgid_plural "Views"
-msgstr[0] "Pohled"
-msgstr[1] "Pohledy"
-msgstr[2] "Pohledy"
+msgstr "Zobrazit"
 
 #: ../../../app/views/madmin/application/new.html.erb:18
 msgid "Create a new %{name} record"
@@ -2177,8 +2326,8 @@ msgid "Requests API availability (not available in OSS)"
 msgstr "Požaduje dostupnost API (není k dispozici v OSS)"
 
 #: ../../../app/views/pages/api.html.erb:91
-#: ../../../app/views/pushes/_form.html.erb:103
-#: ../../../app/views/pushes/_qr_form.html.erb:83
+#: ../../../app/views/pushes/_form.html.erb:101
+#: ../../../app/views/pushes/_qr_form.html.erb:81
 msgid "Password Generator"
 msgstr "Generátor hesel"
 
@@ -2761,82 +2910,75 @@ msgstr[2] "Chyby %{count} zabránily uložení této odeslané zprávy:"
 msgid "Securely Send Files"
 msgstr "Bezpečně odesílat soubory"
 
-#: ../../../app/views/pushes/_files_form.html.erb:6
-#: ../../../app/views/pushes/_form.html.erb:6
-#: ../../../app/views/pushes/_qr_form.html.erb:6
-#: ../../../app/views/pushes/_url_form.html.erb:6
-#: ../../../app/views/pushes/audit.html.erb:43
-msgid "Day"
-msgid_plural "Days"
-msgstr[0] "Den"
-msgstr[1] "Dny"
-msgstr[2] "Dní"
-
-#: ../../../app/views/pushes/_files_form.html.erb:7
-#: ../../../app/views/pushes/_files_form.html.erb:90
-#: ../../../app/views/pushes/_form.html.erb:7
-#: ../../../app/views/pushes/_form.html.erb:134
-#: ../../../app/views/pushes/_qr_form.html.erb:7
-#: ../../../app/views/pushes/_qr_form.html.erb:114
-#: ../../../app/views/pushes/_url_form.html.erb:7
-#: ../../../app/views/pushes/_url_form.html.erb:58
-msgid "Days"
-msgstr "Dní"
-
 #: ../../../app/views/pushes/_files_form.html.erb:10
-#: ../../../app/views/pushes/_files_form.html.erb:107
+#: ../../../app/views/pushes/_files_form.html.erb:162
 #: ../../../app/views/pushes/_form.html.erb:10
-#: ../../../app/views/pushes/_form.html.erb:150
-#: ../../../app/views/pushes/_qr_form.html.erb:10
-#: ../../../app/views/pushes/_qr_form.html.erb:130
-#: ../../../app/views/pushes/_url_form.html.erb:10
-#: ../../../app/views/pushes/_url_form.html.erb:76
-msgid "Views"
-msgstr "Pohledy"
-
-#: ../../../app/views/pushes/_files_form.html.erb:12
-#: ../../../app/views/pushes/_files_form.html.erb:143
-#: ../../../app/views/pushes/_form.html.erb:12
 #: ../../../app/views/pushes/_form.html.erb:186
-#: ../../../app/views/pushes/_qr_form.html.erb:12
+#: ../../../app/views/pushes/_qr_form.html.erb:10
 #: ../../../app/views/pushes/_qr_form.html.erb:168
-#: ../../../app/views/pushes/_url_form.html.erb:12
+#: ../../../app/views/pushes/_url_form.html.erb:10
 #: ../../../app/views/pushes/_url_form.html.erb:104
 #: ../../../app/views/shared/_pw_generator_modal.html.erb:143
 msgid "Save"
 msgstr "Uložit"
 
-#: ../../../app/views/pushes/_files_form.html.erb:13
-#: ../../../app/views/pushes/_form.html.erb:13
-#: ../../../app/views/pushes/_qr_form.html.erb:13
-#: ../../../app/views/pushes/_url_form.html.erb:13
+#: ../../../app/views/pushes/_files_form.html.erb:11
+#: ../../../app/views/pushes/_form.html.erb:11
+#: ../../../app/views/pushes/_qr_form.html.erb:11
+#: ../../../app/views/pushes/_url_form.html.erb:11
 msgid "Saved!"
 msgstr "Uložené!"
 
-#: ../../../app/views/pushes/_files_form.html.erb:28
+#: ../../../app/views/pushes/_files_form.html.erb:26
 msgid "Uploaded Files"
 msgstr "Nahrané soubory"
 
-#: ../../../app/views/pushes/_files_form.html.erb:44
+#: ../../../app/views/pushes/_files_form.html.erb:42
 msgid "Are you sure you want to delete this file?"
 msgstr "Jste si jisti, že chcete tento soubor smazat?"
 
-#: ../../../app/views/pushes/_files_form.html.erb:57
+#: ../../../app/views/pushes/_files_form.html.erb:55
 msgid "Add Files..."
 msgstr "Přidat soubory..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:72
+#: ../../../app/views/pushes/_files_form.html.erb:70
+msgid "Cancel upload"
+msgstr "Zrušit nahrávání"
+
+#: ../../../app/views/pushes/_files_form.html.erb:71
+msgid "Uploading..."
+msgstr "Nahrávání..."
+
+#: ../../../app/views/pushes/_files_form.html.erb:85
 msgid "You can upload up to %{count} files per push."
 msgstr "Můžete nahrát až %{count} souborů na push."
 
-#: ../../../app/views/pushes/_files_form.html.erb:76
-#: ../../../app/views/pushes/_form.html.erb:120
-#: ../../../app/views/pushes/_qr_form.html.erb:100
-#: ../../../app/views/pushes/_url_form.html.erb:44
+#: ../../../app/views/pushes/_files_form.html.erb:87
+msgid "Maximum size per file is %{size}."
+msgstr "Maximální velikost souboru je %{size}."
+
+#: ../../../app/views/pushes/_files_form.html.erb:93
+#: ../../../app/views/pushes/_form.html.erb:118
+#: ../../../app/views/pushes/_qr_form.html.erb:98
+#: ../../../app/views/pushes/_url_form.html.erb:42
 msgid "Expire secret link and delete after:"
 msgstr "Vyprší platnost tajného odkazu a smaže jej po:"
 
-#: ../../../app/views/pushes/_files_form.html.erb:110
+#: ../../../app/views/pushes/_files_form.html.erb:96
+#: ../../../app/views/pushes/_form.html.erb:121
+#: ../../../app/views/pushes/_qr_form.html.erb:101
+#: ../../../app/views/pushes/_url_form.html.erb:45
+msgid "Expiration in days"
+msgstr "Platnost ve dnech"
+
+#: ../../../app/views/pushes/_files_form.html.erb:114
+#: ../../../app/views/pushes/_form.html.erb:138
+#: ../../../app/views/pushes/_qr_form.html.erb:118
+#: ../../../app/views/pushes/_url_form.html.erb:63
+msgid "Expiration in views"
+msgstr "Platnost v zobrazeních"
+
+#: ../../../app/views/pushes/_files_form.html.erb:129
 #: ../../../app/views/pushes/_form.html.erb:153
 #: ../../../app/views/pushes/_qr_form.html.erb:133
 #: ../../../app/views/pushes/_url_form.html.erb:79
@@ -2844,14 +2986,14 @@ msgstr "Vyprší platnost tajného odkazu a smaže jej po:"
 msgid "(whichever comes first)"
 msgstr "(dle toho co nastane dřív)"
 
-#: ../../../app/views/pushes/_files_form.html.erb:124
+#: ../../../app/views/pushes/_files_form.html.erb:143
 #: ../../../app/views/pushes/_form.html.erb:167
 #: ../../../app/views/pushes/_qr_form.html.erb:148
 #: ../../../app/views/pushes/_url_form.html.erb:94
 msgid "Use a 1-click retrieval step"
 msgstr "Použijte krok načítání jedním kliknutím"
 
-#: ../../../app/views/pushes/_files_form.html.erb:125
+#: ../../../app/views/pushes/_files_form.html.erb:144
 #: ../../../app/views/pushes/_form.html.erb:168
 #: ../../../app/views/pushes/_qr_form.html.erb:149
 #: ../../../app/views/pushes/audit.html.erb:70
@@ -2860,27 +3002,27 @@ msgstr ""
 "Pomáhá předcházet tomu, aby chatovací systémy a skenery adres URL spotřebováva"
 "ly pohledy."
 
-#: ../../../app/views/pushes/_files_form.html.erb:133
+#: ../../../app/views/pushes/_files_form.html.erb:152
 #: ../../../app/views/pushes/_form.html.erb:176
 #: ../../../app/views/pushes/_qr_form.html.erb:158
 msgid "Allow immediate deletion"
 msgstr "Umožnit okamžité smazání"
 
-#: ../../../app/views/pushes/_files_form.html.erb:134
+#: ../../../app/views/pushes/_files_form.html.erb:153
 #: ../../../app/views/pushes/_form.html.erb:177
 #: ../../../app/views/pushes/_qr_form.html.erb:159
 msgid "Allow users to delete this push once retrieved."
 msgstr "Povolit uživatelům smazat tento push po načtení."
 
-#: ../../../app/views/pushes/_files_form.html.erb:143
+#: ../../../app/views/pushes/_files_form.html.erb:162
 #: ../../../app/views/pushes/_form.html.erb:186
 #: ../../../app/views/pushes/_qr_form.html.erb:168
 #: ../../../app/views/pushes/_url_form.html.erb:104
 msgid "the above settings as the page default."
 msgstr "výše uvedená nastavení jako výchozí nastavení stránky."
 
-#: ../../../app/views/pushes/_files_form.html.erb:153
-#: ../../../app/views/pushes/_files_form.html.erb:176
+#: ../../../app/views/pushes/_files_form.html.erb:172
+#: ../../../app/views/pushes/_files_form.html.erb:195
 #: ../../../app/views/pushes/_form.html.erb:196
 #: ../../../app/views/pushes/_form.html.erb:206
 #: ../../../app/views/pushes/_qr_form.html.erb:178
@@ -2890,26 +3032,26 @@ msgstr "výše uvedená nastavení jako výchozí nastavení stránky."
 msgid "Optional"
 msgstr "Volitelný"
 
-#: ../../../app/views/pushes/_files_form.html.erb:156
+#: ../../../app/views/pushes/_files_form.html.erb:175
 #: ../../../app/views/pushes/_form.html.erb:199
 #: ../../../app/views/pushes/_qr_form.html.erb:181
 #: ../../../app/views/pushes/_url_form.html.erb:117
 msgid "A name shown in the dashboard, notifications and emails."
 msgstr "Jméno zobrazené na řídicím panelu, v oznámeních a e-mailech."
 
-#: ../../../app/views/pushes/_files_form.html.erb:161
+#: ../../../app/views/pushes/_files_form.html.erb:180
 msgid "Message"
 msgstr "Zpráva"
 
-#: ../../../app/views/pushes/_files_form.html.erb:164
+#: ../../../app/views/pushes/_files_form.html.erb:183
 msgid "Optional: A message to be included with the push"
 msgstr "Volitelné: Zpráva, která má být zahrnuta do push"
 
-#: ../../../app/views/pushes/_files_form.html.erb:168
+#: ../../../app/views/pushes/_files_form.html.erb:187
 msgid "Encrypted and visible to the receiving party"
 msgstr "Šifrované a viditelné pro přijímající stranu"
 
-#: ../../../app/views/pushes/_files_form.html.erb:173
+#: ../../../app/views/pushes/_files_form.html.erb:192
 #: ../../../app/views/pushes/_form.html.erb:203
 #: ../../../app/views/pushes/_qr_form.html.erb:185
 #: ../../../app/views/pushes/_url_form.html.erb:121
@@ -2917,14 +3059,14 @@ msgstr "Šifrované a viditelné pro přijímající stranu"
 msgid "Note"
 msgstr "Poznámka"
 
-#: ../../../app/views/pushes/_files_form.html.erb:179
+#: ../../../app/views/pushes/_files_form.html.erb:198
 #: ../../../app/views/pushes/_form.html.erb:209
 #: ../../../app/views/pushes/_qr_form.html.erb:191
 #: ../../../app/views/pushes/_url_form.html.erb:127
 msgid "Encrypted and visible only to you"
 msgstr "Šifrované a viditelné pouze pro vás"
 
-#: ../../../app/views/pushes/_files_form.html.erb:184
+#: ../../../app/views/pushes/_files_form.html.erb:203
 msgid ""
 "Once expired, all files and content of the push will be deleted immediately an"
 "d entirely."
@@ -2932,33 +3074,33 @@ msgstr ""
 "Po vypršení platnosti budou všechny soubory a obsah push okamžitě a zcela odst"
 "raněny."
 
-#: ../../../app/views/pushes/_files_form.html.erb:185
+#: ../../../app/views/pushes/_files_form.html.erb:204
 #: ../../../app/views/pushes/_url_form.html.erb:133
 msgid "An audit log of activity will be available."
 msgstr "K dispozici bude protokol auditu činnosti."
 
-#: ../../../app/views/pushes/_files_form.html.erb:194
+#: ../../../app/views/pushes/_files_form.html.erb:213
 #: ../../../app/views/pushes/_form.html.erb:224
 #: ../../../app/views/pushes/_qr_form.html.erb:206
 #: ../../../app/views/pushes/_url_form.html.erb:142
 msgid "Updating..."
 msgstr "Aktualizace..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:194
+#: ../../../app/views/pushes/_files_form.html.erb:213
 #: ../../../app/views/pushes/_form.html.erb:224
 #: ../../../app/views/pushes/_qr_form.html.erb:206
 #: ../../../app/views/pushes/_url_form.html.erb:142
 msgid "Update Push"
 msgstr "Aktualizovat push"
 
-#: ../../../app/views/pushes/_files_form.html.erb:196
+#: ../../../app/views/pushes/_files_form.html.erb:215
 #: ../../../app/views/pushes/_form.html.erb:226
 #: ../../../app/views/pushes/_qr_form.html.erb:208
 #: ../../../app/views/pushes/_url_form.html.erb:144
 msgid "Pushing..."
 msgstr "Odesílání..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:196
+#: ../../../app/views/pushes/_files_form.html.erb:215
 #: ../../../app/views/pushes/_form.html.erb:226
 #: ../../../app/views/pushes/_qr_form.html.erb:208
 #: ../../../app/views/pushes/_url_form.html.erb:144
@@ -2969,55 +3111,55 @@ msgstr "Push It!"
 msgid "Securely Send a Password"
 msgstr "Bezpečně odešlete heslo"
 
-#: ../../../app/views/pushes/_form.html.erb:33
-#: ../../../app/views/pushes/_qr_form.html.erb:33
+#: ../../../app/views/pushes/_form.html.erb:31
+#: ../../../app/views/pushes/_qr_form.html.erb:31
 msgid "%{value} bits"
 msgstr "%{value} bitů"
 
-#: ../../../app/views/pushes/_form.html.erb:34
+#: ../../../app/views/pushes/_form.html.erb:32
 #: ../../../app/views/pushes/_passphrase_field.html.erb:10
-#: ../../../app/views/pushes/_qr_form.html.erb:34
+#: ../../../app/views/pushes/_qr_form.html.erb:32
 msgid "Password generation failed."
 msgstr "Vytvoření hesla se nezdařilo."
 
-#: ../../../app/views/pushes/_form.html.erb:50
+#: ../../../app/views/pushes/_form.html.erb:48
 msgid "Content is hidden for privacy. Click the field below to reveal and edit."
 msgstr ""
 "Obsah je z důvodu ochrany osobních údajů skryt. Kliknutím na pole níže jej zob"
 "razíte a můžete jej upravit."
 
-#: ../../../app/views/pushes/_form.html.erb:54
-#: ../../../app/views/pushes/_form.html.erb:71
+#: ../../../app/views/pushes/_form.html.erb:52
+#: ../../../app/views/pushes/_form.html.erb:69
 msgid "Enter the Password or Text to push..."
 msgstr "Zadejte heslo nebo text, který chcete odeslat..."
 
-#: ../../../app/views/pushes/_form.html.erb:67
-#: ../../../app/views/pushes/_form.html.erb:86
-#: ../../../app/views/pushes/_form.html.erb:87
-#: ../../../app/views/pushes/_qr_form.html.erb:47
-#: ../../../app/views/pushes/_qr_form.html.erb:67
-#: ../../../app/views/pushes/_qr_form.html.erb:68
+#: ../../../app/views/pushes/_form.html.erb:65
+#: ../../../app/views/pushes/_form.html.erb:84
+#: ../../../app/views/pushes/_form.html.erb:85
+#: ../../../app/views/pushes/_qr_form.html.erb:45
+#: ../../../app/views/pushes/_qr_form.html.erb:65
+#: ../../../app/views/pushes/_qr_form.html.erb:66
 msgid "Hide payload"
 msgstr "Skrýt užitečné zatížení"
 
-#: ../../../app/views/pushes/_form.html.erb:68
-#: ../../../app/views/pushes/_qr_form.html.erb:48
+#: ../../../app/views/pushes/_form.html.erb:66
+#: ../../../app/views/pushes/_qr_form.html.erb:46
 msgid "Show payload"
 msgstr "Zobrazit užitečné zatížení"
 
-#: ../../../app/views/pushes/_form.html.erb:96
-#: ../../../app/views/pushes/_qr_form.html.erb:76
+#: ../../../app/views/pushes/_form.html.erb:94
+#: ../../../app/views/pushes/_qr_form.html.erb:74
 msgid "Characters"
 msgstr "Znaků"
 
-#: ../../../app/views/pushes/_form.html.erb:107
-#: ../../../app/views/pushes/_qr_form.html.erb:87
+#: ../../../app/views/pushes/_form.html.erb:105
+#: ../../../app/views/pushes/_qr_form.html.erb:85
 #: ../../../app/views/shared/_pw_generate_confirm_modal.html.erb:18
 msgid "Generate Password"
 msgstr "Vygenerovat heslo"
 
-#: ../../../app/views/pushes/_form.html.erb:111
-#: ../../../app/views/pushes/_qr_form.html.erb:91
+#: ../../../app/views/pushes/_form.html.erb:109
+#: ../../../app/views/pushes/_qr_form.html.erb:89
 msgid "Configure Generator"
 msgstr "Konfigurace generátoru"
 
@@ -3072,7 +3214,7 @@ msgstr "Generovat heslo"
 msgid "Securely Send a QR Code"
 msgstr "Bezpečně odešlete QR kód"
 
-#: ../../../app/views/pushes/_qr_form.html.erb:51
+#: ../../../app/views/pushes/_qr_form.html.erb:49
 msgid "Enter up to 1024 characters..."
 msgstr "Zadejte až 1024 znaků..."
 
@@ -3093,11 +3235,11 @@ msgstr "Vaše heslo je rozmazané. Kliknutím níže jej odhalíte."
 msgid "Securely Send URLs"
 msgstr "Bezpečně odesílat adresy URL"
 
-#: ../../../app/views/pushes/_url_form.html.erb:26
+#: ../../../app/views/pushes/_url_form.html.erb:24
 msgid "URL Redirection"
 msgstr "Přesměrování URL"
 
-#: ../../../app/views/pushes/_url_form.html.erb:30
+#: ../../../app/views/pushes/_url_form.html.erb:28
 msgid "Enter the URL to redirect to..."
 msgstr "Zadejte adresu URL pro přesměrování na..."
 
@@ -3120,12 +3262,6 @@ msgstr "Po vypršení platnosti bude push URL zcela odstraněna."
 #: ../../../app/views/pushes/audit.html.erb:1
 msgid "Audit Log for %{push_id}"
 msgstr "Protokol auditu pro %{push_id}"
-
-#: ../../../app/views/pushes/audit.html.erb:4
-#: ../../../app/views/pushes/index.html.erb:107
-#: ../../../app/views/pushes/preview.html.erb:120
-msgid "Audit Log"
-msgstr "Protokol auditu"
 
 #: ../../../app/views/pushes/audit.html.erb:7
 msgid "Pushed on"
@@ -3152,9 +3288,30 @@ msgstr "Nastavení"
 msgid "Expire after"
 msgstr "Vyprší po"
 
+#: ../../../app/views/pushes/audit.html.erb:35
+msgid "View"
+msgid_plural "Views"
+msgstr[0] "Pohled"
+msgstr[1] "Pohledy"
+msgstr[2] "Pohledy"
+
 #: ../../../app/views/pushes/audit.html.erb:36
 msgid "The push expires after this number of views."
 msgstr "Po tomto počtu zobrazení vyprší platnost push."
+
+#: ../../../app/views/pushes/audit.html.erb:43
+#: ../../../test/helpers/pushes_helper_test.rb:222
+#: ../../../test/helpers/pushes_helper_test.rb:223
+#: ../../../test/helpers/pushes_helper_test.rb:224
+#: ../../../test/helpers/pushes_helper_test.rb:226
+#: ../../../test/helpers/pushes_helper_test.rb:227
+#: ../../../test/helpers/pushes_helper_test.rb:228
+#: ../../../test/helpers/pushes_helper_test.rb:229
+msgid "Day"
+msgid_plural "Days"
+msgstr[0] "Den"
+msgstr[1] "Dny"
+msgstr[2] "Dní"
 
 #: ../../../app/views/pushes/audit.html.erb:44
 msgid "The push expires after this number of days."
@@ -3299,6 +3456,11 @@ msgid ""
 "The audit log (including future attempted views) will still be maintained goin"
 "g forward."
 msgstr "Protokol auditu (včetně budoucích pokusů o zobrazení) bude nadále udržován."
+
+#: ../../../app/views/pushes/audit.html.erb:221
+#: ../../../app/views/pushes/show.html.erb:119
+msgid "Processing..."
+msgstr "Zpracovává se..."
 
 #: ../../../app/views/pushes/audit.html.erb:234
 msgid "Activity Log"
@@ -4085,6 +4247,14 @@ msgstr "Pokud kód nemůžete naskenovat, zadejte tento tajný kód ručně:"
 msgid "Enable two-factor authentication"
 msgstr "Povolit dvoufaktorové ověřování"
 
+#: ../../../lib/pwpush/file_limits.rb:58 ../../../lib/pwpush/file_limits.rb:65
+msgid "%{filename} is too large. Maximum size per file is %{size}."
+msgstr "Soubor %{filename} je příliš velký. Maximální velikost souboru je %{size}."
+
+#: ../../../lib/pwpush/file_limits.rb:60
+msgid "This file is too large. Maximum size per file is %{size}."
+msgstr "Tento soubor je příliš velký. Maximální velikost souboru je %{size}."
+
 #: ../../../lib/pwpush/generator/charsets.rb:27
 msgid "Character set is empty."
 msgstr "Značková sada je prázdná."
@@ -4129,3 +4299,61 @@ msgstr "%{name} musí ležet mezi %{min} a %{max}."
 #: ../../../lib/pwpush/generator/wordlists.rb:29
 msgid "Word list missing for %{language}"
 msgstr "Chybí seznam slov pro %{language}"
+
+#: ../../../lib/pwpush/multipart/session.rb:25
+#: ../../../lib/pwpush/multipart/session.rb:27
+msgid "File size is invalid."
+msgstr "Velikost souboru je neplatná."
+
+#: ../../../lib/pwpush/multipart/session.rb:33
+msgid "A filename is required."
+msgstr "Je vyžadován název souboru."
+
+#: ../../../lib/pwpush/multipart/session.rb:70
+msgid "Could not start the upload. Please try again."
+msgstr "Nahrávání se nepodařilo spustit. Zkuste to prosím znovu."
+
+#: ../../../lib/pwpush/multipart/session.rb:77
+#: ../../../lib/pwpush/multipart/session.rb:81
+#: ../../../lib/pwpush/multipart/session.rb:109
+#: ../../../lib/pwpush/multipart/session.rb:111
+msgid "Upload not found."
+msgstr "Nahrávání nenalezeno."
+
+#: ../../../lib/pwpush/multipart/session.rb:110
+msgid "This upload has already been attached."
+msgstr "Tento nahraný soubor již byl připojen."
+
+#: ../../../lib/pwpush/multipart/session.rb:146
+msgid "No parts were requested."
+msgstr "Nebyly požadovány žádné díly."
+
+#: ../../../lib/pwpush/multipart/session.rb:147
+msgid "Too many parts requested at once."
+msgstr "Příliš mnoho poptávaných dílů najednou."
+
+#: ../../../lib/pwpush/multipart/session.rb:167
+msgid "Part numbers are invalid."
+msgstr "Čísla dílů jsou neplatná."
+
+#: ../../../lib/pwpush/multipart/session.rb:190
+msgid "Could not complete the upload. Please try again."
+msgstr "Nahrávání se nepodařilo dokončit. Zkuste to prosím znovu."
+
+#: ../../../lib/pwpush/multipart/session.rb:205
+msgid "Part number is out of range."
+msgstr "Číslo dílu je mimo rozsah."
+
+#: ../../../lib/pwpush/multipart/session.rb:218
+msgid "Uploaded parts are invalid."
+msgstr "Nahrané díly jsou neplatné."
+
+#: ../../../lib/pwpush/multipart/session.rb:227
+msgid "The uploaded file does not match the expected size."
+msgstr "Nahraný soubor neodpovídá očekávané velikosti."
+
+#: ../../../lib/pwpush/multipart/session.rb:266
+#: ../../../lib/pwpush/multipart/session.rb:269
+#: ../../../lib/pwpush/multipart/session.rb:270
+msgid "Uploaded parts are incomplete."
+msgstr "Nahrané části jsou neúplné."

@@ -72,13 +72,13 @@ class UrlsControllerTest < ActionDispatch::IntegrationTest
 
   test "get active dashboard with token" do
     @luca = users(:luca)
-    get active_urls_path(format: :json), headers: {"X-User-Email": @luca.email, "X-User-Token": @luca.authentication_token}
+    get active_urls_path(format: :json), headers: {"X-User-Email": @luca.email, "X-User-Token": api_token_for(@luca)}
     assert_response :success
   end
 
   test "get expired dashboard with token" do
     @luca = users(:luca)
-    get expired_urls_path(format: :json), headers: {"X-User-Email": @luca.email, "X-User-Token": @luca.authentication_token}
+    get expired_urls_path(format: :json), headers: {"X-User-Email": @luca.email, "X-User-Token": api_token_for(@luca)}
     assert_response :success
   end
 
@@ -125,5 +125,51 @@ class UrlsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to root_path
     assert_equal I18n._("URL pushes are disabled."), flash[:notice]
+  end
+
+  # When anonymous pushes are disabled (Settings.allow_anonymous = false)
+  test "when allow_anonymous disabled, anonymous user cannot access new URL form" do
+    Settings.allow_anonymous = false
+
+    get new_push_path(tab: "url")
+
+    assert_response :redirect
+    follow_redirect!
+    assert response.body.include?("You need to sign in or sign up before continuing.")
+  end
+
+  test "when allow_anonymous disabled, anonymous user cannot create URL push" do
+    Settings.allow_anonymous = false
+
+    assert_no_difference("Push.count") do
+      post pushes_path, params: {
+        push: {
+          kind: "url",
+          payload: "https://the0x00.dev"
+        }
+      }
+    end
+
+    assert_response :redirect
+    follow_redirect!
+    assert response.body.include?("You need to sign in or sign up before continuing.")
+  end
+
+  test "when allow_anonymous disabled, logged-in user can access new and create URL push" do
+    Settings.allow_anonymous = false
+    @luca = users(:luca)
+    sign_in @luca
+
+    get new_push_path(tab: "url")
+    assert_response :success
+    assert response.body.include?("URL Redirection")
+
+    post pushes_path, params: {
+      push: {
+        kind: "url",
+        payload: "https://the0x00.dev"
+      }
+    }
+    assert_response :redirect
   end
 end

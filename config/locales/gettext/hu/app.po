@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pwpush-oss 1.0\n"
 "Report-Msgid-Bugs-To: contact@translation.io\n"
-"POT-Creation-Date: 2026-10-16 13:05+0200\n"
-"PO-Revision-Date: 2026-10-16 11:05+0000\n"
+"POT-Creation-Date: 2026-12-05 16:29+0100\n"
+"PO-Revision-Date: 2026-12-05 15:29+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
@@ -26,6 +26,10 @@ msgstr "Az egyéni CSS frissítése sikeresen megtörtént."
 msgid "Error updating CSS: %{error}"
 msgstr "Hiba a CSS frissítése során: %{error}"
 
+#: ../../../app/controllers/admin/release_checks_controller.rb:16
+msgid "Could not check for updates. Try again later."
+msgstr "Nem sikerült frissítéseket keresni. Próbáld újra később."
+
 #: ../../../app/controllers/admin/users_controller.rb:49
 msgid "You cannot delete your own account."
 msgstr "Nem törölheted a saját fiókodat."
@@ -41,9 +45,9 @@ msgstr "Túl sok jelszó-kísérlet. Kérjük, próbálja újra egy perc múlva.
 #: ../../../app/controllers/api/v2/pushes_controller.rb:84
 #: ../../../app/controllers/pushes_controller.rb:129
 #: ../../../app/controllers/pushes_controller.rb:176
-#: ../../../app/controllers/pushes_controller.rb:270
-#: ../../../app/controllers/pushes_controller.rb:326
-#: ../../../app/controllers/pushes_controller.rb:356
+#: ../../../app/controllers/pushes_controller.rb:284
+#: ../../../app/controllers/pushes_controller.rb:340
+#: ../../../app/controllers/pushes_controller.rb:370
 msgid "That push doesn't belong to you."
 msgstr "Ez a küldés nem önhöz tartozik."
 
@@ -63,7 +67,7 @@ msgstr ""
 "."
 
 #: ../../../app/controllers/api/v2/pushes_controller.rb:93
-#: ../../../app/controllers/pushes_controller.rb:279
+#: ../../../app/controllers/pushes_controller.rb:293
 #: ../../../app/views/pages/api.html.erb:313
 msgid "Recipient(s) are added to the queue to be sent."
 msgstr "A címzett(ek)et hozzáadta(k) a küldendő várólistához."
@@ -75,6 +79,22 @@ msgstr "A címzett(ek)et hozzáadta(k) a küldendő várólistához."
 #: ../../../test/integration/require_mfa_test.rb:74
 msgid "Two-factor authentication is required. Please set it up to continue."
 msgstr "Kétfaktoros hitelesítés szükséges. Kérjük, állítsa be a folytatáshoz."
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:13
+#: ../../../app/controllers/multipart_uploads_controller.rb:18
+msgid "Too many requests. Please try again in a minute."
+msgstr "Túl sok kérés. Kérjük, próbálja újra egy perc múlva."
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:59
+#: ../../../app/controllers/pushes_controller.rb:558
+#: ../../../app/models/push.rb:341
+msgid "File pushes are disabled."
+msgstr "A fájlküldések le vannak tiltva."
+
+#: ../../../app/controllers/multipart_uploads_controller.rb:69
+#: ../../../lib/pwpush/multipart/session.rb:85
+msgid "Multipart uploads are not available."
+msgstr "Többrészes feltöltések nem érhetők el."
 
 #: ../../../app/controllers/pushes_controller.rb:109
 msgid ""
@@ -101,75 +121,70 @@ msgstr "legalább %{count} értékűnek kell lennie (eltelt napok + 1)."
 msgid "must be at least %{count} (views already consumed + 1)."
 msgstr "legalább %{count} értékűnek kell lennie (már felhasznált megtekintések + 1)."
 
-#: ../../../app/controllers/pushes_controller.rb:241
-#: ../../../app/models/push.rb:121
+#: ../../../app/controllers/pushes_controller.rb:242
+#: ../../../app/models/push.rb:129
 msgid "You can only attach up to %{count} files per push."
 msgstr "Leküldésenként legfeljebb %{count} fájlt csatolhat."
 
-#: ../../../app/controllers/pushes_controller.rb:254
+#: ../../../app/controllers/pushes_controller.rb:268
 msgid "Push was successfully updated."
 msgstr "A Push frissítése sikeresen megtörtént."
 
-#: ../../../app/controllers/pushes_controller.rb:319
-#: ../../../app/controllers/pushes_controller.rb:503
+#: ../../../app/controllers/pushes_controller.rb:333
+#: ../../../app/controllers/pushes_controller.rb:525
 #: ../../../test/integration/disable_logins_test.rb:54
 msgid "The audit log is only available when signed in."
 msgstr "A napló csak bejelentkezés után érhető el."
 
-#: ../../../app/controllers/pushes_controller.rb:321
+#: ../../../app/controllers/pushes_controller.rb:335
 msgid "You must be signed in to view the audit log."
 msgstr "A napló megtekintéséhez be kell jelentkeznie."
 
-#: ../../../app/controllers/pushes_controller.rb:336
+#: ../../../app/controllers/pushes_controller.rb:350
 msgid "That push is not deletable by viewers and does not belong to you."
 msgstr "Ezt a push-t a nézők nem törölhetik, és nem a tiéd."
 
-#: ../../../app/controllers/pushes_controller.rb:341
-#: ../../../app/controllers/pushes_controller.rb:362
+#: ../../../app/controllers/pushes_controller.rb:355
+#: ../../../app/controllers/pushes_controller.rb:376
 msgid "That push has already expired."
 msgstr "Ez a nyomás már lejárt."
 
-#: ../../../app/controllers/pushes_controller.rb:349
+#: ../../../app/controllers/pushes_controller.rb:363
 #: ../../../app/views/pushes/audit.html.erb:96
 msgid "The push content has been deleted and the secret URL expired."
 msgstr "A küldés tartalmát törölték, és a titkos URL lejárt."
 
-#: ../../../app/controllers/pushes_controller.rb:368
+#: ../../../app/controllers/pushes_controller.rb:382
 msgid "You cannot delete the last file from a file push."
 msgstr "Nem törölheti a fájlküldés utolsó fájlját."
 
-#: ../../../app/controllers/pushes_controller.rb:377
+#: ../../../app/controllers/pushes_controller.rb:391
 msgid "File was successfully deleted."
 msgstr "A fájlt sikeresen töröltük."
 
-#: ../../../app/controllers/pushes_controller.rb:379
+#: ../../../app/controllers/pushes_controller.rb:393
 msgid "File not found."
 msgstr "A fájl nem található."
 
-#: ../../../app/controllers/pushes_controller.rb:495
+#: ../../../app/controllers/pushes_controller.rb:517
 #: ../../../test/integration/disable_logins_test.rb:144
 msgid "The push dashboard is not available while logins are disabled."
 msgstr "A push irányítópult nem érhető el, amíg a bejelentkezések le vannak tiltva."
 
-#: ../../../app/controllers/pushes_controller.rb:528
+#: ../../../app/controllers/pushes_controller.rb:550
 #: ../../../test/integration/disable_logins_test.rb:135
 msgid "File pushes are unavailable while logins are disabled."
 msgstr "A fájlküldések nem érhetők el, amíg a bejelentkezések le vannak tiltva."
 
-#: ../../../app/controllers/pushes_controller.rb:536
-#: ../../../app/models/push.rb:300
-msgid "File pushes are disabled."
-msgstr "A fájlküldések le vannak tiltva."
-
-#: ../../../app/controllers/pushes_controller.rb:541
-#: ../../../app/models/push.rb:304
+#: ../../../app/controllers/pushes_controller.rb:563
+#: ../../../app/models/push.rb:345
 #: ../../../test/controllers/urls_controller_test.rb:110
 #: ../../../test/controllers/urls_controller_test.rb:127
 msgid "URL pushes are disabled."
 msgstr "Az URL-küldések le vannak tiltva."
 
-#: ../../../app/controllers/pushes_controller.rb:553
-#: ../../../app/models/push.rb:308
+#: ../../../app/controllers/pushes_controller.rb:575
+#: ../../../app/models/push.rb:349
 #: ../../../test/controllers/qr_push_controller_test.rb:128
 #: ../../../test/controllers/qr_push_controller_test.rb:144
 msgid "QR code pushes are disabled."
@@ -187,11 +202,11 @@ msgstr ""
 "Érvénytelen vagy hiányzó rendszerindító kód. Kérjük, ellenőrizze az alkalmazás"
 " naplóit a rendszerindító kódért."
 
-#: ../../../app/controllers/users/sessions_controller.rb:58
+#: ../../../app/controllers/users/sessions_controller.rb:62
 msgid "Session expired. Please sign in again."
 msgstr "A munkamenet lejárt. Kérjük, jelentkezzen be újra."
 
-#: ../../../app/controllers/users/sessions_controller.rb:70
+#: ../../../app/controllers/users/sessions_controller.rb:90
 #: ../../../app/controllers/users/two_factor_controller.rb:25
 msgid "Incorrect verification code."
 msgstr "Helytelen ellenőrző kód."
@@ -212,7 +227,27 @@ msgstr "A kétfaktoros hitelesítést nem lehet letiltani, mert a rendszergazda 
 msgid "Two-factor authentication has been disabled."
 msgstr "A kétfaktoros hitelesítés le van tiltva."
 
-#: ../../../app/helpers/pushes_helper.rb:15
+#: ../../../app/helpers/admin_helper.rb:14
+msgid ""
+"Password Pusher v%{version} is now available on the stable channel (you're run"
+"ning v%{current})."
+msgstr ""
+"A Password Pusher v%{version} mostantól elérhető a stabil csatornán (a v%{curr"
+"ent} verziót futtatod)."
+
+#: ../../../app/helpers/admin_helper.rb:19
+msgid "Password Pusher v%{latest} is available (you're running v%{current})"
+msgstr "A v%{latest} jelszóküldő elérhető (a v%{current} parancsot futtatja)"
+
+#: ../../../app/helpers/admin_helper.rb:28
+msgid "You're running the current stable version."
+msgstr "A jelenlegi stabil verziót futtatod."
+
+#: ../../../app/helpers/admin_helper.rb:30
+msgid "You're running the latest version."
+msgstr "A legújabb verziót futtatod."
+
+#: ../../../app/helpers/pushes_helper.rb:65
 #: ../../../app/helpers/share_message_helper.rb:46
 #: ../../../app/views/pushes/preview.html.erb:76
 #: ../../../app/views/pushes/print_preview.html.erb:13
@@ -282,6 +317,13 @@ msgstr "Néhány e-mailt nem sikerült elküldeni."
 msgid "An unexpected error occurred while sending the email."
 msgstr "Váratlan hiba történt az e-mail küldése közben."
 
+#: ../../../app/madmin/resources/push_resource.rb:24
+#: ../../../app/views/pushes/audit.html.erb:4
+#: ../../../app/views/pushes/index.html.erb:107
+#: ../../../app/views/pushes/preview.html.erb:120
+msgid "Audit Log"
+msgstr "Ellenőrzési napló"
+
 #: ../../../app/mailers/push_created_mailer.rb:14
 msgid "Someone"
 msgstr "Valaki"
@@ -338,31 +380,57 @@ msgstr ""
 "Legfeljebb %{count} e-mail címet értesíthet, és már küldött e-maileket %{total"
 "_count} címzettnek."
 
-#: ../../../app/models/push.rb:130 ../../../app/models/push.rb:148
-#: ../../../app/models/push.rb:162
+#: ../../../app/models/push.rb:153
+msgid "File upload is incomplete."
+msgstr "A fájlfeltöltés nem teljes."
+
+#: ../../../app/models/push.rb:171 ../../../app/models/push.rb:189
+#: ../../../app/models/push.rb:203
 msgid "Payload is required."
 msgstr "Hasznos teher megadása kötelező."
 
-#: ../../../app/models/push.rb:135
+#: ../../../app/models/push.rb:176
 msgid "The payload is too large.  You can only push up to %{count} bytes."
 msgstr "A hasznos teher túl nagy. Legfeljebb %{count} bájtot küldhet le."
 
-#: ../../../app/models/push.rb:145 ../../../test/models/url_test.rb:68
+#: ../../../app/models/push.rb:186 ../../../test/models/url_test.rb:68
 #: ../../../test/models/url_test.rb:78 ../../../test/models/url_test.rb:88
 msgid "must be a valid HTTP or HTTPS URL."
 msgstr "érvényes HTTP vagy HTTPS URL-címnek kell lennie."
 
-#: ../../../app/models/push.rb:159
+#: ../../../app/models/push.rb:200
 msgid "The QR code payload is too large.  You can only push up to %{count} bytes."
 msgstr "A QR-kód rakománya túl nagy. Legfeljebb %{count} bájtot küldhet le."
 
-#: ../../../app/models/push.rb:351
+#: ../../../app/models/push.rb:392
 msgid "are not available for expired pushes"
 msgstr "lejárt push-k esetén nem érhetők el"
 
-#: ../../../app/models/push.rb:352
+#: ../../../app/models/push.rb:393
 msgid "is not available for expired pushes"
 msgstr "lejárt push-k esetén nem érhető el"
+
+#: ../../../app/services/release_check.rb:110
+msgid "Update check complete: version v%{version} is available on the stable channel."
+msgstr ""
+"Frissítésellenőrzés befejeződött: a v%{version} verzió elérhető a stabil csato"
+"rnán."
+
+#: ../../../app/services/release_check.rb:112
+msgid "Update check complete: version v%{latest} is available."
+msgstr "Frissítésellenőrzés befejeződött: a v%{latest} verzió elérhető."
+
+#: ../../../app/services/release_check.rb:115
+msgid ""
+"Update check complete: you're running the current stable version (v%{version})"
+"."
+msgstr ""
+"Frissítésellenőrzés befejeződött: a jelenlegi stabil verziót futtatod (v%{vers"
+"ion})."
+
+#: ../../../app/services/release_check.rb:117
+msgid "Update check complete: you're running the latest version (v%{version})."
+msgstr "Frissítésellenőrzés befejeződött: a legújabb verziót futtatja (v%{version})."
 
 #: ../../../app/validators/multiple_emails_validator.rb:20
 msgid "has commas used in the wrong way"
@@ -395,7 +463,7 @@ msgid "Administration Home"
 msgstr "Adminisztráció Főoldal"
 
 #: ../../../app/views/admin/_navigation.html.erb:37
-#: ../../../app/views/admin/index.html.erb:121
+#: ../../../app/views/admin/index.html.erb:127
 msgid "System Administration"
 msgstr "Rendszeradminisztráció"
 
@@ -404,13 +472,13 @@ msgid "Admin Users"
 msgstr "Adminisztrátori felhasználók"
 
 #: ../../../app/views/admin/_navigation.html.erb:50
-#: ../../../app/views/admin/index.html.erb:161
+#: ../../../app/views/admin/index.html.erb:167
 #: ../../../app/views/madmin/dashboard/show.html.erb:1
 msgid "Data Explorer"
 msgstr "Adatkezelő"
 
 #: ../../../app/views/admin/_navigation.html.erb:57
-#: ../../../app/views/admin/index.html.erb:146
+#: ../../../app/views/admin/index.html.erb:152
 #: ../../../app/views/layouts/mission_control/jobs/_application_selection.html.erb:37
 msgid "Background Jobs"
 msgstr "Háttérfeladatok"
@@ -420,6 +488,75 @@ msgstr "Háttérfeladatok"
 #: ../../../app/views/admin/custom_css/edit.html.erb:6
 msgid "Custom CSS"
 msgstr "Egyéni CSS"
+
+#: ../../../app/views/admin/_release_banner.html.erb:10
+msgid "This update includes a security release. Please upgrade as soon as possible."
+msgstr ""
+"Ez a frissítés egy biztonsági kiadást is tartalmaz. Kérjük, frissítsen amint l"
+"ehetséges."
+
+#: ../../../app/views/admin/_release_banner.html.erb:15
+#: ../../../app/views/admin/_release_status_card.html.erb:34
+msgid "Docker users: re-pull pglombardo/pwpush:stable to upgrade."
+msgstr ""
+"Docker felhasználók: a frissítéshez újra kell hívni a pglombardo/pwpush:stable"
+" parancsot."
+
+#: ../../../app/views/admin/_release_banner.html.erb:20
+#: ../../../app/views/admin/_release_status_card.html.erb:39
+msgid "View release notes"
+msgstr "Kiadási megjegyzések megtekintése"
+
+#: ../../../app/views/admin/_release_banner.html.erb:25
+msgid "Dismiss"
+msgstr "Elvetés"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:5
+msgid "Version & Updates"
+msgstr "Verzió és frissítések"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:7
+#: ../../../app/views/admin/index.html.erb:21
+msgid "OSS Version %{version}"
+msgstr "OSS verzió %{version}"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:11
+msgid "Update channel: %{channel}"
+msgstr "Frissítési csatorna: %{channel}"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:16
+msgid "Check now"
+msgstr "Ellenőrizd most"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:22
+msgid "Update checks are disabled for this instance."
+msgstr "A frissítések ellenőrzése ebben a példányban le van tiltva."
+
+#: ../../../app/views/admin/_release_status_card.html.erb:26
+msgid "No update information yet. Run a check to see if a newer release is available."
+msgstr ""
+"Még nincsenek frissítési információk. Ellenőrizd, hogy elérhető-e újabb kiadás"
+"."
+
+#: ../../../app/views/admin/_release_status_card.html.erb:44
+msgid ""
+"A newer release includes security fixes. This notice cannot be dismissed until"
+" you upgrade."
+msgstr ""
+"Egy újabb kiadás biztonsági javításokat tartalmaz. Ez az értesítés a frissítés"
+"ig nem zárható be."
+
+#: ../../../app/views/admin/_release_status_card.html.erb:48
+msgid "Newer releases"
+msgstr "Újabb kiadások"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:57
+msgid "Security"
+msgstr "Biztonság"
+
+#: ../../../app/views/admin/_release_status_card.html.erb:69
+msgid "Notes"
+msgstr "Egyedi domain megjegyzések"
 
 #: ../../../app/views/admin/custom_css/edit.html.erb:7
 msgid ""
@@ -536,27 +673,23 @@ msgstr ""
 "Kezelje alkalmazásbeállításait és rendszeradminisztrációját erről a központi h"
 "elyről."
 
-#: ../../../app/views/admin/index.html.erb:21
-msgid "OSS Version %{version}"
-msgstr "OSS verzió %{version}"
-
-#: ../../../app/views/admin/index.html.erb:40
+#: ../../../app/views/admin/index.html.erb:46
 msgid "Total Users"
 msgstr "Összes felhasználó"
 
-#: ../../../app/views/admin/index.html.erb:60
+#: ../../../app/views/admin/index.html.erb:66
 msgid "Total Pushes"
 msgstr "Összes leküldés"
 
-#: ../../../app/views/admin/index.html.erb:80
+#: ../../../app/views/admin/index.html.erb:86
 msgid "Active Pushes"
 msgstr "Aktív küldések"
 
-#: ../../../app/views/admin/index.html.erb:100
+#: ../../../app/views/admin/index.html.erb:106
 msgid "Total Audit Logs"
 msgstr "Összes naplófájl"
 
-#: ../../../app/views/admin/index.html.erb:123
+#: ../../../app/views/admin/index.html.erb:129
 msgid ""
 "Monitor system performance, manage background jobs, and analyze usage patterns"
 "."
@@ -564,97 +697,97 @@ msgstr ""
 "Figyelemmel kíséri a rendszer teljesítményét, kezeli a háttérben futó feladato"
 "kat és elemzi a használati mintákat."
 
-#: ../../../app/views/admin/index.html.erb:131
+#: ../../../app/views/admin/index.html.erb:137
 #: ../../../app/views/admin/users/index.html.erb:1
 #: ../../../app/views/admin/users/index.html.erb:9
 #: ../../../app/views/admin/users/index.html.erb:23
 msgid "Administrator Management"
 msgstr "Adminisztrátor menedzsment"
 
-#: ../../../app/views/admin/index.html.erb:132
+#: ../../../app/views/admin/index.html.erb:138
 msgid "Manage admin accounts and privileges"
 msgstr "Rendszergazdai fiókok és jogosultságok kezelése"
 
-#: ../../../app/views/admin/index.html.erb:147
+#: ../../../app/views/admin/index.html.erb:153
 msgid "Monitor and manage queued tasks"
 msgstr "Várakozó feladatok figyelése és kezelése"
 
-#: ../../../app/views/admin/index.html.erb:162
+#: ../../../app/views/admin/index.html.erb:168
 msgid "Query data and manage records"
 msgstr "Adatok lekérdezése és rekordok kezelése"
 
-#: ../../../app/views/admin/index.html.erb:184
+#: ../../../app/views/admin/index.html.erb:190
 msgid "Database Administration"
 msgstr "Adatbázis-adminisztráció"
 
-#: ../../../app/views/admin/index.html.erb:186
+#: ../../../app/views/admin/index.html.erb:192
 msgid "Direct access to database records and user management tools."
 msgstr ""
 "Közvetlen hozzáférés az adatbázisrekordokhoz és a felhasználókezelő eszközökhö"
 "z."
 
-#: ../../../app/views/admin/index.html.erb:192
+#: ../../../app/views/admin/index.html.erb:198
 msgid "Advanced Database Access"
 msgstr "Speciális adatbázis-hozzáférés"
 
-#: ../../../app/views/admin/index.html.erb:193
+#: ../../../app/views/admin/index.html.erb:199
 msgid "Direct record manipulation and management"
 msgstr "Közvetlen rekordkezelés és -manipuláció"
 
-#: ../../../app/views/admin/index.html.erb:196
+#: ../../../app/views/admin/index.html.erb:202
 msgid "Open Data Explorer"
 msgstr "Adatkezelő megnyitása"
 
-#: ../../../app/views/admin/index.html.erb:218
+#: ../../../app/views/admin/index.html.erb:224
 msgid "Resources & Support"
 msgstr "Erőforrások és támogatás"
 
-#: ../../../app/views/admin/index.html.erb:220
+#: ../../../app/views/admin/index.html.erb:226
 msgid "Access documentation, source code, releases, and get help when you need it."
 msgstr ""
 "Hozzáférhetsz a dokumentációhoz, a forráskódhoz, a kiadásokhoz, és segítséget "
 "kaphatsz, amikor szükséged van rá."
 
-#: ../../../app/views/admin/index.html.erb:230
+#: ../../../app/views/admin/index.html.erb:236
 msgid "GitHub Repository"
 msgstr "GitHub adattár"
 
-#: ../../../app/views/admin/index.html.erb:231
+#: ../../../app/views/admin/index.html.erb:237
 msgid "View source code and contribute"
 msgstr "Forráskód megtekintése és közreműködés"
 
-#: ../../../app/views/admin/index.html.erb:246
+#: ../../../app/views/admin/index.html.erb:252
 msgid "Latest Releases"
 msgstr "Legújabb kiadások"
 
-#: ../../../app/views/admin/index.html.erb:247
+#: ../../../app/views/admin/index.html.erb:253
 msgid "View changelog and download updates"
 msgstr "Változási napló megtekintése és frissítések letöltése"
 
-#: ../../../app/views/admin/index.html.erb:262
+#: ../../../app/views/admin/index.html.erb:268
 #: ../../../app/views/pages/about.html.erb:102
 #: ../../../app/views/shared/_footer.html.erb:19
 #: ../../../app/views/users/first_runs/new.html.erb:190
 msgid "Documentation"
 msgstr "Dokumentáció"
 
-#: ../../../app/views/admin/index.html.erb:263
+#: ../../../app/views/admin/index.html.erb:269
 msgid "Complete setup and usage guides"
 msgstr "Teljes körű beállítási és használati útmutatók"
 
-#: ../../../app/views/admin/index.html.erb:278
+#: ../../../app/views/admin/index.html.erb:284
 msgid "Support"
 msgstr "Támogatás"
 
-#: ../../../app/views/admin/index.html.erb:279
+#: ../../../app/views/admin/index.html.erb:285
 msgid "Get help and report issues"
 msgstr "Segítség kérése és problémák jelentése"
 
-#: ../../../app/views/admin/index.html.erb:299
+#: ../../../app/views/admin/index.html.erb:305
 msgid "Getting Started"
 msgstr "Első lépések"
 
-#: ../../../app/views/admin/index.html.erb:302
+#: ../../../app/views/admin/index.html.erb:308
 msgid ""
 "Welcome to the Password Pusher Administration Center! Here's your complete too"
 "lkit:"
@@ -662,49 +795,49 @@ msgstr ""
 "Üdvözöljük a Password Pusher adminisztrációs központjában! Íme a teljes eszköz"
 "készlet:"
 
-#: ../../../app/views/admin/index.html.erb:304
+#: ../../../app/views/admin/index.html.erb:310
 msgid "👥 Manage Administrators:"
 msgstr "👥 Adminisztrátorok kezelése:"
 
-#: ../../../app/views/admin/index.html.erb:304
+#: ../../../app/views/admin/index.html.erb:310
 msgid "Promote or revoke admin privileges for users in your system"
 msgstr ""
 "Előléptetheti vagy visszavonhatja a rendszer felhasználóinak rendszergazdai jo"
 "gosultságait"
 
-#: ../../../app/views/admin/index.html.erb:305
+#: ../../../app/views/admin/index.html.erb:311
 msgid "📊 Monitor Background Jobs:"
 msgstr "📊 Háttérfeladatok monitorozása:"
 
-#: ../../../app/views/admin/index.html.erb:305
+#: ../../../app/views/admin/index.html.erb:311
 msgid "Track email notifications, push cleanup, and system processing tasks"
 msgstr ""
 "E-mail értesítések, push értesítések és rendszerfeldolgozási feladatok nyomon "
 "követése"
 
-#: ../../../app/views/admin/index.html.erb:306
+#: ../../../app/views/admin/index.html.erb:312
 msgid "🗄️ Explore Database:"
 msgstr "🗄️ Adatbázis felfedezése:"
 
-#: ../../../app/views/admin/index.html.erb:306
+#: ../../../app/views/admin/index.html.erb:312
 msgid "Direct access to users, pushes, audit logs, and file storage records"
 msgstr ""
 "Közvetlen hozzáférés a felhasználókhoz, push üzenetekhez, auditnaplókhoz és fá"
 "jltárolási rekordokhoz"
 
-#: ../../../app/views/admin/index.html.erb:307
+#: ../../../app/views/admin/index.html.erb:313
 msgid "📈 View System Stats:"
 msgstr "📈 Rendszerstatisztikák megtekintése:"
 
-#: ../../../app/views/admin/index.html.erb:307
+#: ../../../app/views/admin/index.html.erb:313
 msgid "Monitor user activity, push counts, and audit log entries"
 msgstr "Felhasználói aktivitás, push-számlálók és naplóbejegyzések figyelése"
 
-#: ../../../app/views/admin/index.html.erb:308
+#: ../../../app/views/admin/index.html.erb:314
 msgid "🔍 Track Activity:"
 msgstr "🔍 Tevékenység nyomon követése:"
 
-#: ../../../app/views/admin/index.html.erb:308
+#: ../../../app/views/admin/index.html.erb:314
 msgid "Review audit logs to understand system usage and security events"
 msgstr ""
 "A rendszerhasználat és a biztonsági események megértése érdekében tekintse át "
@@ -744,7 +877,7 @@ msgstr "Utolsó bejelentkezés"
 
 #: ../../../app/views/admin/users/index.html.erb:53
 #: ../../../app/views/admin/users/index.html.erb:145
-#: ../../../app/views/madmin/application/index.html.erb:63
+#: ../../../app/views/madmin/application/index.html.erb:71
 #: ../../../app/views/madmin/users/index.html.erb:63
 #: ../../../app/views/pushes/index.html.erb:37
 msgid "Actions"
@@ -812,18 +945,18 @@ msgstr "Nincs rendszeres felhasználó"
 msgid "All users in the system are administrators."
 msgstr "A rendszerben minden felhasználó rendszergazda."
 
-#: ../../../app/views/application/_push_expiration.html.erb:2
+#: ../../../app/views/application/_push_expiration.html.erb:5
 #: ../../../app/views/pushes/audit.html.erb:95
 #: ../../../app/views/pushes/index.html.erb:88
 #: ../../../app/views/shared/_dashboard_header.html.erb:17
 msgid "Expired"
 msgstr "Lejárt"
 
-#: ../../../app/views/application/_push_expiration.html.erb:3
+#: ../../../app/views/application/_push_expiration.html.erb:6
 msgid "The file download links above will expire in:"
 msgstr "A fenti fájlletöltési linkek a következő napon lejárnak:"
 
-#: ../../../app/views/application/_push_expiration.html.erb:5
+#: ../../../app/views/application/_push_expiration.html.erb:8
 msgid "You can refresh the page to regenerate new download links if views remain."
 msgstr ""
 "Frissítheti az oldalt az új letöltési hivatkozások újragenerálásához, ha a néz"
@@ -1107,7 +1240,7 @@ msgid "Disable two-factor authentication"
 msgstr "A kéttényezős hitelesítés letiltása"
 
 #: ../../../app/views/devise/registrations/edit.html.erb:71
-#: ../../../app/views/devise/registrations/token.html.erb:59
+#: ../../../app/views/devise/registrations/token.html.erb:93
 #: ../../../app/views/pushes/show.html.erb:115
 msgid "Are you sure?"
 msgstr "Biztos vagy ebben?"
@@ -1136,32 +1269,53 @@ msgstr ""
 "Ügyeljen arra, hogy ezt a tokent biztonságosan tárolja. Teljes hozzáférést biz"
 "tosít a fiókjához."
 
-#: ../../../app/views/devise/registrations/token.html.erb:16
+#: ../../../app/views/devise/registrations/token.html.erb:26
+msgid "Copy this token now. It will not be shown again."
+msgstr "Másolja le ezt a tokent most. Nem fog újra megjelenni."
+
+#: ../../../app/views/devise/registrations/token.html.erb:29
 #: ../../../app/views/pushes/show.html.erb:4
 #: ../../../app/views/pushes/show.html.erb:64
 msgid "Copied!"
 msgstr "Másolva!"
 
-#: ../../../app/views/devise/registrations/token.html.erb:17
+#: ../../../app/views/devise/registrations/token.html.erb:30
+#: ../../../app/views/devise/registrations/token.html.erb:55
 msgid "Current Token"
 msgstr "Aktuális token"
 
-#: ../../../app/views/devise/registrations/token.html.erb:18
+#: ../../../app/views/devise/registrations/token.html.erb:31
 msgid "Your API token is blurred out.  Click below to reveal it."
 msgstr "A token el van homályosítva. Kattintson az alábbiakra, hogy felfedje."
 
-#: ../../../app/views/devise/registrations/token.html.erb:35
-#: ../../../app/views/devise/registrations/token.html.erb:41
+#: ../../../app/views/devise/registrations/token.html.erb:50
+msgid ""
+"Your existing API token still works, but it cannot be displayed. Generate a ne"
+"w token if you need to copy it."
+msgstr ""
+"A meglévő API-token továbbra is működik, de nem jeleníthető meg. Generáljon új"
+" tokent, ha másolnia kell."
+
+#: ../../../app/views/devise/registrations/token.html.erb:56
+msgid ""
+"Only a hint of this token is stored. Generate a new token if you need to copy "
+"the full value."
+msgstr ""
+"Ennek a tokennek csak egy utalása kerül tárolásra. Generáljon új tokent, ha a "
+"teljes értéket másolnia kell."
+
+#: ../../../app/views/devise/registrations/token.html.erb:69
+#: ../../../app/views/devise/registrations/token.html.erb:75
 msgid "Regenerate Token"
 msgstr "Token újragenerálása"
 
-#: ../../../app/views/devise/registrations/token.html.erb:37
+#: ../../../app/views/devise/registrations/token.html.erb:71
 msgid "To delete this token and regenerate a new one, use the button below."
 msgstr ""
 "Ennek a tokennek a törléséhez és egy új létrehozásához használja az alábbi gom"
 "bot."
 
-#: ../../../app/views/devise/registrations/token.html.erb:38
+#: ../../../app/views/devise/registrations/token.html.erb:72
 msgid ""
 "Note that this will invalidate any tools that may be using the existing key an"
 "d will have to be updated with the new token."
@@ -1169,23 +1323,23 @@ msgstr ""
 "Vegye figyelembe, hogy ez érvénytelenít minden olyan eszközt, amely esetleg a "
 "meglévő kulcsot használja, és frissíteni kell őket az új tokennel."
 
-#: ../../../app/views/devise/registrations/token.html.erb:52
+#: ../../../app/views/devise/registrations/token.html.erb:86
 msgid "Delete and generate a new API token?"
 msgstr "Törli és újragenerálja az API tokent?"
 
-#: ../../../app/views/devise/registrations/token.html.erb:56
+#: ../../../app/views/devise/registrations/token.html.erb:90
 msgid "This will delete this token and "
 msgstr "Ezzel törli ezt a tokent és"
 
-#: ../../../app/views/devise/registrations/token.html.erb:57
+#: ../../../app/views/devise/registrations/token.html.erb:91
 msgid "invalidate any tools that may be using it"
 msgstr "érvényteleníti azokat az eszközöket, amelyek esetleg használják"
 
-#: ../../../app/views/devise/registrations/token.html.erb:58
+#: ../../../app/views/devise/registrations/token.html.erb:92
 msgid "A new token will be generated in its place."
 msgstr "Egy új token jön létre helyette."
 
-#: ../../../app/views/devise/registrations/token.html.erb:62
+#: ../../../app/views/devise/registrations/token.html.erb:96
 #: ../../../app/views/madmin/application/_form.html.erb:212
 #: ../../../app/views/madmin/users/_form.html.erb:82
 #: ../../../app/views/pushes/audit.html.erb:220
@@ -1194,15 +1348,9 @@ msgstr "Egy új token jön létre helyette."
 msgid "Cancel"
 msgstr "Mégsem"
 
-#: ../../../app/views/devise/registrations/token.html.erb:63
+#: ../../../app/views/devise/registrations/token.html.erb:97
 msgid "Delete & Regenerate"
 msgstr "Törlés és újragenerálás"
-
-#: ../../../app/views/devise/registrations/token.html.erb:63
-#: ../../../app/views/pushes/audit.html.erb:221
-#: ../../../app/views/pushes/show.html.erb:119
-msgid "Processing..."
-msgstr "Feldolgozás..."
 
 #: ../../../app/views/devise/sessions/new.html.erb:12
 #: ../../../app/views/shared/_pw_generator_modal.html.erb:29
@@ -1405,7 +1553,7 @@ msgid "Edit %{name}"
 msgstr "Szerkesztés %{name}"
 
 #: ../../../app/views/madmin/application/edit.html.erb:13
-#: ../../../app/views/madmin/application/index.html.erb:77
+#: ../../../app/views/madmin/application/index.html.erb:85
 #: ../../../app/views/madmin/application/show.html.erb:25
 #: ../../../app/views/pushes/index.html.erb:103
 #: ../../../app/views/pushes/preview.html.erb:123
@@ -1427,33 +1575,35 @@ msgstr "%{name} rekordok kezelése"
 msgid "New %{name}"
 msgstr "Új %{name}"
 
-#: ../../../app/views/madmin/application/index.html.erb:26
+#: ../../../app/views/madmin/application/index.html.erb:27
 #: ../../../app/views/madmin/users/index.html.erb:26
 msgid "Search %{name}..."
 msgstr "Keresés %{name}..."
 
-#: ../../../app/views/madmin/application/index.html.erb:27
+#: ../../../app/views/madmin/application/index.html.erb:28
 #: ../../../app/views/madmin/users/index.html.erb:27
 msgid "Search"
 msgstr "Keresés"
 
-#: ../../../app/views/madmin/application/index.html.erb:40
+#: ../../../app/views/madmin/application/index.html.erb:41
 #: ../../../app/views/madmin/users/index.html.erb:40
 #: ../../../app/views/shared/_dashboard_header.html.erb:11
 msgid "All"
 msgstr "Minden"
 
-#: ../../../app/views/madmin/application/index.html.erb:76
+#: ../../../app/views/madmin/application/index.html.erb:54
+msgid "Showing records that match the current filter."
+msgstr "Az aktuális szűrőnek megfelelő rekordok megjelenítése."
+
+#: ../../../app/views/madmin/application/index.html.erb:55
+msgid "Clear filter"
+msgstr "Szűrő törlése"
+
+#: ../../../app/views/madmin/application/index.html.erb:84
 #: ../../../app/views/madmin/users/index.html.erb:82
-#: ../../../app/views/pushes/_files_form.html.erb:9
-#: ../../../app/views/pushes/_form.html.erb:9
-#: ../../../app/views/pushes/_qr_form.html.erb:9
-#: ../../../app/views/pushes/_url_form.html.erb:9
-#: ../../../app/views/pushes/audit.html.erb:35
+msgctxt "button"
 msgid "View"
-msgid_plural "Views"
-msgstr[0] "Megtekintés"
-msgstr[1] "Megtekintések"
+msgstr "Megtekintés"
 
 #: ../../../app/views/madmin/application/new.html.erb:18
 msgid "Create a new %{name} record"
@@ -2198,8 +2348,8 @@ msgid "Requests API availability (not available in OSS)"
 msgstr "API elérhetőségét kéri (nem érhető el OSS-ben)"
 
 #: ../../../app/views/pages/api.html.erb:91
-#: ../../../app/views/pushes/_form.html.erb:103
-#: ../../../app/views/pushes/_qr_form.html.erb:83
+#: ../../../app/views/pushes/_form.html.erb:101
+#: ../../../app/views/pushes/_qr_form.html.erb:81
 msgid "Password Generator"
 msgstr "Jelszógenerátor"
 
@@ -2785,83 +2935,77 @@ msgstr[1] "Az %{count} hibák megakadályozták a push mentését:"
 msgid "Securely Send Files"
 msgstr "Fájlok biztonságos küldése"
 
-#: ../../../app/views/pushes/_files_form.html.erb:6
-#: ../../../app/views/pushes/_form.html.erb:6
-#: ../../../app/views/pushes/_qr_form.html.erb:6
-#: ../../../app/views/pushes/_url_form.html.erb:6
-#: ../../../app/views/pushes/audit.html.erb:43
-msgid "Day"
-msgid_plural "Days"
-msgstr[0] "nap"
-msgstr[1] "nap"
-
-#: ../../../app/views/pushes/_files_form.html.erb:7
-#: ../../../app/views/pushes/_files_form.html.erb:90
-#: ../../../app/views/pushes/_form.html.erb:7
-#: ../../../app/views/pushes/_form.html.erb:134
-#: ../../../app/views/pushes/_qr_form.html.erb:7
-#: ../../../app/views/pushes/_qr_form.html.erb:114
-#: ../../../app/views/pushes/_url_form.html.erb:7
-#: ../../../app/views/pushes/_url_form.html.erb:58
-msgid "Days"
-msgstr "nap"
-
 #: ../../../app/views/pushes/_files_form.html.erb:10
-#: ../../../app/views/pushes/_files_form.html.erb:107
+#: ../../../app/views/pushes/_files_form.html.erb:162
 #: ../../../app/views/pushes/_form.html.erb:10
-#: ../../../app/views/pushes/_form.html.erb:150
-#: ../../../app/views/pushes/_qr_form.html.erb:10
-#: ../../../app/views/pushes/_qr_form.html.erb:130
-#: ../../../app/views/pushes/_url_form.html.erb:10
-#: ../../../app/views/pushes/_url_form.html.erb:76
-msgid "Views"
-msgstr "megtekintés"
-
-#: ../../../app/views/pushes/_files_form.html.erb:12
-#: ../../../app/views/pushes/_files_form.html.erb:143
-#: ../../../app/views/pushes/_form.html.erb:12
 #: ../../../app/views/pushes/_form.html.erb:186
-#: ../../../app/views/pushes/_qr_form.html.erb:12
+#: ../../../app/views/pushes/_qr_form.html.erb:10
 #: ../../../app/views/pushes/_qr_form.html.erb:168
-#: ../../../app/views/pushes/_url_form.html.erb:12
+#: ../../../app/views/pushes/_url_form.html.erb:10
 #: ../../../app/views/pushes/_url_form.html.erb:104
 #: ../../../app/views/shared/_pw_generator_modal.html.erb:143
 msgid "Save"
 msgstr "Mentse"
 
-#: ../../../app/views/pushes/_files_form.html.erb:13
-#: ../../../app/views/pushes/_form.html.erb:13
-#: ../../../app/views/pushes/_qr_form.html.erb:13
-#: ../../../app/views/pushes/_url_form.html.erb:13
+#: ../../../app/views/pushes/_files_form.html.erb:11
+#: ../../../app/views/pushes/_form.html.erb:11
+#: ../../../app/views/pushes/_qr_form.html.erb:11
+#: ../../../app/views/pushes/_url_form.html.erb:11
 msgid "Saved!"
 msgstr "Mentett!"
 
-#: ../../../app/views/pushes/_files_form.html.erb:28
+#: ../../../app/views/pushes/_files_form.html.erb:26
 msgid "Uploaded Files"
 msgstr "Feltöltött fájlok"
 
-#: ../../../app/views/pushes/_files_form.html.erb:44
+#: ../../../app/views/pushes/_files_form.html.erb:42
 msgid "Are you sure you want to delete this file?"
 msgstr "Biztosan törölni szeretné ezt a fájlt?"
 
-#: ../../../app/views/pushes/_files_form.html.erb:57
+#: ../../../app/views/pushes/_files_form.html.erb:55
 msgid "Add Files..."
 msgstr "Fájlok hozzáadása..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:72
+#: ../../../app/views/pushes/_files_form.html.erb:70
+msgid "Cancel upload"
+msgstr "Feltöltés megszakítása"
+
+#: ../../../app/views/pushes/_files_form.html.erb:71
+msgid "Uploading..."
+msgstr "Feltöltés..."
+
+#: ../../../app/views/pushes/_files_form.html.erb:85
 msgid "You can upload up to %{count} files per push."
 msgstr "Legfeljebb %{count} fájlt tölthet fel push-onként."
 
-#: ../../../app/views/pushes/_files_form.html.erb:76
-#: ../../../app/views/pushes/_form.html.erb:120
-#: ../../../app/views/pushes/_qr_form.html.erb:100
-#: ../../../app/views/pushes/_url_form.html.erb:44
+#: ../../../app/views/pushes/_files_form.html.erb:87
+msgid "Maximum size per file is %{size}."
+msgstr "Fájlonként a maximális méret %{size}."
+
+#: ../../../app/views/pushes/_files_form.html.erb:93
+#: ../../../app/views/pushes/_form.html.erb:118
+#: ../../../app/views/pushes/_qr_form.html.erb:98
+#: ../../../app/views/pushes/_url_form.html.erb:42
 msgid "Expire secret link and delete after:"
 msgstr ""
 "A titkos link érvénytelenítése és törlése a következő feltételek teljesülése u"
 "tán:"
 
-#: ../../../app/views/pushes/_files_form.html.erb:110
+#: ../../../app/views/pushes/_files_form.html.erb:96
+#: ../../../app/views/pushes/_form.html.erb:121
+#: ../../../app/views/pushes/_qr_form.html.erb:101
+#: ../../../app/views/pushes/_url_form.html.erb:45
+msgid "Expiration in days"
+msgstr "Lejárati idő napokban"
+
+#: ../../../app/views/pushes/_files_form.html.erb:114
+#: ../../../app/views/pushes/_form.html.erb:138
+#: ../../../app/views/pushes/_qr_form.html.erb:118
+#: ../../../app/views/pushes/_url_form.html.erb:63
+msgid "Expiration in views"
+msgstr "Lejárati megtekintések"
+
+#: ../../../app/views/pushes/_files_form.html.erb:129
 #: ../../../app/views/pushes/_form.html.erb:153
 #: ../../../app/views/pushes/_qr_form.html.erb:133
 #: ../../../app/views/pushes/_url_form.html.erb:79
@@ -2869,14 +3013,14 @@ msgstr ""
 msgid "(whichever comes first)"
 msgstr "(amelyik előbb jön)"
 
-#: ../../../app/views/pushes/_files_form.html.erb:124
+#: ../../../app/views/pushes/_files_form.html.erb:143
 #: ../../../app/views/pushes/_form.html.erb:167
 #: ../../../app/views/pushes/_qr_form.html.erb:148
 #: ../../../app/views/pushes/_url_form.html.erb:94
 msgid "Use a 1-click retrieval step"
 msgstr "Kattintás után lehessen megtekinteni a jelszót"
 
-#: ../../../app/views/pushes/_files_form.html.erb:125
+#: ../../../app/views/pushes/_files_form.html.erb:144
 #: ../../../app/views/pushes/_form.html.erb:168
 #: ../../../app/views/pushes/_qr_form.html.erb:149
 #: ../../../app/views/pushes/audit.html.erb:70
@@ -2885,13 +3029,13 @@ msgstr ""
 "Segít elkerülni, hogy a csevegőrendszerek és az URL-szkennerek elhasználják a "
 "megtekintéseket."
 
-#: ../../../app/views/pushes/_files_form.html.erb:133
+#: ../../../app/views/pushes/_files_form.html.erb:152
 #: ../../../app/views/pushes/_form.html.erb:176
 #: ../../../app/views/pushes/_qr_form.html.erb:158
 msgid "Allow immediate deletion"
 msgstr "Azonnali törlés engedélyezése"
 
-#: ../../../app/views/pushes/_files_form.html.erb:134
+#: ../../../app/views/pushes/_files_form.html.erb:153
 #: ../../../app/views/pushes/_form.html.erb:177
 #: ../../../app/views/pushes/_qr_form.html.erb:159
 msgid "Allow users to delete this push once retrieved."
@@ -2899,15 +3043,15 @@ msgstr ""
 "Lehetővé teszi a felhasználóknak, hogy töröljék ezt a leküldést, miután lekért"
 "ék."
 
-#: ../../../app/views/pushes/_files_form.html.erb:143
+#: ../../../app/views/pushes/_files_form.html.erb:162
 #: ../../../app/views/pushes/_form.html.erb:186
 #: ../../../app/views/pushes/_qr_form.html.erb:168
 #: ../../../app/views/pushes/_url_form.html.erb:104
 msgid "the above settings as the page default."
 msgstr "a fenti beállításokat az oldal alapértelmezett beállításaiként."
 
-#: ../../../app/views/pushes/_files_form.html.erb:153
-#: ../../../app/views/pushes/_files_form.html.erb:176
+#: ../../../app/views/pushes/_files_form.html.erb:172
+#: ../../../app/views/pushes/_files_form.html.erb:195
 #: ../../../app/views/pushes/_form.html.erb:196
 #: ../../../app/views/pushes/_form.html.erb:206
 #: ../../../app/views/pushes/_qr_form.html.erb:178
@@ -2917,26 +3061,26 @@ msgstr "a fenti beállításokat az oldal alapértelmezett beállításaiként."
 msgid "Optional"
 msgstr "Választható"
 
-#: ../../../app/views/pushes/_files_form.html.erb:156
+#: ../../../app/views/pushes/_files_form.html.erb:175
 #: ../../../app/views/pushes/_form.html.erb:199
 #: ../../../app/views/pushes/_qr_form.html.erb:181
 #: ../../../app/views/pushes/_url_form.html.erb:117
 msgid "A name shown in the dashboard, notifications and emails."
 msgstr "A műszerfalon, az értesítésekben és az e-mailekben megjelenő név."
 
-#: ../../../app/views/pushes/_files_form.html.erb:161
+#: ../../../app/views/pushes/_files_form.html.erb:180
 msgid "Message"
 msgstr "Üzenet"
 
-#: ../../../app/views/pushes/_files_form.html.erb:164
+#: ../../../app/views/pushes/_files_form.html.erb:183
 msgid "Optional: A message to be included with the push"
 msgstr "Nem kötelező: A leküldéshez csatolandó üzenet"
 
-#: ../../../app/views/pushes/_files_form.html.erb:168
+#: ../../../app/views/pushes/_files_form.html.erb:187
 msgid "Encrypted and visible to the receiving party"
 msgstr "Titkosított és a fogadó fél számára látható"
 
-#: ../../../app/views/pushes/_files_form.html.erb:173
+#: ../../../app/views/pushes/_files_form.html.erb:192
 #: ../../../app/views/pushes/_form.html.erb:203
 #: ../../../app/views/pushes/_qr_form.html.erb:185
 #: ../../../app/views/pushes/_url_form.html.erb:121
@@ -2944,14 +3088,14 @@ msgstr "Titkosított és a fogadó fél számára látható"
 msgid "Note"
 msgstr "jegyzet"
 
-#: ../../../app/views/pushes/_files_form.html.erb:179
+#: ../../../app/views/pushes/_files_form.html.erb:198
 #: ../../../app/views/pushes/_form.html.erb:209
 #: ../../../app/views/pushes/_qr_form.html.erb:191
 #: ../../../app/views/pushes/_url_form.html.erb:127
 msgid "Encrypted and visible only to you"
 msgstr "Titkosított és csak Ön számára látható"
 
-#: ../../../app/views/pushes/_files_form.html.erb:184
+#: ../../../app/views/pushes/_files_form.html.erb:203
 msgid ""
 "Once expired, all files and content of the push will be deleted immediately an"
 "d entirely."
@@ -2959,33 +3103,33 @@ msgstr ""
 "Amint lejár, a push összes fájlja és tartalma azonnal és teljes mértékben törl"
 "ődik."
 
-#: ../../../app/views/pushes/_files_form.html.erb:185
+#: ../../../app/views/pushes/_files_form.html.erb:204
 #: ../../../app/views/pushes/_url_form.html.erb:133
 msgid "An audit log of activity will be available."
 msgstr "A tevékenység ellenőrzési naplója elérhető lesz."
 
-#: ../../../app/views/pushes/_files_form.html.erb:194
+#: ../../../app/views/pushes/_files_form.html.erb:213
 #: ../../../app/views/pushes/_form.html.erb:224
 #: ../../../app/views/pushes/_qr_form.html.erb:206
 #: ../../../app/views/pushes/_url_form.html.erb:142
 msgid "Updating..."
 msgstr "Frissítés..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:194
+#: ../../../app/views/pushes/_files_form.html.erb:213
 #: ../../../app/views/pushes/_form.html.erb:224
 #: ../../../app/views/pushes/_qr_form.html.erb:206
 #: ../../../app/views/pushes/_url_form.html.erb:142
 msgid "Update Push"
 msgstr "Push frissítése"
 
-#: ../../../app/views/pushes/_files_form.html.erb:196
+#: ../../../app/views/pushes/_files_form.html.erb:215
 #: ../../../app/views/pushes/_form.html.erb:226
 #: ../../../app/views/pushes/_qr_form.html.erb:208
 #: ../../../app/views/pushes/_url_form.html.erb:144
 msgid "Pushing..."
 msgstr "Töltés..."
 
-#: ../../../app/views/pushes/_files_form.html.erb:196
+#: ../../../app/views/pushes/_files_form.html.erb:215
 #: ../../../app/views/pushes/_form.html.erb:226
 #: ../../../app/views/pushes/_qr_form.html.erb:208
 #: ../../../app/views/pushes/_url_form.html.erb:144
@@ -2996,55 +3140,55 @@ msgstr "Küldjük!"
 msgid "Securely Send a Password"
 msgstr "Biztonságosan küldjön jelszót"
 
-#: ../../../app/views/pushes/_form.html.erb:33
-#: ../../../app/views/pushes/_qr_form.html.erb:33
+#: ../../../app/views/pushes/_form.html.erb:31
+#: ../../../app/views/pushes/_qr_form.html.erb:31
 msgid "%{value} bits"
 msgstr "%{value} bit"
 
-#: ../../../app/views/pushes/_form.html.erb:34
+#: ../../../app/views/pushes/_form.html.erb:32
 #: ../../../app/views/pushes/_passphrase_field.html.erb:10
-#: ../../../app/views/pushes/_qr_form.html.erb:34
+#: ../../../app/views/pushes/_qr_form.html.erb:32
 msgid "Password generation failed."
 msgstr "A jelszó létrehozása nem sikerült."
 
-#: ../../../app/views/pushes/_form.html.erb:50
+#: ../../../app/views/pushes/_form.html.erb:48
 msgid "Content is hidden for privacy. Click the field below to reveal and edit."
 msgstr ""
 "A tartalom adatvédelmi okokból rejtett. Kattintson az alábbi mezőre a megjelen"
 "ítéshez és szerkesztéshez."
 
-#: ../../../app/views/pushes/_form.html.erb:54
-#: ../../../app/views/pushes/_form.html.erb:71
+#: ../../../app/views/pushes/_form.html.erb:52
+#: ../../../app/views/pushes/_form.html.erb:69
 msgid "Enter the Password or Text to push..."
 msgstr "Írja be a jelszót vagy a küldendő szöveget..."
 
-#: ../../../app/views/pushes/_form.html.erb:67
-#: ../../../app/views/pushes/_form.html.erb:86
-#: ../../../app/views/pushes/_form.html.erb:87
-#: ../../../app/views/pushes/_qr_form.html.erb:47
-#: ../../../app/views/pushes/_qr_form.html.erb:67
-#: ../../../app/views/pushes/_qr_form.html.erb:68
+#: ../../../app/views/pushes/_form.html.erb:65
+#: ../../../app/views/pushes/_form.html.erb:84
+#: ../../../app/views/pushes/_form.html.erb:85
+#: ../../../app/views/pushes/_qr_form.html.erb:45
+#: ../../../app/views/pushes/_qr_form.html.erb:65
+#: ../../../app/views/pushes/_qr_form.html.erb:66
 msgid "Hide payload"
 msgstr "A hasznos adat elrejtése"
 
-#: ../../../app/views/pushes/_form.html.erb:68
-#: ../../../app/views/pushes/_qr_form.html.erb:48
+#: ../../../app/views/pushes/_form.html.erb:66
+#: ../../../app/views/pushes/_qr_form.html.erb:46
 msgid "Show payload"
 msgstr "A hasznos adat megjelenítése"
 
-#: ../../../app/views/pushes/_form.html.erb:96
-#: ../../../app/views/pushes/_qr_form.html.erb:76
+#: ../../../app/views/pushes/_form.html.erb:94
+#: ../../../app/views/pushes/_qr_form.html.erb:74
 msgid "Characters"
 msgstr "karakter"
 
-#: ../../../app/views/pushes/_form.html.erb:107
-#: ../../../app/views/pushes/_qr_form.html.erb:87
+#: ../../../app/views/pushes/_form.html.erb:105
+#: ../../../app/views/pushes/_qr_form.html.erb:85
 #: ../../../app/views/shared/_pw_generate_confirm_modal.html.erb:18
 msgid "Generate Password"
 msgstr "Jelszó generálása"
 
-#: ../../../app/views/pushes/_form.html.erb:111
-#: ../../../app/views/pushes/_qr_form.html.erb:91
+#: ../../../app/views/pushes/_form.html.erb:109
+#: ../../../app/views/pushes/_qr_form.html.erb:89
 msgid "Configure Generator"
 msgstr "Generátor konfigurálása"
 
@@ -3099,7 +3243,7 @@ msgstr "Jelszó generálása"
 msgid "Securely Send a QR Code"
 msgstr "QR-kód biztonságos küldése"
 
-#: ../../../app/views/pushes/_qr_form.html.erb:51
+#: ../../../app/views/pushes/_qr_form.html.erb:49
 msgid "Enter up to 1024 characters..."
 msgstr "Írjon be legfeljebb 1024 karaktert..."
 
@@ -3120,11 +3264,11 @@ msgstr "A jelszava el van homályosítva. Kattintson az alábbiakra, hogy felfed
 msgid "Securely Send URLs"
 msgstr "URL-ek biztonságos küldése"
 
-#: ../../../app/views/pushes/_url_form.html.erb:26
+#: ../../../app/views/pushes/_url_form.html.erb:24
 msgid "URL Redirection"
 msgstr "URL átirányítás"
 
-#: ../../../app/views/pushes/_url_form.html.erb:30
+#: ../../../app/views/pushes/_url_form.html.erb:28
 msgid "Enter the URL to redirect to..."
 msgstr "Adja meg az URL-t az átirányításhoz..."
 
@@ -3145,12 +3289,6 @@ msgstr "A lejárat után a push URL teljesen törlődik."
 #: ../../../app/views/pushes/audit.html.erb:1
 msgid "Audit Log for %{push_id}"
 msgstr "Audit napló a következőhöz: %{push_id}"
-
-#: ../../../app/views/pushes/audit.html.erb:4
-#: ../../../app/views/pushes/index.html.erb:107
-#: ../../../app/views/pushes/preview.html.erb:120
-msgid "Audit Log"
-msgstr "Ellenőrzési napló"
 
 #: ../../../app/views/pushes/audit.html.erb:7
 msgid "Pushed on"
@@ -3177,9 +3315,28 @@ msgstr "Beállítások"
 msgid "Expire after"
 msgstr "Lejárat"
 
+#: ../../../app/views/pushes/audit.html.erb:35
+msgid "View"
+msgid_plural "Views"
+msgstr[0] "Megtekintés"
+msgstr[1] "Megtekintések"
+
 #: ../../../app/views/pushes/audit.html.erb:36
 msgid "The push expires after this number of views."
 msgstr "A leküldés ennyi megtekintés után lejár."
+
+#: ../../../app/views/pushes/audit.html.erb:43
+#: ../../../test/helpers/pushes_helper_test.rb:222
+#: ../../../test/helpers/pushes_helper_test.rb:223
+#: ../../../test/helpers/pushes_helper_test.rb:224
+#: ../../../test/helpers/pushes_helper_test.rb:226
+#: ../../../test/helpers/pushes_helper_test.rb:227
+#: ../../../test/helpers/pushes_helper_test.rb:228
+#: ../../../test/helpers/pushes_helper_test.rb:229
+msgid "Day"
+msgid_plural "Days"
+msgstr[0] "nap"
+msgstr[1] "nap"
 
 #: ../../../app/views/pushes/audit.html.erb:44
 msgid "The push expires after this number of days."
@@ -3326,6 +3483,11 @@ msgid ""
 msgstr ""
 "Az ellenőrzési napló (beleértve a jövőbeli megkísérelt megtekintéséeket is) a "
 "továbbiakban is megőrződik."
+
+#: ../../../app/views/pushes/audit.html.erb:221
+#: ../../../app/views/pushes/show.html.erb:119
+msgid "Processing..."
+msgstr "Feldolgozás..."
 
 #: ../../../app/views/pushes/audit.html.erb:234
 msgid "Activity Log"
@@ -4117,6 +4279,14 @@ msgstr "Ha nem tudod beolvasni a kódot, add meg manuálisan ezt a titkos kódot
 msgid "Enable two-factor authentication"
 msgstr "Kéttényezős hitelesítés engedélyezése"
 
+#: ../../../lib/pwpush/file_limits.rb:58 ../../../lib/pwpush/file_limits.rb:65
+msgid "%{filename} is too large. Maximum size per file is %{size}."
+msgstr "Az %{filename} túl nagy. Fájlonként a maximális méret %{size}."
+
+#: ../../../lib/pwpush/file_limits.rb:60
+msgid "This file is too large. Maximum size per file is %{size}."
+msgstr "Ez a fájl túl nagy. Fájlonként a maximális méret %{size}."
+
 #: ../../../lib/pwpush/generator/charsets.rb:27
 msgid "Character set is empty."
 msgstr "A karakterkészlet üres."
@@ -4161,3 +4331,61 @@ msgstr "Az %{name} értéknek az %{min} és az %{max} között kell lennie."
 #: ../../../lib/pwpush/generator/wordlists.rb:29
 msgid "Word list missing for %{language}"
 msgstr "Hiányzik az %{language} szótár"
+
+#: ../../../lib/pwpush/multipart/session.rb:25
+#: ../../../lib/pwpush/multipart/session.rb:27
+msgid "File size is invalid."
+msgstr "A fájlméret érvénytelen."
+
+#: ../../../lib/pwpush/multipart/session.rb:33
+msgid "A filename is required."
+msgstr "Fájlnév megadása kötelező."
+
+#: ../../../lib/pwpush/multipart/session.rb:70
+msgid "Could not start the upload. Please try again."
+msgstr "Nem sikerült elindítani a feltöltést. Próbáld újra."
+
+#: ../../../lib/pwpush/multipart/session.rb:77
+#: ../../../lib/pwpush/multipart/session.rb:81
+#: ../../../lib/pwpush/multipart/session.rb:109
+#: ../../../lib/pwpush/multipart/session.rb:111
+msgid "Upload not found."
+msgstr "A feltöltés nem található."
+
+#: ../../../lib/pwpush/multipart/session.rb:110
+msgid "This upload has already been attached."
+msgstr "Ez a feltöltés már csatolva van."
+
+#: ../../../lib/pwpush/multipart/session.rb:146
+msgid "No parts were requested."
+msgstr "Nem kértek alkatrészeket."
+
+#: ../../../lib/pwpush/multipart/session.rb:147
+msgid "Too many parts requested at once."
+msgstr "Túl sok alkatrészt kértek egyszerre."
+
+#: ../../../lib/pwpush/multipart/session.rb:167
+msgid "Part numbers are invalid."
+msgstr "Az alkatrészszámok érvénytelenek."
+
+#: ../../../lib/pwpush/multipart/session.rb:190
+msgid "Could not complete the upload. Please try again."
+msgstr "A feltöltés nem fejezhető be. Próbáld újra."
+
+#: ../../../lib/pwpush/multipart/session.rb:205
+msgid "Part number is out of range."
+msgstr "Az alkatrészszám a megengedett tartományon kívül esik."
+
+#: ../../../lib/pwpush/multipart/session.rb:218
+msgid "Uploaded parts are invalid."
+msgstr "A feltöltött részek érvénytelenek."
+
+#: ../../../lib/pwpush/multipart/session.rb:227
+msgid "The uploaded file does not match the expected size."
+msgstr "A feltöltött fájl mérete nem egyezik meg a várttal."
+
+#: ../../../lib/pwpush/multipart/session.rb:266
+#: ../../../lib/pwpush/multipart/session.rb:269
+#: ../../../lib/pwpush/multipart/session.rb:270
+msgid "Uploaded parts are incomplete."
+msgstr "A feltöltött részek hiányosak."
