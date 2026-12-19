@@ -7,4 +7,5 @@
 # See the ActiveSupport::ParameterFilter documentation for supported notations and behaviors.
 Rails.application.config.filter_parameters += %i[
   password note passw passphrase payload secret token _key crypt salt certificate otp ssn
+  client_secret
 ]

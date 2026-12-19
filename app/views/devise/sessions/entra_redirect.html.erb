@@ -1,0 +1,16 @@
+<% title("Sign in") %>
+<h1 class="comtek-auth-heading text-center">Sign in to Comtek PassProtect</h1>
+<p class="comtek-auth-subtitle text-center">Redirecting to Microsoft 365…</p>
+
+<%= form_tag user_entra_id_omniauth_authorize_path, method: :post, id: "entra-sso-form", data: {turbo: false} do %>
+  <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+  <button class="w-100 btn btn-lg btn-primary" type="submit">Sign in with Microsoft 365</button>
+<% end %>
+
+<p class="text-center mt-3 mb-0">
+  <%= link_to "Use local staff sign-in", new_user_session_path(local: 1) %>
+</p>
+
+<script nonce="<%= request.content_security_policy_nonce %>">
+  document.getElementById("entra-sso-form").requestSubmit();
+</script>

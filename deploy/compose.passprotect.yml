@@ -36,6 +36,10 @@ services:
       PWP__ENABLE_FILE_PUSHES: "false"
       PWP__ENABLE_URL_PUSHES: "false"
       PWP__ENABLE_QR_PUSHES: "false"
+      PASS_PROTECT_ENTRA_TENANT_ID: "${PASS_PROTECT_ENTRA_TENANT_ID:-}"
+      PASS_PROTECT_ENTRA_CLIENT_ID: "${PASS_PROTECT_ENTRA_CLIENT_ID:-}"
+      PASS_PROTECT_ENTRA_CLIENT_SECRET: "${PASS_PROTECT_ENTRA_CLIENT_SECRET:-}"
+      PASS_PROTECT_ENTRA_AUTO_REDIRECT: "${PASS_PROTECT_ENTRA_AUTO_REDIRECT:-true}"
     volumes:
       - passprotect-storage:/opt/PasswordPusher/storage
     healthcheck:
