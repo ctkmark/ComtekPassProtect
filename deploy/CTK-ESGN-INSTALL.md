@@ -130,11 +130,85 @@ Do **not** run `docker compose down -v`, `docker system prune`, or remove shared
 
 On upgrades, back up storage and keys, pin and record the Git commit and image version, update the PassProtect source, then rebuild this stack only. Re-test first-run/session behavior, anonymous retrieval, secrets encryption, and eSign. **Never rotate the master key casually**; it protects stored secrets.
 
+**Mandatory before upgrading onto a release that includes `20261127120000_hash_user_authentication_tokens`:** take a restorable backup of the PassProtect data volume (and the two keys) *before* the new container starts. That migration hashes API tokens and then clears the plaintext `authentication_token` values. Rolling back without the pre-migration backup leaves existing API tokens unusable.
+
+Keep `PWP__CHECK_FOR_UPDATES=false` in `deploy/.env.passprotect` and in `deploy/compose.passprotect.yml` so this Comtek instance does not contact `docs.pwpush.com` for the daily release check.
+
 ## Security and licensing
 
 This deployment is based on the Apache 2.0-licensed Password Pusher project. Preserve its licence and attribution notices. Branding in the UI is Comtek PassProtect, but the upstream author must remain properly credited. Recipient links are bearer secrets: anyone possessing a live URL can redeem it, subject to expiry and optional passphrase.
 
 This runbook does not assert any production change was made or any functionality was tested on the live host.
+
+---
+
+## Microsoft Entra ID staff SSO (optional)
+
+Leave the `PASS_PROTECT_ENTRA_*` values blank to keep the current local
+email/password sign-in behaviour. When all three required values are set,
+staff visiting `/users/sign_in` are sent to Microsoft 365 unless they use a
+loop-prevention URL.
+
+### App registration checklist
+
+In the Microsoft Entra admin centre, create a **single-tenant** app
+registration for Comtek only (`Accounts in this organizational directory only`):
+
+1. Name: `Comtek PassProtect`.
+2. Supported account types: this organisational directory only (single tenant).
+3. Platform: **Web**.
+4. Redirect URI: `https://passprotect.comtek.uk.com/users/auth/entra_id/callback`.
+5. Token configuration: add optional claim `email` on the ID token if it is
+   not already issued. The app accepts `email`, or `preferred_username` only
+   when that value is a valid email address.
+6. API permissions: Microsoft Graph delegated `openid`, `profile`, and `email`.
+   Grant admin consent for the Comtek tenant.
+7. Certificates & secrets: create a client secret and store it only in
+   `deploy/.env.passprotect`. Do not put the secret, tenant ID, or client ID
+   in Git, tickets, or chat.
+8. Authentication: do **not** enable implicit grant. Use the authorization
+   code flow. Do not add a `prompt` query parameter in the app; PassProtect
+   omits `prompt` so Microsoft can reuse an existing browser session.
+
+### Environment values
+
+Add these to `deploy/.env.passprotect` (mode 600). Leave them blank until
+the app registration exists:
+
+```
+PASS_PROTECT_ENTRA_TENANT_ID=
+PASS_PROTECT_ENTRA_CLIENT_ID=
+PASS_PROTECT_ENTRA_CLIENT_SECRET=
+PASS_PROTECT_ENTRA_AUTO_REDIRECT=true
+```
+
+`deploy/compose.passprotect.yml` passes the same names through to the
+container. Blank values keep the previous local login path.
+
+Then recreate **only** the PassProtect service so it picks up the new
+environment. Do not rotate `PASS_PROTECT_MASTER_KEY` or touch Comtek Sign.
+
+### Sign-in behaviour
+
+* Staff accounts must already exist. Entra sign-in matches
+  `User` records by verified email, case-insensitively. Unknown emails are
+  refused and **no** account is created. `PWP__DISABLE_SIGNUPS` stays `true`.
+* The returned token `tid` claim must match `PASS_PROTECT_ENTRA_TENANT_ID`.
+* Break-glass local login: `https://passprotect.comtek.uk.com/users/sign_in?local=1`.
+* After logout the app returns to `/users/sign_in?logged_out=1` so sign-out
+  does not bounce straight back into Microsoft.
+* Failed or unauthorised SSO returns to `/users/sign_in?sso_error=...` with
+  the local form and the Microsoft button, without looping.
+* Anonymous recipient links (`/p/*`, `/f/*`, `/r/*`) stay public and never
+  redirect to Microsoft.
+* Local password sign-in still asks for the built-in TOTP code when that
+  staff account has two-factor enabled. Entra ID sign-in skips that local
+  TOTP challenge because Microsoft Conditional Access / MFA is the second
+  factor for that path. This application uses its own TOTP implementation,
+  not the `devise-two-factor` gem.
+* Session cookie `_PasswordPusher_session` uses `SameSite=Lax` so the OIDC
+  callback and click-through from CIPS or Comtek Sign keep the staff session.
+  `Secure` remains enabled by `PWP__SECURE_COOKIES`, and `HttpOnly` stays on.
 
 ---
 
@@ -186,7 +260,9 @@ Account > Edit Login Details. Never send passwords in GitHub or an SSH log.
 Microsoft Authenticator works with the built-in TOTP QR enrollment:
 Account > Edit Login Details > Set up two-factor authentication >
 Save backup codes > Continue to verify > Enter the six-digit code.
-This is not Microsoft Entra SSO; that is a separate Pro-edition capability.
+Local TOTP remains the second factor for break-glass email/password sign-in.
+Native Microsoft Entra ID SSO is configured separately below and does not
+auto-create staff accounts.
 
 The observed failures included 13 InvalidAuthenticityToken exceptions.
 The patch removes an extra custom cookie/session reset on logout,

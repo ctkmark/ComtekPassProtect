@@ -274,9 +274,14 @@ Devise.setup do |config|
   config.sign_out_via = :delete
 
   # ==> OmniAuth
-  # Add a new OmniAuth provider. Check the wiki for more information on setting
-  # up on your models and hooks.
-  # config.omniauth :github, 'APP_ID', 'APP_SECRET', scope: 'user,public_repo'
+  # Microsoft Entra ID (OIDC) is registered only when tenant, client ID, and
+  # client secret are all present. Discovery uses the tenant v2.0 metadata URL
+  # and the authorize request omits `prompt` so an existing Microsoft session
+  # can complete silently. See Pwpush::EntraId.
+  require Rails.root.join("lib/pwpush/entra_id")
+  if Pwpush::EntraId.configured? || Rails.env.test?
+    config.omniauth :openid_connect, Pwpush::EntraId.omniauth_options
+  end
 
   # ==> Warden configuration
   # If you want to use other strategies, that are not supported by Devise, or

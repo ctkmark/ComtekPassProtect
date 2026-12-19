@@ -2,6 +2,15 @@
 <h1 class="comtek-auth-heading text-center">Sign in to Comtek PassProtect</h1>
 <p class="comtek-auth-subtitle text-center">Secure password protection for Comtek</p>
 
+<% if entra_id_configured? %>
+  <%= button_to "Sign in with Microsoft 365",
+        user_entra_id_omniauth_authorize_path,
+        method: :post,
+        class: "w-100 btn btn-lg btn-primary mb-3",
+        form: {data: {turbo: false}} %>
+  <p class="text-center text-muted small mb-3">or sign in with a local staff password</p>
+<% end %>
+
 <%= form_for(resource, as: resource_name, url: session_path(resource_name), data: {turbo: false}) do |f| %>
   <div class="form-floating mb-3">
     <%= f.email_field :email, class: "form-control", autofocus: true, autocomplete: "email", placeholder: "name@example.com", required: true %>
