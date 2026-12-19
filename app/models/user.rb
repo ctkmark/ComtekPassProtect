@@ -5,12 +5,14 @@ class User < ApplicationRecord
   include User::TotpAuthentication
 
   # Include default devise modules. Others available are:
-  # :timeoutable and :omniauthable
+  # :timeoutable
   # Email-based modules (:confirmable, :lockable, :recoverable) are added when
   # Settings.enable_user_account_emails is true (requires SMTP in config/settings.yml).
-  devise_modules = [:database_authenticatable, :registerable, :rememberable, :validatable, :trackable, :timeoutable]
+  # :omniauthable is always declared so Devise can route Entra ID callbacks; the
+  # provider is used only when PASS_PROTECT_ENTRA_* env vars are configured.
+  devise_modules = [:database_authenticatable, :registerable, :rememberable, :validatable, :trackable, :timeoutable, :omniauthable]
   devise_modules += [:confirmable, :lockable, :recoverable] if Settings.enable_user_account_emails
-  devise(*devise_modules)
+  devise(*devise_modules, omniauth_providers: [:entra_id])
 
   has_many :pushes, dependent: :destroy
 
